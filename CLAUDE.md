@@ -66,7 +66,7 @@ SESSION_LOG.md updates can ride along with the session's main feature PR (one br
 | `operating-system/cushlabs/capability-registry.json` | Every platform approval, entitlement and quota, and whether a client can actually reach it. **(internal — never quote to a client)** | `5426dd78ca3f` |
 | `operating-system/cushlabs/commercial-terms.json` | Price, trial, cancellation, billing, invoicing and delivery timing. | `b4581efc2c95` |
 | `operating-system/cushlabs/claims-policy.json` | The claims ladder and the banned absolutes. | `86104fc2fa46` |
-| `operating-system/cushlabs/brand-kit.md` | Color, type, logo, product naming, currency, and the precedence table that settles conflicts. | `a84f37fead42` |
+| `operating-system/cushlabs/brand-kit.md` | Color, type, logo, product naming, currency, and the precedence table that settles conflicts. | `7fc9fda8b1f5` |
 | `operating-system/cushlabs/service-reference.md` | The client-facing bilingual what-your-plan-includes document. | `17fb9985d47d` |
 | `operating-system/cushlabs/voice-dna.json` | Tone authority for all CushLabs content. | `71d7e804a13f` |
 | `operating-system/cushlabs/icp.json` | Ideal customer profile, segments, objection rebuttals. | `2259c5d825da` |
