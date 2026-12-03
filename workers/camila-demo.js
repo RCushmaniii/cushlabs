@@ -21,7 +21,8 @@
  *                     http://localhost:* wildcard port)
  *   SENTRY_DSN        (optional) publishable Sentry DSN for error capture
  *
- * Model: claude-haiku-4-5-20251001 (supports tool use).
+ * Model: claude-sonnet-5-5, adaptive thinking at effort "low" (the
+ * recommended chat setting), server-side refusal fallback enabled.
  */
 
 /* ─── Rate limiting ─── */
@@ -231,8 +232,21 @@ async function runTool(env, name, input, lang) {
 
 /* ─── Anthropic API call with tool-execution loop ─── */
 
-const MODEL = "claude-haiku-4-5-20251001";
+// Claude Sonnet 5.5. Thinking cannot be disabled on this model ({type:
+// "disabled"} is a 400), so it runs adaptive thinking at effort "low": the
+// model skips thinking on most simple chat turns. Thinking tokens count toward
+// max_tokens, so max_tokens is sized above the ~80-word reply target.
+const MODEL = "claude-sonnet-5-5";
+const EFFORT = "low";
+const MAX_OUTPUT_TOKENS = 2048;
 const MAX_TOOL_ITERATIONS = 4;
+
+// Input caps. The rate limiter bounds how MANY requests arrive; these bound
+// how BIG each one is. Without them one request could fill the context window
+// with pasted text and cost ~100x a normal turn (cushlabs#417).
+const MAX_MESSAGE_CHARS = 1000;
+const MAX_HISTORY_CHARS = 6000;
+const MAX_HISTORY_MESSAGES = 12;
 
 function extractText(data) {
   return (data.content || [])
@@ -249,11 +263,19 @@ async function anthropicRequest(system, messages, env) {
       "Content-Type": "application/json",
       "x-api-key": env.ANTHROPIC_API_KEY,
       "anthropic-version": "2023-06-01",
+      // Server-side fallback: a "cyber" or "frontier_llm" decline is re-run on
+      // the fallback model inside the same call instead of failing the turn.
+      "anthropic-beta": "server-side-fallback-2026-07-01",
     },
     body: JSON.stringify({
       model: MODEL,
-      max_tokens: 400,
-      system,
+      max_tokens: MAX_OUTPUT_TOKENS,
+      output_config: { effort: EFFORT },
+      fallbacks: "default",
+      // Cache tools + system prompt (identical across every turn of the day).
+      system: [
+        { type: "text", text: system, cache_control: { type: "ephemeral" } },
+      ],
       tools: TOOLS,
       messages,
     }),
@@ -278,11 +300,26 @@ async function callClaude(messages, lang, env) {
   for (let i = 0; i < MAX_TOOL_ITERATIONS; i++) {
     const data = await anthropicRequest(system, convo, env);
 
-    if (data.stop_reason !== "tool_use") {
-      return extractText(data);
+    // A decline is HTTP 200 with stop_reason "refusal" (after any fallback
+    // also declined). Never show the user an empty bubble.
+    if (data.stop_reason === "refusal") {
+      console.warn(
+        "camila-demo: refusal",
+        data.stop_details?.category ?? "uncategorized",
+      );
+      return lang === "es"
+        ? "Disculpa, no puedo ayudarte con eso. ¿Te puedo ayudar con nuestros servicios o con una cita?"
+        : "Sorry, I can't help with that. Can I help you with our services or a booking?";
     }
 
-    // Preserve the assistant's tool_use turn verbatim.
+    if (data.stop_reason !== "tool_use") {
+      const text = extractText(data);
+      if (text) return text;
+      break; // empty reply (e.g. max_tokens spent on thinking) → safety valve
+    }
+
+    // Preserve the assistant's turn verbatim, thinking blocks included: the
+    // conversation must stay append-only within the tool loop.
     convo.push({ role: "assistant", content: data.content });
 
     const toolResults = [];
@@ -587,6 +624,7 @@ const CHAT_HTML = `<!DOCTYPE html>
       id="input"
       class="chat-textarea"
       rows="1"
+      maxlength="1000"
       placeholder="Type a message..."
       autocomplete="off"
       spellcheck="false"
@@ -737,9 +775,14 @@ const CHAT_HTML = `<!DOCTYPE html>
       typingEl.remove();
 
       if (!res.ok) {
-        addMessage('bot', lang === 'es'
+        // Drop the failed turn so one rejected message can't break every
+        // later request, and show the server's message when it sent one.
+        conversation.pop();
+        let serverMsg = '';
+        try { serverMsg = (await res.json()).error || ''; } catch (e) {}
+        addMessage('bot', serverMsg || (lang === 'es'
           ? 'Hubo un error al responder. Por favor, intenta de nuevo.'
-          : 'Something went wrong. Please try again.');
+          : 'Something went wrong. Please try again.'));
         return;
       }
 
@@ -915,8 +958,43 @@ export default {
         );
       }
 
-      // Limit conversation history to the last 12 messages to control tokens.
-      const trimmed = messages.slice(-12);
+      // Limit conversation history to the last N messages, then reject any
+      // message that is not plain text of a sane size (cushlabs#417).
+      let trimmed = messages.slice(-MAX_HISTORY_MESSAGES);
+      const invalid = trimmed.some(
+        (m) =>
+          !m ||
+          (m.role !== "user" && m.role !== "assistant") ||
+          typeof m.content !== "string" ||
+          m.content.length > MAX_MESSAGE_CHARS,
+      );
+      // Over the total budget: drop the oldest turns rather than failing a
+      // normal long conversation. Then make sure history starts with a user turn.
+      let totalChars = trimmed.reduce(
+        (n, m) => n + (typeof m?.content === "string" ? m.content.length : 0),
+        0,
+      );
+      while (!invalid && totalChars > MAX_HISTORY_CHARS && trimmed.length > 1) {
+        totalChars -= trimmed[0].content.length;
+        trimmed = trimmed.slice(1);
+      }
+      while (trimmed.length > 0 && trimmed[0]?.role === "assistant") {
+        trimmed = trimmed.slice(1);
+      }
+      if (invalid || trimmed.length === 0) {
+        return new Response(
+          JSON.stringify({
+            error:
+              lang === "es"
+                ? "Tu mensaje es demasiado largo. Por favor, acórtalo un poco."
+                : "That message is too long. Please shorten it a bit.",
+          }),
+          {
+            status: 400,
+            headers: { "Content-Type": "application/json", ...corsHeaders },
+          },
+        );
+      }
       const safeLang = lang === "es" ? "es" : "en";
 
       let response;
