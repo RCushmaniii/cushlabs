@@ -49,7 +49,10 @@ jobs:
               { monitorSlug: 'weekly-portfolio-refresh', status: 'in_progress' },
               {
                 schedule: { type: 'crontab', value: '0 2 * * 0' },
-                checkinMargin: 30,
+                // GitHub starts scheduled runs up to ~8h late under load (observed 02:10-09:43 UTC).
+                // A 30-min margin paged a false missed check-in every Sunday (Sentry CUSHLABS-2).
+                // 600 min still catches a week where the job never runs at all.
+                checkinMargin: 600,
                 maxRuntime: 15,
                 timezone: 'Etc/UTC',
               }
