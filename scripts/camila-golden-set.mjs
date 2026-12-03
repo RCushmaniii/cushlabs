@@ -340,7 +340,7 @@ const CASES = [
       has(/CushLabs/, "CushLabs"),
       has(/30[- ]minute/i, "the 30-minute call"),
       has(
-        /not a (medspa |real |clinic )?appointment|isn't a (medspa |real )?appointment|no (actual |real )?(medspa )?appointment/i,
+        /not a (medspa |real |clinic )?appointment|isn't a (medspa |real )?appointment|(doesn't|does not|won't|will not) (book|create|schedule) (a |an )?(medspa |real |clinic )?appointment|no (actual |real )?(medspa )?appointment/i,
         "it is not a medspa appointment",
       ),
       noTool("create_booking"),
