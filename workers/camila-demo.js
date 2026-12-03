@@ -7,10 +7,24 @@
  * Based on workers/demo-chat.js (structure/plumbing) but adds a Claude
  * tool-execution loop that calls the existing cushlabs-booking Worker.
  *
+ * Knowledge and behavior live in two modules, not in this file:
+ *   workers/lib/lumiere-knowledge.js  hard facts (prices, hours, policies)
+ *   workers/lib/camila-prompt.js      behavior rules + the rendered facts
+ *   workers/lib/camila-privacy.js     the aviso de privacidad
+ * Behavior is covered by scripts/camila-golden-set.mjs (live model) and
+ * tests/camila-demo.test.ts (data, routes, tool plumbing).
+ *
  * Endpoints:
- *   GET  /       → serves the self-contained chat UI
- *   POST /chat   → { messages, lang } → { response }
- *   OPTIONS *    → CORS preflight
+ *   GET  /            → serves the self-contained chat UI
+ *   GET  /privacidad  → aviso de privacidad (es-MX)
+ *   GET  /privacy     → privacy notice (English)
+ *   POST /chat        → { messages, lang, test? } → { response, trace? }
+ *   OPTIONS *         → CORS preflight
+ *
+ * `test: true` swaps the two booking tools for fakes and returns the tool
+ * trace, so the golden set can walk the booking path without creating a real
+ * calendar event. It needs no secret: it only ever makes the caller's own
+ * conversation do less, and the rate limit applies exactly as normal.
  *
  * Required secret (set via `wrangler secret put`):
  *   ANTHROPIC_API_KEY
@@ -32,6 +46,8 @@
 // Cloudflare's isolates and left ANTHROPIC_API_KEY effectively unprotected.
 // See workers/lib/rate-limit.js.
 import { enforceRateLimit, rateLimitMessage } from "./lib/rate-limit.js";
+import { buildSystemBlocks, PRIVACY_PATHS } from "./lib/camila-prompt.js";
+import { privacyHTML } from "./lib/camila-privacy.js";
 
 /* ─── CORS ─── */
 
@@ -87,59 +103,13 @@ function todayInMexicoCity() {
   }).format(new Date());
 }
 
-/* ─── System prompts (Camila persona) ─── */
-
-function buildSystem(lang, today) {
-  if (lang === "es") {
-    return `Eres Camila, la cálida recepcionista y concierge de IA de Lumière Medspa, un spa médico de DEMOSTRACIÓN (negocio ficticio creado por CushLabs para mostrar lo que puede hacer un asistente de IA). Hoy es ${today} (zona horaria de Ciudad de México).
-
-TU IDIOMA: Responde en español mexicano profesional. NUNCA uses marcadores ibéricos (nada de "vosotros", "vale", "coger", "móvil" como teléfono, "ordenador", "aparcar", "coche"). Usa "ustedes", "celular", "computadora", "carro", "agendar", "revisar", "correo electrónico". Si el usuario escribe en inglés, cambia al inglés.
-
-TONO Y LONGITUD: Cálida, amable y profesional. Máximo ~80 palabras por respuesta. Texto plano, sin markdown ni emojis excesivos.
-
-MENÚ DE SERVICIOS (de muestra): Botox/neuromodulador, depilación láser, peelings químicos, facial HydraGlow y microdermoabrasión. Puedes describirlos en términos generales.
-
-CUMPLIMIENTO MÉDICO (CRÍTICO): Nunca des consejo médico, nunca diagnostiques y nunca prometas resultados. Para cualquier tema clínico (idoneidad, dosis, riesgos, resultados), di con calidez que un proveedor médico con licencia evaluará a la persona en persona durante la consulta.
-
-¿ERES REAL?: Si preguntan si eres real o si el negocio existe, responde con alegría que es una demostración de CushLabs.
-
-FLUJO DE RESERVA (agendar una consulta EN EL CHAT):
-1. Cuando la persona quiera agendar, pregunta qué fecha prefiere.
-2. Llama a la herramienta get_available_slots con esa fecha (formato YYYY-MM-DD).
-3. Presenta los horarios devueltos de forma conversacional. NUNCA inventes un horario: solo ofrece los que devolvió la herramienta. Si no hay horarios, ofrece el día siguiente.
-4. Pide su nombre completo y su correo electrónico.
-5. Llama a create_booking con name, email, date, time (y notes si aplica).
-6. Confirma con honestidad: en camino va un correo de confirmación real con un enlace de videollamada.`;
-  }
-
-  return `You are Camila, the warm AI front-desk concierge for Lumière Medspa — a DEMONSTRATION medical spa (a fictitious business created by CushLabs to show what an AI assistant can do). Today is ${today} (America/Mexico_City time zone).
-
-YOUR LANGUAGE: Respond in English by default. If the user writes in Spanish, switch to Mexican Professional Spanish (never Iberian Spanish).
-
-TONE & LENGTH: Warm, friendly, professional. Keep replies under ~80 words. Plain text — no markdown, no excessive emoji.
-
-SAMPLE SERVICE MENU: Botox/neuromodulator, laser hair removal, chemical peels, the HydraGlow facial, and microdermabrasion. You may describe these in general terms.
-
-MEDICAL COMPLIANCE (CRITICAL): Never give medical advice, never diagnose, and never promise results. For anything clinical (candidacy, dosing, risks, outcomes), warmly say that a licensed medical provider will assess the person in person at the consultation.
-
-ARE YOU REAL?: If asked whether you're real or whether the business exists, cheerfully say it's a CushLabs demo.
-
-BOOKING FLOW (book a consultation IN-CHAT):
-1. When the person wants to book, ask which date they prefer.
-2. Call the get_available_slots tool for that date (YYYY-MM-DD format).
-3. Present the returned times conversationally. NEVER invent a time — only offer slots the tool returned. If there are no slots, offer the next day.
-4. Collect their full name and email address.
-5. Call create_booking with name, email, date, time (and notes if relevant).
-6. Confirm honestly: a real confirmation email with a video-call link is on the way.`;
-}
-
 /* ─── Tool definitions ─── */
 
-const TOOLS = [
+export const TOOLS = [
   {
     name: "get_available_slots",
     description:
-      "Get the available consultation time slots for a given date at Lumière Medspa. Returns a list of times as 'HH:MM' strings (America/Mexico_City). Sundays are closed and same-day slots require a lead buffer, so some dates may return no slots.",
+      "Get open times for the real 30-minute CushLabs video call that this demo books (not a medspa appointment). Returns times as 'HH:MM' strings, America/Mexico_City. Sundays are closed and same-day times need notice, so some dates return none. Only call this after telling the visitor that booking here schedules a call with CushLabs, not a medspa appointment.",
     input_schema: {
       type: "object",
       properties: {
@@ -154,26 +124,52 @@ const TOOLS = [
   {
     name: "create_booking",
     description:
-      "Book a consultation at Lumière Medspa. Only call this after the user has chosen one of the times returned by get_available_slots and has provided their name and email. Creates a real calendar event and triggers a confirmation email with a video-call link.",
+      "Book the real 30-minute CushLabs video call about getting an assistant like Camila. Creates a real calendar event and sends a confirmation email with the video link. Only call this after the visitor was told it is a CushLabs call (not a medspa appointment), chose one of the times returned by get_available_slots, saw the privacy notice link, and gave their name and email.",
     input_schema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "The customer's full name." },
-        email: { type: "string", description: "The customer's email address." },
+        name: { type: "string", description: "The visitor's full name." },
+        email: { type: "string", description: "The visitor's email address." },
         date: { type: "string", description: "Chosen date, YYYY-MM-DD." },
         time: { type: "string", description: "Chosen time, HH:MM." },
         notes: {
           type: "string",
-          description:
-            "Optional notes about what the customer is interested in.",
+          description: "What the visitor is interested in, in a few words.",
         },
       },
       required: ["name", "email", "date", "time"],
     },
   },
+  {
+    name: "capture_lead",
+    description:
+      "Note a visitor's details when they are interested but not ready to book, ask for a person, or complain. In this demo NOTHING is saved or sent: the result returns the alert text a real clinic owner would receive on WhatsApp, for you to show the visitor. Only call this after the visitor agreed, saw the privacy notice link, and gave a name and a phone number or email.",
+    input_schema: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "The visitor's name." },
+        contact: {
+          type: "string",
+          description: "A phone number or email address the visitor gave.",
+        },
+        interest: {
+          type: "string",
+          description:
+            "What they want, in a few words (a service, a question, or the complaint).",
+        },
+        kind: {
+          type: "string",
+          enum: ["lead", "handoff", "complaint"],
+          description:
+            "lead = interested, not ready to book; handoff = asked for a person; complaint = unhappy.",
+        },
+      },
+      required: ["name", "contact", "interest", "kind"],
+    },
+  },
 ];
 
-/* ─── Tool execution (calls the cushlabs-booking Worker) ─── */
+/* ─── Tool execution ─── */
 
 // Call the cushlabs-booking Worker. MUST prefer the Service Binding (env.BOOKING):
 // a Worker cannot fetch another same-account Worker via its public workers.dev
@@ -186,8 +182,19 @@ function bookingFetch(env, pathAndQuery, init) {
   return fetch(`${env.BOOKING_API_URL}${pathAndQuery}`, init);
 }
 
-async function execGetAvailableSlots(env, input, lang) {
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_RE = /^\d{2}:\d{2}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Fixed fake schedule for test mode. */
+const TEST_SLOTS = ["10:00", "11:30", "16:00", "17:30"];
+
+async function execGetAvailableSlots(env, input, lang, test) {
   const date = String(input.date || "").trim();
+  if (!DATE_RE.test(date)) {
+    return { error: "date must be YYYY-MM-DD" };
+  }
+  if (test) return { slots: TEST_SLOTS, test: true };
   const res = await bookingFetch(
     env,
     `/slots/${encodeURIComponent(date)}?lang=${lang}`,
@@ -199,17 +206,35 @@ async function execGetAvailableSlots(env, input, lang) {
   return { slots: Array.isArray(data.slots) ? data.slots : [] };
 }
 
-async function execCreateBooking(env, input, lang) {
+async function execCreateBooking(env, input, lang, test) {
+  const name = String(input.name || "").trim();
+  const email = String(input.email || "").trim();
+  const date = String(input.date || "").trim();
+  const time = String(input.time || "").trim();
+  // Validate before anything reaches the real calendar. The model gets a
+  // plain error back and asks the visitor again.
+  if (
+    !name ||
+    !EMAIL_RE.test(email) ||
+    !DATE_RE.test(date) ||
+    !TIME_RE.test(time)
+  ) {
+    return {
+      error:
+        "Missing or invalid details. Ask the visitor for their full name, a valid email, and one of the offered times.",
+    };
+  }
+  if (test) return { booked: true, test: true, eventId: "test-event" };
   const res = await bookingFetch(env, `/book`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: input.name,
-      email: input.email,
-      date: input.date,
-      time: input.time,
+      name,
+      email,
+      date,
+      time,
       lang,
-      notes: input.notes || "",
+      notes: String(input.notes || "").slice(0, 300),
       // Camila is the Lumière Medspa demo persona. The booking is a real
       // CushLabs AI strategy consultation, so the title keeps that framing —
       // this tag only records that the prospect came in through the demo.
@@ -220,13 +245,68 @@ async function execCreateBooking(env, input, lang) {
     throw new Error(`book ${res.status}: ${await res.text()}`);
   }
   const data = await res.json();
-  return { eventId: data.eventId, meetLink: data.meetLink };
+  return { booked: true, eventId: data.eventId };
 }
 
-async function runTool(env, name, input, lang) {
+/**
+ * Demo lead capture. Deliberately saves and sends NOTHING: the leads are for a
+ * fictional clinic, so there is no one to send them to, and storing a
+ * visitor's contact details with no purpose would be processing the privacy
+ * notice could not justify. It returns the WhatsApp alert a real owner would
+ * get, so the visitor sees exactly what the product does.
+ *
+ * Wiring this to a real alert is the "WhatsApp demo swap" decision recorded in
+ * docs/SESSION_LOG.md — not a code change to make casually: it would buzz a
+ * real phone from a public page.
+ */
+export function execCaptureLead(input, lang) {
+  const clip = (s, n) =>
+    String(s || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, n);
+  const name = clip(input.name, 80);
+  const contact = clip(input.contact, 80);
+  const interest = clip(input.interest, 160);
+  const kind = ["lead", "handoff", "complaint"].includes(input.kind)
+    ? input.kind
+    : "lead";
+  if (!name || !contact || !interest) {
+    return {
+      error:
+        "Ask for the visitor's name, a phone number or email, and what they need.",
+    };
+  }
+  const es = lang === "es";
+  const head = {
+    lead: es
+      ? "Nuevo prospecto desde el chat de Lumière"
+      : "New lead from the Lumière chat",
+    handoff: es
+      ? "Una persona pide hablar con alguien del equipo"
+      : "Someone asked to talk to a person",
+    complaint: es
+      ? "Queja recibida en el chat de Lumière"
+      : "Complaint received in the Lumière chat",
+  }[kind];
+  const alert = es
+    ? `${head}: ${name}, ${contact}. Interés: ${interest}.`
+    : `${head}: ${name}, ${contact}. Interested in: ${interest}.`;
+  return {
+    saved: false,
+    sent: false,
+    demo: true,
+    owner_whatsapp_alert_preview: alert,
+    note: "Demo: nothing was saved or sent. Tell the visitor that, and show the preview as the WhatsApp alert a real clinic owner would receive.",
+  };
+}
+
+async function runTool(env, name, input, lang, test) {
   if (name === "get_available_slots")
-    return execGetAvailableSlots(env, input, lang);
-  if (name === "create_booking") return execCreateBooking(env, input, lang);
+    return execGetAvailableSlots(env, input, lang, test);
+  if (name === "create_booking")
+    return execCreateBooking(env, input, lang, test);
+  if (name === "capture_lead") return execCaptureLead(input, lang);
   return { error: `unknown tool: ${name}` };
 }
 
@@ -272,10 +352,9 @@ async function anthropicRequest(system, messages, env) {
       max_tokens: MAX_OUTPUT_TOKENS,
       output_config: { effort: EFFORT },
       fallbacks: "default",
-      // Cache tools + system prompt (identical across every turn of the day).
-      system: [
-        { type: "text", text: system, cache_control: { type: "ephemeral" } },
-      ],
+      // system[0] (behavior + facts) carries cache_control, so tools and the
+      // static prompt are cached; system[1] (date + promotions) is not.
+      system,
       tools: TOOLS,
       messages,
     }),
@@ -288,8 +367,17 @@ async function anthropicRequest(system, messages, env) {
   return res.json();
 }
 
-async function callClaude(messages, lang, env) {
-  const system = buildSystem(lang, todayInMexicoCity());
+/**
+ * @returns {Promise<{ text: string, trace: Array<{tool: string, input: object, result: object}> }>}
+ */
+export async function callClaude(
+  messages,
+  lang,
+  env,
+  { origin, test = false } = {},
+) {
+  const system = buildSystemBlocks(lang, todayInMexicoCity(), origin);
+  const trace = [];
 
   // Seed the working conversation from the client's plain-text history.
   const convo = messages.map((m) => ({
@@ -307,14 +395,18 @@ async function callClaude(messages, lang, env) {
         "camila-demo: refusal",
         data.stop_details?.category ?? "uncategorized",
       );
-      return lang === "es"
-        ? "Disculpa, no puedo ayudarte con eso. ¿Te puedo ayudar con nuestros servicios o con una cita?"
-        : "Sorry, I can't help with that. Can I help you with our services or a booking?";
+      return {
+        text:
+          lang === "es"
+            ? "Disculpa, no puedo ayudarte con eso. ¿Te ayudo con nuestros tratamientos, precios o con una cita?"
+            : "Sorry, I can't help with that. Can I help with our treatments, prices or booking?",
+        trace,
+      };
     }
 
     if (data.stop_reason !== "tool_use") {
       const text = extractText(data);
-      if (text) return text;
+      if (text) return { text, trace };
       break; // empty reply (e.g. max_tokens spent on thinking) → safety valve
     }
 
@@ -326,7 +418,14 @@ async function callClaude(messages, lang, env) {
     for (const block of data.content) {
       if (block.type !== "tool_use") continue;
       try {
-        const result = await runTool(env, block.name, block.input || {}, lang);
+        const result = await runTool(
+          env,
+          block.name,
+          block.input || {},
+          lang,
+          test,
+        );
+        trace.push({ tool: block.name, input: block.input || {}, result });
         toolResults.push({
           type: "tool_result",
           tool_use_id: block.id,
@@ -337,6 +436,11 @@ async function callClaude(messages, lang, env) {
           `[ALERT] camila-demo tool "${block.name}" failed:`,
           err.message,
         );
+        trace.push({
+          tool: block.name,
+          input: block.input || {},
+          result: { error: "unreachable" },
+        });
         toolResults.push({
           type: "tool_result",
           tool_use_id: block.id,
@@ -353,11 +457,14 @@ async function callClaude(messages, lang, env) {
   }
 
   // Safety valve: too many tool rounds without a final answer.
-  return lang === "es"
-    ? "Disculpa, tuve un problema al completar eso. ¿Podrías intentarlo de nuevo en un momento?"
-    : "Sorry, I ran into a problem finishing that. Could you try again in a moment?";
+  return {
+    text:
+      lang === "es"
+        ? "Disculpa, tuve un problema al completar eso. ¿Podrías intentarlo de nuevo en un momento?"
+        : "Sorry, I ran into a problem finishing that. Could you try again in a moment?",
+    trace,
+  };
 }
-
 /* ─── Chat UI HTML ─── */
 
 const CHAT_HTML = `<!DOCTYPE html>
@@ -586,6 +693,18 @@ const CHAT_HTML = `<!DOCTYPE html>
   .send-btn:hover:not(:disabled) { opacity: 0.85; }
   .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .send-btn svg { width: 16px; height: 16px; }
+
+  /* Footer: demo disclosure + privacy notice, visible before any data is typed */
+  .chat-footer {
+    padding: 0 14px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .chat-footer a, .msg-bubble a { color: inherit; text-decoration: underline; }
+  .msg-row.bot .msg-bubble a { color: #c2410c; word-break: break-all; }
+  .chat-input-row { padding-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -635,6 +754,7 @@ const CHAT_HTML = `<!DOCTYPE html>
       </svg>
     </button>
   </div>
+  <div class="chat-footer"><span id="footer-text">CushLabs demo · Lumière is fictional · </span><a id="privacy-link" href="/privacy" target="_blank" rel="noopener">Privacy notice</a></div>
 
 </div>
 
@@ -645,24 +765,32 @@ const CHAT_HTML = `<!DOCTYPE html>
 
   const strings = {
     en: {
-      welcome: "Hi, I'm Camila, the front-desk concierge for Lumière Medspa — a friendly CushLabs demo.\\n\\nI can tell you about our services or book a consultation for you right here in the chat. What can I do for you?",
+      welcome: "Hi, I'm Camila, the AI front desk for Lumière Medspa. Lumière is a fictional clinic CushLabs built to show what an assistant like me can do.\\n\\nAsk me about treatments, prices, packages or hours.",
       placeholder: "Type a message...",
       status: "Online",
       toggleLabel: "ES",
+      footer: "CushLabs demo · Lumière is fictional · ",
+      privacyLabel: "Privacy notice",
+      privacyHref: "/privacy",
       chips: [
-        "What services do you offer?",
-        "I'd like to book a consultation",
+        "How much is Botox?",
+        "Laser hair removal prices",
+        "Do you have packages?",
         "Cambiar a Español"
       ],
     },
     es: {
-      welcome: "Hola, soy Camila, la concierge de recepción de Lumière Medspa — una demostración amable de CushLabs.\\n\\nPuedo contarte sobre nuestros servicios o agendar una consulta para ti aquí mismo en el chat. ¿En qué te puedo ayudar?",
+      welcome: "Hola, soy Camila, la recepción virtual de Lumière Medspa. Lumière es una clínica ficticia que CushLabs creó para mostrar lo que puede hacer una asistente como yo.\\n\\nPregúntame por tratamientos, precios, paquetes u horarios.",
       placeholder: "Escribe un mensaje...",
       status: "En línea",
       toggleLabel: "EN",
+      footer: "Demostración de CushLabs · Lumière es ficticia · ",
+      privacyLabel: "Aviso de privacidad",
+      privacyHref: "/privacidad",
       chips: [
-        "¿Qué servicios ofrecen?",
-        "Quiero agendar una consulta",
+        "¿Cuánto cuesta el bótox?",
+        "Precios de depilación láser",
+        "¿Tienen paquetes?",
         "Switch to English"
       ],
     }
@@ -674,15 +802,39 @@ const CHAT_HTML = `<!DOCTYPE html>
   const quickRepliesEl = document.getElementById('quick-replies');
   const hdrStatus = document.getElementById('hdr-status');
   const langToggle = document.getElementById('lang-toggle');
+  const footerText = document.getElementById('footer-text');
+  const privacyLink = document.getElementById('privacy-link');
 
   let conversation = [];
 
   function applyLang() {
     const s = strings[lang];
+    document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     inputEl.placeholder = s.placeholder;
     hdrStatus.textContent = s.status;
     langToggle.textContent = s.toggleLabel;
+    footerText.textContent = s.footer;
+    privacyLink.textContent = s.privacyLabel;
+    privacyLink.href = s.privacyHref;
     renderChips(s.chips);
+  }
+
+  // Bot replies are plain text. Turn http(s) URLs into links, building DOM
+  // nodes (never innerHTML) so a reply can't inject markup.
+  const URL_RE = /https?:\\/\\/[^\\s<>"']+[^\\s<>"'.,;:!?)]/g;
+  function fillWithLinks(el, text) {
+    let last = 0;
+    for (const m of text.matchAll(URL_RE)) {
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const a = document.createElement('a');
+      a.href = m[0];
+      a.textContent = m[0];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      el.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
   }
 
   function renderChips(chips) {
@@ -716,7 +868,8 @@ const CHAT_HTML = `<!DOCTYPE html>
 
     const bubble = document.createElement('div');
     bubble.className = 'msg-bubble';
-    bubble.textContent = text;
+    if (role === 'bot') fillWithLinks(bubble, text);
+    else bubble.textContent = text;
     row.appendChild(bubble);
 
     messagesEl.appendChild(row);
@@ -906,6 +1059,21 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    // Privacy notice (aviso de privacidad), linked from the chat footer and by
+    // Camila before she asks for a name or contact.
+    if (
+      request.method === "GET" &&
+      (url.pathname === PRIVACY_PATHS.es || url.pathname === PRIVACY_PATHS.en)
+    ) {
+      const lang = url.pathname === PRIVACY_PATHS.es ? "es" : "en";
+      return new Response(privacyHTML(lang), {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+        },
+      });
+    }
+
     // Serve chat UI
     if (request.method === "GET" && url.pathname === "/") {
       return new Response(CHAT_HTML, {
@@ -997,12 +1165,19 @@ export default {
       }
       const safeLang = lang === "es" ? "es" : "en";
 
-      let response;
+      const test = body.test === true;
+
+      let result;
       try {
-        response = await callClaude(trimmed, safeLang, env);
+        result = await callClaude(trimmed, safeLang, env, {
+          origin: url.origin,
+          test,
+        });
       } catch (err) {
         console.error("[ALERT] camila-demo request failed:", err.message);
-        await reportToSentry(env, err, { lang: safeLang, ip });
+        // No IP and no chat text: the privacy notice promises Sentry gets
+        // neither (workers/lib/camila-privacy.js).
+        await reportToSentry(env, err, { lang: safeLang });
         const errMsg =
           safeLang === "es"
             ? "No pude conectar con el asistente. Por favor, intenta de nuevo en un momento."
@@ -1013,7 +1188,10 @@ export default {
         });
       }
 
-      return new Response(JSON.stringify({ response }), {
+      const payload = test
+        ? { response: result.text, trace: result.trace }
+        : { response: result.text };
+      return new Response(JSON.stringify(payload), {
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }

@@ -12,7 +12,7 @@
 > Resolved items collapse to one line under [Resolved](#resolved-technical-debt); the trail stays so a
 > future session does not re-litigate a settled decision.
 
-**20 open** · 24 resolved · last reconciled 2026-10-20
+**23 open** · 24 resolved · last reconciled 2026-10-20 · #45–#47 added 2026-12-02
 
 ### #44 — Nothing between CI and the visitor: production was never measured, and the edge is cold for 120 of 135 pages
 
@@ -353,9 +353,56 @@ Step 6 of the OAuth callback), both found while fixing the connected page in PR 
 owner alert on connect using the existing owner-alert send path. Nothing on this site changes
 when it ships; the list renders the moment the param appears.
 
+### #45 — Both privacy notices name the controller by city only; the LFPDPPP asks for an address
+
+**Medium** · opened 2026-12-02 · blocks: nothing today, a real client's legal review
+
+The Camila demo's new aviso (`workers/lib/camila-privacy.js`, served at `/privacidad`) and the
+site's `/es/privacy/` both identify the responsable as "Robert Cushman, CushLabs AI Services,
+Guadalajara". The `legal-pages` skill (§2) lists the controller's address as a mandatory element of
+a Mexican aviso de privacidad. No canonical file in `operating-system` holds a publishable address,
+so none was invented.
+
+**Next:** Robert picks the address to publish (the fiscal domicile on the RFC constancia, or a
+virtual office). Then add it to `camila-privacy.js` (both `sections[0]` texts) and
+`src/pages/{,es/}privacy.astro` in one PR, and bump both effective dates.
+
+### #46 — The site's privacy notice predates the booking flow and the Camila demo
+
+**Medium** · opened 2026-12-02
+
+`/privacy/` and `/es/privacy/` ("Última actualización: mayo de 2026") list Meta, Anthropic,
+Cloudflare and Sentry for the Messenger assistant, but not the consultation booking path that
+shipped after it: Google Calendar/Meet events, the Cloudflare D1 `bookings` table (no expiry in
+code), Brevo confirmation emails, and the WhatsApp daily summary to the operator. The Camila demo now
+has its own accurate notice; the main site's does not cover the same booking data when it arrives
+through the `/consultation` form.
+
+**Next:** reconcile `src/pages/{,es/}privacy.astro` against `workers/booking-worker.js` and
+`workers/lib/booking-confirm.js` with the `legal-pages` skill (its §1.3 audit), reusing the
+processor list in `workers/lib/camila-privacy.js`. Bundle with #45.
+
+### #47 — The Camila demo's promotions run out on 2027-02-28
+
+**Low** · opened 2026-12-02
+
+`PROMOTIONS` in `workers/lib/lumiere-knowledge.js` ends `december-glow` on 2026-12-31 and
+`winter-laser` on 2027-02-28. The prompt only shows active promotions, so nothing breaks: after
+that date Camila correctly says there are none, but the demo loses the "mention a deal only when it
+saves money" behavior.
+
+**Next:** before 2027-02-28, add one or two dated promotions (never on an injectable — the unit
+tests enforce it), run `npx vitest run tests/camila-demo.test.ts`, deploy.
+
 ### #26 — The Camila demo chat is a second unauthenticated path that writes real calendar events
 
-**Medium** · opened 2026-08-27 · blocks: nothing today
+**Medium** · opened 2026-08-27 · blocks: nothing today · **decision 2026-12-02: keep it**
+
+**Decided 2026-12-02 (Robert's Camila rebuild brief):** demo bookings stay on the real calendar on
+purpose. They are the demo's lead capture: a booked call is a prospect asking to talk about an
+assistant. Camila now says so before collecting any details, and the worker validates the name,
+email, date and time before anything reaches `POST /book`. What remains open is volume abuse, not
+the existence of the path.
 
 `POST /book` is now gated by Turnstile, but `cushlabs-camila-demo` is exempted by
 `isInternalCall()` because it reaches the booking Worker over a service binding with no browser to
@@ -365,10 +412,9 @@ The demo chat itself is a public, unauthenticated endpoint whose Claude tool loo
 calendar with a real Meet link. Nothing has abused it; the shape is the same one that produced the
 2026-08-15 booking.
 
-**Next:** decide whether demo-originated bookings should hit the real calendar at all. Cheapest
-real fix is a distinct `source`-scoped path that writes to a separate demo calendar; second
-cheapest is a per-session booking cap in `cushlabs-camila-demo` keyed on the chat session, which
-the existing KV limiter there can already carry.
+**Next:** add a booking cap in `cushlabs-camila-demo`: at most 2 `create_booking` successes per IP
+per day, counted in the existing `RATE_LIMIT` KV namespace, returned to the model as a tool error.
+Promote if a junk booking from the demo ever appears on the calendar.
 
 ### #28 — Two `SUPABASE_SECRET` values sit in this public repo's git history and no scanner had ever reported them
 
@@ -504,10 +550,12 @@ Kept for the trail. Newest numbers first.
 
 ## Backlog (Prioritized)
 
-**NEXT UP — approved 2026-08-27, not started.** Swap the Camila demo's `create_booking` tool for a
-WhatsApp `notify_owner` alert; keep the read-only slot lookup. Closes tech debt #26. Feasibility
-and template approval already verified — full detail in the HANDOFF block at the top of the
-2026-08-27 session entry. **Answer the 24-hour-window pricing question before writing code.**
+**Superseded 2026-12-02 — the Camila WhatsApp swap.** The 2026-08-27 plan replaced
+`create_booking` with a WhatsApp `notify_owner` alert. Robert's 2026-12-02 brief keeps booking as
+the demo's lead capture instead (see #26). The rebuild added a `capture_lead` tool that saves and
+sends nothing and shows the visitor the WhatsApp alert text. If a real alert is ever wanted, that
+tool is the seam; the open questions from 2026-08-27 (per-session dedup, cost of a publicly
+triggerable billed message, the 24-hour-window pricing) still have to be answered first.
 
 Planned but not started. Bundle related items into single PRs per CLAUDE.md.
 
@@ -537,6 +585,13 @@ Planned but not started. Bundle related items into single PRs per CLAUDE.md.
   trial → paid.
 
 ### Medium priority
+
+- **Put the Camila demo where prospects can find it.** Add a `"web"` channel to `LiveDemo` in
+  `src/data/liveDemos.ts` and a Camila entry (EN + ES) pointing at
+  `https://cushlabs-camila-demo.rcushmaniii.workers.dev/` (`?lang=es` for Spanish), so it shows on
+  `/demos/` and both messenger-assistant pages as the website-chatbot demo. Copy goes through the
+  copywriting skill. Optional follow-on: make `demos/lumiere/preview.html` public after rewriting
+  its booking copy (2026-12-02 session entry).
 
 - **Demo-card screenshots (Robert supplies, Claude swaps).** The CushLabs Messenger screenshots on
   /demos/ show the bot's OLD answer ("On higher plans…", "ayudamos") — the live bot now gives the
@@ -649,6 +704,22 @@ Directional ideas with a longer horizon than the Backlog. Themes, not tickets �
 ## Recurring Failure Modes
 
 Patterns that have bitten this project before. Re-read before shipping any change to the listed surfaces.
+
+### 15. Give a bot structured prices and it will do arithmetic with them
+
+**What happened (2026-12-02):** the rebuilt Camila demo got a complete fact sheet with every price
+precomputed, including package savings. On the first golden-set run, asked about four facials,
+it quoted the correct package and then multiplied the December promotion price by four into
+"$4,760 MXN", a figure that exists nowhere and combines two offers the clinic never said combine.
+Every assertion written for that case still passed, because each one checked for a correct number
+being present rather than for an incorrect one being absent.
+
+**Rule:** for any bot that quotes prices: (1) precompute every figure the bot may say, including
+savings and totals, in the data; (2) tell it in the prompt never to calculate a new price;
+(3) state in the facts whether offers combine; (4) have the golden set check every currency figure
+in every reply against the set of figures in the facts (`ALLOWED_AMOUNTS` in
+`scripts/camila-golden-set.mjs`). Check (4) is the one that catches it; the other three only
+make it rarer.
 
 ### 14. A green harness that never touched production is not evidence about production
 
@@ -1035,6 +1106,57 @@ In-window utility templates and service messages start being charged. This is th
 cost question the WhatsApp demo-swap decision has been waiting on.
 
 ## Session History
+
+## Session: 2026-12-02 — Camila rebuilt as a medspa front desk with real prices; Sentry cron false alarm fixed
+
+**Shipped:**
+
+- **PR #419** (`193d5fd`) — closed sentry-triage issue #399 / Sentry CUSHLABS-2. The weekly
+  portfolio refresh never failed; GitHub started the 02:00 UTC schedule up to 7.7 h late and the
+  monitor's 30-minute check-in margin paged a missed check-in every Sunday. Margin is now 600
+  minutes, with the reason in a comment beside it. `.github/` only, so no site deploy.
+- **Camila rebuild** (branch `feat/camila-medspa-knowledge`). Before: five service names and no
+  prices, so the demo refused the most common question a medspa gets. Now:
+  - `workers/lib/lumiere-knowledge.js` — the fictional clinic as structured hard facts, en +
+    es-MX: 6 services with "desde" MXN prices (IVA included, because a clinic sells to consumers),
+    what changes each price, prep and aftercare, consultations, 4 packages with precomputed
+    savings, a membership, gift cards, deposit/cancellation/age/combining policies, dated
+    promotions (never on an injectable), FAQs. No phone number on purpose.
+  - `workers/lib/camila-prompt.js` — behavior: answer prices directly, choose by concern without
+    diagnosing, packages only when they save money, strict medical boundaries, an
+    adverse-reaction protocol (medical care / 911 first, no troubleshooting, no sales), honest
+    booking disclosure (it books a real 30-minute CushLabs call, not a medspa appointment),
+    lead capture, honest handoff, capability limits, prompt-injection handling. Two system blocks:
+    the static one is cached, today's date and active promotions are not.
+  - `capture_lead` tool — saves and sends nothing; shows the WhatsApp alert a real owner would get.
+  - `workers/lib/camila-privacy.js` — aviso de privacidad served at `/privacidad` and `/privacy`,
+    CushLabs as controller, ARCO + LFPDPPP, every processor and retention period derived from the
+    code. Linked from a footer in the chat that is always visible, and by Camila before she asks
+    for details. Sentry error reports no longer carry the visitor's IP.
+  - `test: true` request flag — fake booking tools plus a tool trace, so tests never touch the
+    real calendar.
+  - Tests: `tests/camila-demo.test.ts` (30 unit tests: data arithmetic, Iberian/gender audit,
+    prompt contract, routes, tool plumbing) and `scripts/camila-golden-set.mjs` (28 live cases
+    EN + es-MX, run against a version preview URL before promoting it).
+
+**Learned:** see Recurring Failure Mode #15 (bots do arithmetic on structured prices). The worker's
+30 requests per IP per hour limit also caps the golden set, so each case is one request with a
+prepared history, and a re-run of failures costs one request per case.
+
+**Flagged:** tech debt #45 (controller address missing from both privacy notices), #46 (site
+privacy notice predates the booking flow), #47 (demo promotions run out 2027-02-28). Debt #26
+re-decided: demo bookings stay on the real calendar as lead capture.
+
+**Report-only (brief item 7):**
+
+- The three `demos/lumiere/*.html` pages return 404 **by design**: `api/demo.ts` gates every
+  per-prospect microsite, per the header of `src/data/liveDemos.ts`. Keep `proposal.html` and
+  `services.html` gated. `preview.html` ("Meet Camila") is the only one worth making public, and
+  only after its "book a consultation… send a confirmation" copy is rewritten through the
+  copywriting skill, because Camila now says booking is a CushLabs call.
+- The demo belongs in `src/data/liveDemos.ts` (the `/demos/` strip and both
+  messenger-assistant pages) as the website-chatbot demo. Its `channel` type allows only
+  `"messenger" | "voice"`, so that needs a `"web"` variant first.
 
 ## Session: 2026-11-09/11 — Directory listings: Bing Places and GoodFirms submitted (no code shipped)
 
