@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Instrucciones de eliminación de datos | CushLabs.ai"
-  description="Solicita eliminación de tus datos personales por los Asistentes IA de CushLabs. Envía solicitudes por email, WhatsApp o Messenger. Respondemos en 30 días."
+  description="Solicita eliminar tus datos de los asistentes de IA de CushLabs en Facebook e Instagram por correo, WhatsApp, Messenger o Instagram. Respondemos en 30 días."
 >
   <div class="min-h-screen bg-white dark:bg-gray-950">
     <!-- Hero -->
@@ -16,7 +16,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <h1 class="font-display text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
           Instrucciones de eliminación de datos
         </h1>
-        <p class="mt-4 text-gray-500 dark:text-gray-400">Última actualización: abril de 2026</p>
+        <p class="mt-4 text-gray-500 dark:text-gray-400">Última actualización: diciembre de 2026</p>
       </div>
     </section>
 
@@ -26,7 +26,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
         <div>
           <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-            Esta página explica cómo solicitar la eliminación de cualquier dato personal en posesión de CushLabs AI Services como resultado de interactuar con un Asistente de IA en Messenger creado por CushLabs.
+            Esta página explica cómo solicitar la eliminación de cualquier dato personal en posesión de CushLabs AI Services como resultado de interactuar con un Asistente de IA en Messenger creado por CushLabs en Facebook Messenger, en los comentarios de una Página de Facebook, en mensajes directos de Instagram o en comentarios de Instagram.
           </p>
           <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
             <strong class="text-gray-900 dark:text-white">Versión rápida:</strong> Envía un correo a <a href="mailto:privacy@cushlabs.ai" class="text-accent-text underline underline-offset-2">privacy@cushlabs.ai</a> con el asunto "Solicitud de eliminación de datos", o un mensaje de WhatsApp al +52 33 1559 0572 con el texto "Por favor eliminen mis datos". Confirmaremos la eliminación en un plazo de 30 días.
@@ -36,13 +36,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <div>
           <h2 class="font-display text-xl font-semibold text-gray-900 dark:text-white mb-4">Qué datos conservamos</h2>
           <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-            Cuando interactúas con un Asistente de Messenger en Facebook desarrollado por CushLabs, almacenamos temporalmente:
+            Cuando interactúas con un asistente desarrollado por CushLabs en Facebook o Instagram, almacenamos temporalmente:
           </p>
           <ul class="space-y-2 text-gray-600 dark:text-gray-400">
             {[
               "Tu ID de usuario de Facebook (PSID)",
               "Tu nombre y apellido públicos tal como aparecen en tu perfil de Facebook",
-              "El contenido de tus mensajes recientes",
+              "Tu ID de usuario de Instagram (IGSID) y tu nombre de usuario de Instagram, si contactaste a un negocio por Instagram",
+              "El contenido de tus mensajes y comentarios recientes",
               "Tu preferencia de idioma (inglés o español)",
               "Marcas de tiempo de los mensajes y estado de conversación a corto plazo",
             ].map(item => (
@@ -53,7 +54,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             ))}
           </ul>
           <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            Todos los datos se almacenan en Cloudflare Workers KV y se eliminan automáticamente: el historial de conversación y la preferencia de idioma después de 1 hora; el estado de transferencia después de 30 minutos. En la mayoría de los casos, tus datos ya han expirado antes de que llegue una solicitud.
+            Todos los datos se almacenan en Cloudflare Workers KV y se eliminan automáticamente: el historial de conversación y la preferencia de idioma después de 1 hora; el estado de transferencia después de 30 minutos. El historial de conversación de Instagram también se elimina después de 1 hora. El registro de que un comentario ya se atendió contiene solo el ID del comentario, nunca su texto, y se elimina después de 7 días. En la mayoría de los casos, tus datos ya han expirado antes de que llegue una solicitud.
           </p>
         </div>
 
@@ -64,14 +65,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-6">
               <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-2">Opción A — Correo electrónico</h3>
               <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                Envía un correo a <a href="mailto:privacy@cushlabs.ai" class="text-accent-text underline underline-offset-2">privacy@cushlabs.ai</a> con el asunto "Solicitud de eliminación de datos". Incluye el nombre que usas en Facebook para que podamos localizar los registros correctos.
+                Envía un correo a <a href="mailto:privacy@cushlabs.ai" class="text-accent-text underline underline-offset-2">privacy@cushlabs.ai</a> con el asunto "Solicitud de eliminación de datos". Incluye el nombre que usas en Facebook o tu nombre de usuario de Instagram para que podamos localizar los registros correctos.
               </p>
             </div>
 
             <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-6">
               <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-2">Opción B — WhatsApp</h3>
               <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                Envía un mensaje al +52 33 1559 0572 con el texto "Por favor eliminen mis datos". Incluye el nombre con el que apareces en Facebook.
+                Envía un mensaje al +52 33 1559 0572 con el texto "Por favor eliminen mis datos". Incluye el nombre con el que apareces en Facebook o tu nombre de usuario de Instagram.
               </p>
             </div>
 
@@ -79,6 +80,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
               <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-2">Opción C — Facebook Messenger</h3>
               <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                 Envía "Por favor eliminen mis datos" directamente a la Página de Facebook cuyo Asistente de Messenger usaste. Un operador humano procesará la solicitud.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-6">
+              <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-2">Opción D — Mensaje directo de Instagram</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                Envía "Por favor eliminen mis datos" como mensaje directo a la cuenta de Instagram del negocio con cuyo asistente interactuaste. Un operador humano procesará la solicitud.
               </p>
             </div>
           </div>
@@ -89,7 +97,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">En un plazo de 30 días desde la recepción de tu solicitud, haremos lo siguiente:</p>
           <ol class="space-y-2 text-gray-600 dark:text-gray-400 list-decimal list-inside">
             <li>Localizaremos los datos que tengamos sobre ti</li>
-            <li>Eliminaremos permanentemente todo el historial de conversación, las preferencias de idioma, los registros vinculados a tu PSID y cualquier otro dato personal asociado con tu cuenta</li>
+            <li>Eliminaremos permanentemente todo el historial de conversación, las preferencias de idioma, los registros vinculados a tu PSID o IGSID y cualquier otro dato personal asociado con tu cuenta</li>
             <li>Te enviaremos una confirmación por el mismo canal que usaste para hacer la solicitud</li>
           </ol>
         </div>
@@ -100,8 +108,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <ul class="space-y-2 text-gray-600 dark:text-gray-400">
             {[
               "Analíticas agregadas y anónimas — conteos de mensajes sin identificadores personales",
-              "Registros de errores anónimos — informes técnicos con marcas de tiempo y trazas, sin contenido de mensajes ni identidad de Facebook",
-              "Datos en posesión de Meta/Facebook — no podemos eliminar los datos que Meta retiene bajo sus propias políticas. Usa los controles de datos de Facebook en facebook.com/settings.",
+              "Registros de errores anónimos — informes técnicos con marcas de tiempo y trazas, sin contenido de mensajes ni identidad de Facebook o Instagram",
+              "Datos en posesión de Meta (Facebook e Instagram) — no podemos eliminar los datos que Meta retiene bajo sus propias políticas. Usa los controles de datos de Facebook en facebook.com/settings y los de Instagram en el Centro de cuentas, en accountscenter.instagram.com.",
             ].map(item => (
               <li class="flex gap-3">
                 <span class="text-accent-text mt-1">—</span>

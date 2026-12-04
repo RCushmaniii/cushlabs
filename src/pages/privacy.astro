@@ -3,29 +3,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const content = {
   title: "Privacy Policy — How We Handle Your Data | CushLabs.ai",
-  description: "Learn how CushLabs.ai collects, uses, and protects your personal information, including data processed by our AI Messenger Assistant product.",
+  description: "How CushLabs.ai collects, uses, and protects your personal information, including data our AI assistant processes on Facebook Messenger and Instagram.",
   heading: "Privacy Policy",
-  lastUpdated: "Last updated: April 2026",
+  lastUpdated: "Last updated: December 2026",
   sections: [
     {
       title: "Overview",
-      content: "CushLabs AI Services is an AI consulting and software development company operated by Robert Cushman, based in Guadalajara, Mexico. This policy covers how we collect, use, and protect your personal information when you use our website (cushlabs.ai), contact us directly, or interact with AI Messenger Assistants deployed by CushLabs on behalf of our clients."
+      content: "CushLabs AI Services is an AI consulting and software development company operated by Robert Cushman, based in Guadalajara, Mexico. This policy covers how we collect, use, and protect your personal information when you use our website (cushlabs.ai), contact us directly, or interact with an AI Messenger Assistant that CushLabs runs for one of our clients on Facebook Messenger, Facebook Page comments, Instagram direct messages, or Instagram comments."
     },
     {
       title: "Information We Collect",
-      content: "Website: When you use cushlabs.ai, we may collect contact information you submit via forms (name, email, phone, company), technical information (IP address, browser type, device details), and usage information (pages visited, time on site). We do not collect payment information directly.\n\nAI Messenger Assistant (Facebook Messenger): When you message a Facebook Page that uses a CushLabs-powered Messenger Assistant, we receive and process: your Facebook-Scoped User ID (PSID) — an anonymous identifier unique to that Page; the content of your messages; your language preference (English or Spanish); and message timestamps. We do not collect your email address, phone number, friends list, or any other Facebook profile data beyond what is listed."
+      content: "Website: When you use cushlabs.ai, we may collect contact information you submit via forms (name, email, phone, company), technical information (IP address, browser type, device details), and usage information (pages visited, time on site). We do not collect payment information directly.\n\nAI Messenger Assistant (Facebook Messenger and Facebook Page comments): When you message a Facebook Page that uses a CushLabs-powered assistant, or comment on its posts, we receive and process: your Facebook-Scoped User ID (PSID) — an anonymous identifier unique to that Page; the content of your messages and comments; your language preference (English or Spanish); and timestamps. We do not collect your email address, phone number, friends list, or any other Facebook profile data beyond what is listed.\n\nAI Messenger Assistant (Instagram direct messages and Instagram comments): When you send a direct message to, or comment on a post of, an Instagram business account whose owner connected it to CushLabs, we receive and process: your Instagram-Scoped User ID (IGSID) and your Instagram username; the text of your direct messages and comments; and timestamps.\n\nBusinesses that connect an Instagram account: From the business's own Instagram account we receive its username, account ID, posts, and performance numbers (reach, likes, comments, saves, and shares). The business owner can publish and delete their own posts from our operator console."
     },
     {
       title: "How We Use Your Information",
-      content: "We use your data to: provide and improve our services; respond to your inquiries; maintain short-term conversation context in Messenger Assistants; detect and respond in your preferred language; analyze site usage and performance; maintain security; and comply with legal obligations. We do not use Messenger data for advertising, profiling, or resale."
+      content: "We use your data to: provide and improve our services; respond to your inquiries; answer messages and comments on Facebook and Instagram on behalf of the business you contacted; maintain short-term conversation context; detect and respond in your preferred language; let a business owner publish, delete, and review the performance of their own Instagram posts; analyze site usage and performance; maintain security; and comply with legal obligations. We do not use Messenger or Instagram data for advertising, profiling, or resale."
     },
     {
       title: "Data Retention",
-      content: "Website data: Retained as long as necessary to provide the services you requested, or as required by law.\n\nMessenger Assistant data: Stored temporarily in Cloudflare Workers KV and automatically deleted on a rolling schedule — conversation history: 1 hour; language preference: 1 hour; handoff state: 30 minutes. We do not maintain long-term storage of Messenger conversations."
+      content: "Website data: Retained as long as necessary to provide the services you requested, or as required by law.\n\nMessenger Assistant data: Stored temporarily in Cloudflare Workers KV and automatically deleted on a rolling schedule — conversation history: 1 hour; language preference: 1 hour; handoff state: 30 minutes. We do not maintain long-term storage of Messenger conversations.\n\nInstagram data: Conversation history is stored in Cloudflare Workers KV and deleted automatically after 1 hour, the same as Messenger. The operator console reads conversations and comments live from Instagram each time it is opened and keeps no copy. When you unsend an Instagram message, the assistant sends no reply and the stored history for that conversation is cleared. A picture a business owner uploads to publish is kept for 24 hours so Instagram can fetch it.\n\nComments on Facebook and Instagram: To avoid replying twice to the same comment, we keep a record that the comment was already handled. The record holds only the comment ID, never the comment text, and is deleted after 7 days."
     },
     {
       title: "Third-Party Processors",
-      content: "We do not sell or rent your personal data. For the Messenger Assistant product, your messages are transmitted to the following processors: Meta Platforms, Inc. — delivers messages via the Messenger Platform; Anthropic, PBC — provides the Claude AI model that generates responses; Cloudflare, Inc. — hosts the Worker, provides KV storage, Vectorize vector database, and AI Gateway routing; Functional Software, Inc. (Sentry) — receives error reports for monitoring purposes. For general website operations, we may use analytics providers and email services."
+      content: "We do not sell or rent your personal data. We use the following processors: Vercel Inc. — hosts the cushlabs.ai website; when a business connects its Facebook Page, the confirmation page address includes the Page's name and ID, which appear in Vercel's request logs; Upstash, Inc. — enforces message rate limits and skips a message sent twice in a row on Messenger; it stores the Page ID, the sender's ID, and a fingerprint of the message (not its text), and each entry expires within about 2 hours; Functional Software, Inc. (Sentry) — receives error reports for monitoring purposes; Cloudflare, Inc. — hosts the Worker, provides KV storage, Vectorize vector database, and AI Gateway routing; Anthropic, PBC — provides the Claude AI model that generates responses. Messages and comments reach us through Meta's Messenger and Instagram platforms, which Meta Platforms, Inc. operates under its own policies. For general website operations, we may use analytics providers and email services."
     },
     {
       title: "Your Rights",
@@ -41,7 +41,7 @@ const content = {
     },
     {
       title: "Cookies",
-      content: "Our website may use cookies to enhance your browsing experience. You can manage cookie preferences in your browser settings. Messenger Assistants do not use cookies."
+      content: "Our website may use cookies to enhance your browsing experience. You can manage cookie preferences in your browser settings. The assistant does not use cookies on Messenger or Instagram."
     },
     {
       title: "Children's Privacy",

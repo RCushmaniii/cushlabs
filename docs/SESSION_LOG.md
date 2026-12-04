@@ -12,7 +12,7 @@
 > Resolved items collapse to one line under [Resolved](#resolved-technical-debt); the trail stays so a
 > future session does not re-litigate a settled decision.
 
-**23 open** · 24 resolved · last reconciled 2026-10-20 · #45–#47 added 2026-12-02
+**24 open** · 24 resolved · last reconciled 2026-10-20 · #45–#47 added 2026-12-02 · #48 added 2026-12-04
 
 ### #44 — Nothing between CI and the visitor: production was never measured, and the edge is cold for 120 of 135 pages
 
@@ -381,6 +381,23 @@ through the `/consultation` form.
 **Next:** reconcile `src/pages/{,es/}privacy.astro` against `workers/booking-worker.js` and
 `workers/lib/booking-confirm.js` with the `legal-pages` skill (its §1.3 audit), reusing the
 processor list in `workers/lib/camila-privacy.js`. Bundle with #45.
+
+### #48 — The Messenger retention list on /privacy/ does not match the bot's code
+
+**Medium** · opened 2026-12-04 · found while adding Instagram for App Review; left alone because
+that brief said to change nothing else
+
+The "Messenger Assistant data" line on `src/pages/{,es/}privacy.astro` says handoff state lasts 30
+minutes and "we do not maintain long-term storage". In `cushlabs-messenger-bot/src/lib/memory.ts`,
+handoff state is `AUTO_QUIET_TTL` 10 minutes (sliding) or `MANUAL_QUIET_TTL` 8 hours, and several
+markers keyed on the Page ID plus the customer's PSID are not disclosed at all. The longest is
+`closing-seen:` (`CLOSING_SEEN_TTL`, 180 days: "this customer already got the closing block"). The
+others are a 24-hour closing follow-up, 2-hour sent-message IDs and handback, a 90-minute takeover
+marker and 1-hour notified/escalation markers. None of them holds message text.
+
+**Next:** with the `legal-pages` skill, rewrite that one line from the constants in `memory.ts`
+(quoted, not rounded), say plainly that a no-text marker can last 180 days, and bump both
+effective dates. Bundle with #45 and #46 so the page is touched once.
 
 ### #47 — The Camila demo's promotions run out on 2027-02-28
 
@@ -1106,6 +1123,33 @@ In-window utility templates and service messages start being charged. This is th
 cost question the WhatsApp demo-swap decision has been waiting on.
 
 ## Session History
+
+## Session: 2026-12-04 — Privacy policy and data deletion page cover Instagram for App Review
+
+**Shipped:** `/privacy/` and `/data-deletion/`, EN + ES, updated before a Meta App Review submission
+for the Instagram permissions. Every new sentence was checked against `cushlabs-messenger-bot` (read
+only):
+
+- **Channels:** Instagram DMs, Instagram comments and Facebook Page comments are named next to
+  Messenger.
+- **Instagram data:** the customer's IGSID, username, DM and comment text, and timestamps. For the
+  business's own account: username, ID, posts and insights (`admin-instagram-content.ts`, where
+  publishing and deleting also happen).
+- **Retention:**
+  - Instagram history lasts 1 hour (`HISTORY_TTL`).
+  - The console reads live and keeps no copy (`admin-instagram-messages.ts`).
+  - An unsent message clears that thread's history (`instagram-message.ts`, `is_deleted`).
+  - An image staged for publishing is kept 24 hours (`IG_IMAGE_TTL_S`). This was not in the brief, but it is in the code.
+  - The comment-handled marker (ID only, 7 days, `COMMENT_HANDLED_TTL`) covers Facebook comments too, not only Instagram.
+- **Processors** now match the App Review list (Vercel, Upstash, Sentry, Cloudflare, Anthropic):
+  - Vercel hosts the site, and the Page name and ID reach its logs through the `/messenger-assistant/connected/` redirect (`oauth.ts`).
+  - Upstash holds the Messenger rate-limit and repeat-guard keys: Page ID, sender ID and a message hash, expiring within about 2 hours (`ratelimit.ts`, `repeat-guard.ts`).
+  - Meta was moved out of the processor list into a sentence saying it operates the platforms.
+- **Deletion page:** Option D (Instagram DM), Instagram username as an identifier, and Accounts
+  Center next to Facebook's settings.
+
+**Flagged:** tech debt #48 (the existing Messenger retention line does not match `memory.ts`;
+untouched because the brief said to change nothing else).
 
 ## Session: 2026-12-02 — Camila rebuilt as a medspa front desk with real prices; Sentry cron false alarm fixed
 
