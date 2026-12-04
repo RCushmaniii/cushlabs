@@ -12,7 +12,7 @@
 > Resolved items collapse to one line under [Resolved](#resolved-technical-debt); the trail stays so a
 > future session does not re-litigate a settled decision.
 
-**24 open** · 24 resolved · last reconciled 2026-10-20 · #45–#47 added 2026-12-02 · #48 added 2026-12-04
+**23 open** · 25 resolved · last reconciled 2026-10-20 · #45–#47 added 2026-12-02 · #48 opened and resolved 2026-12-04
 
 ### #44 — Nothing between CI and the visitor: production was never measured, and the edge is cold for 120 of 135 pages
 
@@ -382,23 +382,6 @@ through the `/consultation` form.
 `workers/lib/booking-confirm.js` with the `legal-pages` skill (its §1.3 audit), reusing the
 processor list in `workers/lib/camila-privacy.js`. Bundle with #45.
 
-### #48 — The Messenger retention list on /privacy/ does not match the bot's code
-
-**Medium** · opened 2026-12-04 · found while adding Instagram for App Review; left alone because
-that brief said to change nothing else
-
-The "Messenger Assistant data" line on `src/pages/{,es/}privacy.astro` says handoff state lasts 30
-minutes and "we do not maintain long-term storage". In `cushlabs-messenger-bot/src/lib/memory.ts`,
-handoff state is `AUTO_QUIET_TTL` 10 minutes (sliding) or `MANUAL_QUIET_TTL` 8 hours, and several
-markers keyed on the Page ID plus the customer's PSID are not disclosed at all. The longest is
-`closing-seen:` (`CLOSING_SEEN_TTL`, 180 days: "this customer already got the closing block"). The
-others are a 24-hour closing follow-up, 2-hour sent-message IDs and handback, a 90-minute takeover
-marker and 1-hour notified/escalation markers. None of them holds message text.
-
-**Next:** with the `legal-pages` skill, rewrite that one line from the constants in `memory.ts`
-(quoted, not rounded), say plainly that a no-text marker can last 180 days, and bump both
-effective dates. Bundle with #45 and #46 so the page is touched once.
-
 ### #47 — The Camila demo's promotions run out on 2027-02-28
 
 **Low** · opened 2026-12-02
@@ -544,6 +527,7 @@ ES privacy names LFPDPPP / derechos ARCO (PR #86); EN still says generic "depend
 
 Kept for the trail. Newest numbers first.
 
+- **#48 The Messenger retention line on /privacy/ did not match the bot's code** — Resolved 2026-12-04. `src/pages/{,es/}privacy.astro` and `src/pages/{,es/}data-deletion.astro` now quote each per-customer KV record from `cushlabs-messenger-bot/src/lib/memory.ts`: handoff state 10 min sliding (`AUTO_QUIET_TTL`) or 8 h (`MANUAL_QUIET_TTL`), the no-text short-term records (1 h / 90 min / 2 h / 24 h), and the 180-day `closing-seen:` marker (`CLOSING_SEEN_TTL`). Re-check these pages whenever a `_TTL` constant in `memory.ts` changes.
 - **#28 Pain-point cards had a hover state but no click** — Resolved 2026-09-30. Removed the border/shadow hover and the `group-hover` icon fill from the card and icon tile in `src/components/home2/PainPoints.astro`, matching `WhyMe.astro` (PR #318). One component serves EN and ES. (The _other_ #28, the `SUPABASE_SECRET` history item, is unrelated and still open.)
 - **#8 Self-portfolio `demoUrl` pointed at the non-www apex** — Resolved 2026-09-02 (PR #300). `src/data/projectDetails.ts:146` now `https://www.cushlabs.ai/`, which removes the only redirecting internal link on the site (a 307 on 4 pages, Ahrefs 3XX warning). IndexNow submitted after merge.
 - **#19 Booking success announced without verification** — Resolved 2026-08-20 (PR #270). `data.ok` was the entire success test, so a worker replying ok without creating an event still rendered "You're Booked." `eventId` and `meetLink` had been in `BookingResponse` since the worker was written and neither was ever read. Now a missing `eventId` throws instead of claiming success, and the Meet link plus a booking reference render when returned — the join link is built in JS rather than shipping a dead `href="#"`. Verified by driving the real wizard with a mocked API in both directions. Two things found while in there: the summary said **"Central Time (GMT-6)"**, which is ambiguous and wrong for half the year for a US visitor (US Central shifts; Mexico City is UTC−6 year-round) — now "Mexico City time (UTC−6)" in both languages; and `PUBLIC_BOOKING_API_URL` was missing from `.env.example`, so an unset value silently disabled the primary conversion page with no build error.
@@ -1148,8 +1132,9 @@ only):
 - **Deletion page:** Option D (Instagram DM), Instagram username as an identifier, and Accounts
   Center next to Facebook's settings.
 
-**Flagged:** tech debt #48 (the existing Messenger retention line does not match `memory.ts`;
-untouched because the brief said to change nothing else).
+**Flagged, then fixed the same day:** tech debt #48. The existing Messenger retention line said 30
+minutes and "nothing long term"; it now quotes every per-customer record in `memory.ts`, including
+the 180-day no-text closing marker, on both pages in both languages.
 
 ## Session: 2026-12-02 — Camila rebuilt as a medspa front desk with real prices; Sentry cron false alarm fixed
 

@@ -54,7 +54,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             ))}
           </ul>
           <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            Todos los datos se almacenan en Cloudflare Workers KV y se eliminan automáticamente: el historial de conversación y la preferencia de idioma después de 1 hora; el estado de transferencia después de 30 minutos. El historial de conversación de Instagram también se elimina después de 1 hora. El registro de que un comentario ya se atendió contiene solo el ID del comentario, nunca su texto, y se elimina después de 7 días. En la mayoría de los casos, tus datos ya han expirado antes de que llegue una solicitud.
+            Todos los datos se almacenan en Cloudflare Workers KV y se eliminan automáticamente: el historial de conversación y la preferencia de idioma después de 1 hora; el estado de transferencia 10 minutos después de la última respuesta de una persona, o hasta 8 horas cuando el negocio pausa el asistente manualmente. Otros registros de corto plazo no contienen el texto de tus mensajes y se eliminan en un plazo de 1 a 24 horas, salvo la nota de que ya recibiste el mensaje de cierre del negocio, que se elimina después de 180 días. El historial de conversación de Instagram también se elimina después de 1 hora. El registro de que un comentario ya se atendió contiene solo el ID del comentario, nunca su texto, y se elimina después de 7 días. En la mayoría de los casos, tus datos ya han expirado antes de que llegue una solicitud.
           </p>
         </div>
 

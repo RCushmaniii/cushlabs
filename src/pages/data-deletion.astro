@@ -54,7 +54,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             ))}
           </ul>
           <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            All data is stored in Cloudflare Workers KV and automatically deleted: conversation history and language preferences after 1 hour, handoff state after 30 minutes. Instagram conversation history is also deleted after 1 hour. The record that a comment was already handled holds only the comment ID, never its text, and is deleted after 7 days. In most cases your data has already expired before a request arrives.
+            All data is stored in Cloudflare Workers KV and automatically deleted: conversation history and language preferences after 1 hour; handoff state 10 minutes after a person's last reply, or up to 8 hours when the business pauses the assistant by hand. Other short-term records hold no message text and are deleted within 1 to 24 hours, except a note that you already received the business's closing message, which is deleted after 180 days. Instagram conversation history is also deleted after 1 hour. The record that a comment was already handled holds only the comment ID, never its text, and is deleted after 7 days. In most cases your data has already expired before a request arrives.
           </p>
         </div>
 
