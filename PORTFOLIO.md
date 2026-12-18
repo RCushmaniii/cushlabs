@@ -46,7 +46,7 @@ case_study_url: ""
 
 problem: "Bilingual marketing sites go stale the moment you stop hand-updating them. Portfolio pages die after three or four projects because the maintenance cost multiplies across languages. Third-party booking widgets break design consistency and add a monthly fee."
 
-solution: "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES parity is enforced at build time, so neither language can quietly drift from the other — the build fails instead."
+solution: "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build."
 
 metrics:
   - "36 portfolio projects synced automatically from GitHub with zero manual data entry"
@@ -63,7 +63,7 @@ key_outcomes:
   - "6 automated pre-deploy checks enforcing bilingual parity, secret scanning, and build validation"
   - "Sub-second page loads with static HTML edge-cached globally"
   - "$0/month booking system via Cloudflare Workers replacing $8-16/month Calendly"
-  - "100% EN/ES content parity enforced at build time — no language drift"
+  - "EN/ES translation-key parity enforced at build time — a missing key blocks the deploy"
 
 tech_stack:
   - "Astro 6.1"
@@ -137,7 +137,7 @@ For businesses operating in the US-Mexico corridor, this isn't an abstract SEO c
 
 **The math is unforgiving.** A bilingual site has twice the content surface area, twice the SEO metadata, twice the translation keys, and roughly 2.5x the coordination overhead (because you have to verify parity, not just create content). Manual processes fail at this scale. Not because people are careless, but because coordination overhead grows until something gets missed, and "something" is always the language that gets less daily attention.
 
-**What this site does differently:** The build system diffs every translation key between English and Spanish before deployment. If a key exists in one language but not the other, the deploy is blocked with a specific error naming the missing key. Bilingual parity isn't maintained through discipline — it's enforced mechanically. You literally cannot deploy a version where the two languages have drifted apart.
+**What this site does differently:** The build system diffs every translation key between English and Spanish before deployment. If a key exists in one language but not the other, the deploy is blocked with a specific error naming the missing key. Key parity isn't maintained through discipline — it's enforced mechanically, so a page can't ship with a translation key that exists in only one language.
 
 ### Your Booking Widget Is Undermining Your Sales Pitch
 
@@ -255,7 +255,7 @@ For enterprise companies, there are security teams and automated scanning tools.
 
 Most websites are built once and then maintained reluctantly. Updates happen when someone remembers. Quality depends on who's paying attention that week. Content freshness decays until someone notices and fixes it in a burst of effort — which itself decays over the following months.
 
-This site inverts that model. The portfolio updates itself from the work you're already doing. The bilingual parity is mechanically enforced. The security scanning runs on every deploy. Quality isn't maintained — it's guaranteed by the architecture. The site doesn't need a "website person." It needs nothing, because the system handles what humans forget.
+This site inverts that model. The portfolio is generated from the work you're already doing. Translation-key parity is mechanically enforced. The security scanning runs on every deploy. Quality checks are built into the architecture instead of left to memory. The site doesn't need a "website person," because the system handles much of what humans forget.
 
 For a business owner, this means the website stops being a to-do item and starts being an asset that compounds. Every new project automatically strengthens the portfolio. Every deploy automatically passes quality checks. The site gets better over time, without requiring more time.
 
@@ -335,7 +335,7 @@ The underlying principle is universal: **automate what humans forget, enforce wh
 | Total infrastructure cost       | $384-1,968/year                         | ~$12/year (domain only)               |
 | Page load time                  | 1.5-4s (typical full-stack app)         | <1s (static CDN, global edge)         |
 | Security scanning               | Manual / never                          | Automated on every deploy             |
-| Translation parity verification | Manual spot-check                       | Mechanical enforcement, 100% coverage |
+| Translation parity verification | Manual spot-check                       | Mechanical enforcement on every key   |
 | Portfolio projects displayed    | 3-5 (manual maintenance ceiling)        | 27+ (automated, growing)              |
 | Headcount for website ops       | 0.25-0.5 FTE equivalent                 | 0 FTE                                 |
 

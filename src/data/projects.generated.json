@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-31T18:13:42.748Z",
-  "count": 36,
+  "generatedAt": "2026-12-18T06:23:42.841Z",
+  "count": 37,
   "projects": [
     {
       "id": 1108213747,
@@ -10,7 +10,7 @@
       "summary": "> Most website visitors leave without asking the question that would have led to a sale.",
       "url": "https://github.com/RCushmaniii/ai-chatbot-saas",
       "demoUrl": "https://www.soyconverso.com",
-      "liveUrl": "",
+      "liveUrl": "https://www.soyconverso.com/",
       "homepage": "https://www.soyconverso.com",
       "topics": [],
       "categories": [
@@ -44,14 +44,14 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 1526476,
+        "TypeScript": 1526823,
         "PLpgSQL": 29783,
         "JavaScript": 24396,
         "CSS": 10362
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:20:43Z",
+      "lastPushed": "2026-12-18T06:18:15Z",
       "createdAt": "2025-12-02T07:09:31Z",
       "isFeatured": true,
       "isArchived": false,
@@ -59,7 +59,7 @@
       "tagline": "Bilingual AI chatbot platform for service businesses — handles front desk and sales conversations 24/7",
       "thumbnail": "https://cdn.cushlabs.ai/ai-chatbot-saas/images/portfolio/ai-chatbot-saas-thumb.webp",
       "problem": "Service businesses in bilingual markets lose leads outside business hours\nand can't afford round-the-clock bilingual staff. Generic chatbots hallucinate\nanswers because they don't know the business. This platform gives each tenant\na knowledge-grounded AI assistant that answers accurately in English or Spanish,\nqualifies leads, and hands off to humans when needed.\n",
-      "solution": "A deterministic RAG pipeline retrieves verified content from each tenant's own\nknowledge base and injects it into the prompt, so answers are grounded in facts and\ncite their sources instead of hallucinating. Native bilingual generation detects the\ncustomer's language on the first message and responds naturally in English or Spanish —\nnot auto-translation. A self-service admin dashboard lets non-technical owners ingest\ncontent, design conversation playbooks visually, manage leads, and handle billing,\nwhile a single embeddable script tag drops the assistant into any website.\n",
+      "solution": "A deterministic RAG pipeline retrieves verified content from each tenant's own\nknowledge base and injects it into the prompt, so answers are grounded in facts and\ncite their sources so every answer can be checked. Native bilingual generation detects the\ncustomer's language on the first message and responds naturally in English or Spanish —\nnot auto-translation. A self-service admin dashboard lets non-technical owners ingest\ncontent, design conversation playbooks visually, manage leads, and handle billing,\nwhile a single embeddable script tag drops the assistant into any website.\n",
       "keyFeatures": [
         "Multi-tenant SaaS with full data isolation per business",
         "RAG-powered answers grounded in verified business content",
@@ -69,8 +69,8 @@
         "One-tag embeddable widget for any website"
       ],
       "metrics": [
-        "24/7 bilingual lead capture — recovers the 30-50% of inquiries that arrive after hours",
-        "Knowledge-grounded answers with source citations — eliminates chatbot hallucination on pricing and services",
+        "24/7 bilingual lead capture — answers the inquiries that arrive after hours and on weekends",
+        "Knowledge-grounded answers with source citations — guardrails that tie pricing and service answers to the business's own content",
         "Zero-developer setup — owners configure knowledge, playbooks, and billing entirely self-service",
         "Sub-second time-to-first-token via streaming chat from GPT-4o"
       ],
@@ -177,7 +177,7 @@
       "status": "Production",
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 1309675,
+        "TypeScript": 1309080,
         "PLpgSQL": 24525,
         "JavaScript": 19357,
         "CSS": 8564,
@@ -185,7 +185,7 @@
       },
       "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:20:52Z",
+      "lastPushed": "2026-12-10T21:43:04Z",
       "createdAt": "2025-11-23T00:24:28Z",
       "isFeatured": true,
       "isArchived": false,
@@ -314,15 +314,15 @@
       "status": "Production",
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 2617350,
-        "JavaScript": 400255,
+        "TypeScript": 2758565,
+        "JavaScript": 464150,
         "PowerShell": 8895,
         "CSS": 6629,
         "HTML": 1562
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:25:04Z",
+      "lastPushed": "2026-12-18T06:14:37Z",
       "createdAt": "2026-04-06T23:20:56Z",
       "isFeatured": true,
       "isArchived": false,
@@ -340,7 +340,7 @@
         "One Worker, many client Pages — a new client onboards as configuration, with no code change and no Meta re-review"
       ],
       "metrics": [
-        "2 live client Pages running on a single Worker deployment",
+        "2 live Pages (New York English, CushLabs) served from one Worker deployment",
         "485 automated tests across 29 files, covering the decision layer and not just API plumbing",
         "53 scripted QA scenarios run against production before a client goes live, cross-tenant isolation included",
         "~50 seconds from merge to live, typecheck and tests gated"
@@ -470,13 +470,14 @@
       "language": "HTML",
       "languages": {
         "HTML": 516882,
-        "JavaScript": 184381,
+        "JavaScript": 303463,
         "CSS": 8475,
+        "Shell": 1764,
         "Dockerfile": 768
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-30T01:37:28Z",
+      "lastPushed": "2026-12-18T06:14:57Z",
       "createdAt": "2026-02-23T01:31:09Z",
       "isFeatured": true,
       "isArchived": false,
@@ -484,7 +485,7 @@
       "tagline": "AI phone agents that answer calls, qualify leads, and book appointments — 24/7, under 500ms response",
       "thumbnail": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-thumb.webp",
       "problem": "Businesses lose leads to unanswered calls, voicemail black holes, and hold-time abandonment. Hiring receptionists is expensive and still leaves gaps outside business hours. Existing IVR systems frustrate callers with rigid menu trees that never actually solve the problem.",
-      "solution": "Production AI voice agents that handle inbound and outbound calls with natural conversation, qualify leads in real time, book appointments directly into Google Calendar, and answer FAQs — 24/7 with sub-500ms response times and zero hold times.",
+      "solution": "Production AI voice agents that handle inbound and outbound calls with natural conversation, qualify leads in real time, book appointments directly into Google Calendar, and answer FAQs — 24/7, with sub-500ms response times, designed so callers are not put on hold.",
       "keyFeatures": [
         "5 production demo agents: Clara (lead qualification), James (appointment booking), Sophia (med spa front desk), Mike (home services dispatch), David (real estate outbound setter)",
         "First outbound AI calling agent — David proactively calls prospects, qualifies buyers, and books property tours via Twilio PSTN",
@@ -503,7 +504,7 @@
       "metrics": [
         "Sub-500ms voice response time",
         "5 live production demo agents (4 inbound + 1 outbound)",
-        "24/7 availability with zero hold times",
+        "24/7 availability, designed so callers are not put on hold",
         "Real-time calendar booking mid-conversation"
       ],
       "priority": 4,
@@ -620,20 +621,20 @@
         "Neon PostgreSQL"
       ],
       "status": "Production",
-      "language": "Astro",
+      "language": "TypeScript",
       "languages": {
-        "Astro": 4229344,
-        "TypeScript": 2554563,
-        "HTML": 838639,
-        "JavaScript": 535796,
-        "Python": 52293,
-        "CSS": 40875,
-        "MDX": 23889,
-        "PLpgSQL": 6175
+        "TypeScript": 5039215,
+        "Astro": 4350482,
+        "JavaScript": 551138,
+        "CSS": 73886,
+        "Python": 66933,
+        "MDX": 23894,
+        "PLpgSQL": 6175,
+        "HTML": 74
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-14T16:17:52Z",
+      "lastPushed": "2026-12-17T03:13:18Z",
       "createdAt": "2025-03-23T03:27:14Z",
       "isFeatured": true,
       "isArchived": false,
@@ -770,14 +771,14 @@
       "status": "Production",
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 599464,
+        "TypeScript": 607611,
         "HTML": 132762,
-        "JavaScript": 34904,
+        "JavaScript": 39504,
         "CSS": 439
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-30T01:37:23Z",
+      "lastPushed": "2026-12-18T06:14:43Z",
       "createdAt": "2026-06-13T19:20:38Z",
       "isFeatured": true,
       "isArchived": false,
@@ -793,8 +794,8 @@
         "One approved Meta app serves every tenant — onboarding is configuration, not a new deploy or a new review",
         "Reminders and confirmations run unattended on a schedule, so follow-up never depends on anyone remembering",
         "Built from a system already live in production, so the multi-tenant rewrite started from proven behavior",
-        "A real business completed Embedded Signup end to end and was sending the same day",
-        "Client credentials renew themselves on a schedule, so a connection never lapses and no client is ever asked to reconnect",
+        "Embedded Signup proven end to end: a separate Business Portfolio created its own WhatsApp account and verified number and was sending the same day",
+        "Client credentials renew themselves on a schedule, designed so a connection does not lapse and clients are not asked to reconnect",
         "A client's Google Calendar becomes their appointment list, so onboarding is a shared calendar rather than data entry",
         "Every message is counted against what Meta actually charged for it, per client and per category"
       ],
@@ -881,7 +882,7 @@
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:20:45Z",
+      "lastPushed": "2026-12-01T15:01:08Z",
       "createdAt": "2026-03-06T18:20:23Z",
       "isFeatured": true,
       "isArchived": false,
@@ -1004,16 +1005,16 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 1922405,
+        "TypeScript": 1937708,
         "JavaScript": 93462,
         "HTML": 29745,
-        "CSS": 17107,
+        "CSS": 17203,
         "Shell": 6070,
         "Dockerfile": 2796
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:20:54Z",
+      "lastPushed": "2026-12-03T17:49:48Z",
       "createdAt": "2026-10-25T21:28:46Z",
       "isFeatured": true,
       "isArchived": false,
@@ -1134,13 +1135,13 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 716290,
+        "TypeScript": 862963,
         "JavaScript": 5620,
         "CSS": 469
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-29T16:24:16Z",
+      "lastPushed": "2026-12-03T03:38:03Z",
       "createdAt": "2026-06-24T23:58:40Z",
       "isFeatured": false,
       "isArchived": false,
@@ -1270,13 +1271,13 @@
       "status": "Production",
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 737253,
-        "JavaScript": 17211,
+        "TypeScript": 735728,
+        "JavaScript": 17377,
         "CSS": 7375
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-31T10:00:59Z",
+      "lastPushed": "2026-12-08T14:31:50Z",
       "createdAt": "2026-03-17T18:08:51Z",
       "isFeatured": false,
       "isArchived": false,
@@ -1399,7 +1400,7 @@
       },
       "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:20:46Z",
+      "lastPushed": "2026-12-18T04:14:22Z",
       "createdAt": "2025-12-20T10:31:00Z",
       "isFeatured": true,
       "isArchived": false,
@@ -1679,8 +1680,7 @@
         "EasyOCR",
         "Anthropic SDK (Claude Vision)",
         "LaMa Inpainting (Replicate)",
-        "Florence-2 (Replicate)",
-        "Grounded SAM (Replicate)",
+        "SAM (Replicate)",
         "FastAPI + Uvicorn",
         "Pillow + NumPy",
         "PyMuPDF (fitz)",
@@ -1692,13 +1692,13 @@
       "status": null,
       "language": "Python",
       "languages": {
-        "Python": 343068,
+        "Python": 370742,
         "Shell": 3136,
-        "Dockerfile": 1145
+        "Dockerfile": 992
       },
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:54:17Z",
+      "lastPushed": "2026-12-03T02:44:21Z",
       "createdAt": "2026-03-09T19:14:08Z",
       "isFeatured": false,
       "isArchived": false,
@@ -1706,12 +1706,12 @@
       "tagline": "Remove baked-in watermarks from images, PDFs, and presentations with a layered AI detection pipeline and neural inpainting",
       "thumbnail": "https://cdn.cushlabs.ai/cushlabs-ai-unwatermark/images/portfolio/unwatermark-thumb.webp",
       "problem": "Exported slide decks and documents embed watermarks directly into raster images — there's no\nlayer to delete. NotebookLM, stock photo sites, and draft PDFs all produce files where the\nwatermark pixels replace original content. Manual Photoshop cleanup doesn't scale across\ndozens of slides. Unwatermark automates detection and removal using AI vision models and\nneural inpainting to produce clean, professional files in seconds.\n",
-      "solution": "A layered AI detection pipeline tries the cheapest method first and escalates only when needed:\nEasyOCR catches text watermarks, Florence-2 and Grounded SAM handle visual detection with\npixel-perfect masks, and Claude Vision serves as a fallback for non-standard cases. LaMa neural\ninpainting then reconstructs the content beneath the watermark instead of cloning or blurring,\nwhile up to three detect-remove passes catch any residual marks. Format-specific handlers\nprocess images, PDFs, and PPTX files through the same core pipeline.\n",
+      "solution": "A layered AI detection pipeline tries the cheapest method first and escalates only when needed:\ntemplate matching catches known watermarks such as NotebookLM's for free, EasyOCR catches text\nwatermarks on local installs, and Claude Vision handles everything else, with SAM turning each\nvision detection into a pixel-perfect mask. LaMa neural\ninpainting then reconstructs the content beneath the watermark instead of cloning or blurring,\nwhile up to three detect-remove passes catch any residual marks. Format-specific handlers\nprocess images, PDFs, and PPTX files through the same core pipeline.\n",
       "keyFeatures": [
-        "Layered detection pipeline: EasyOCR → Florence-2 → Grounded SAM → Claude Vision → heuristic",
+        "Layered detection pipeline: template matching → EasyOCR → Claude Vision + SAM masking → heuristic",
         "LaMa neural inpainting produces artifact-free results that preserve surrounding content",
         "Multi-pass removal catches residual watermarks across up to 3 detect-remove cycles",
-        "SAM pixel-perfect masking limits removal to actual watermark pixels — no collateral damage",
+        "SAM pixel-perfect masking limits removal to actual watermark pixels, protecting nearby content",
         "Processes 14-slide PPTX exports in under 60 seconds via Replicate API",
         "Supports images, PDFs, and PPTX with format-specific handlers",
         "Drag-and-drop web UI with real-time NDJSON streaming progress"
@@ -1719,7 +1719,7 @@
       "metrics": [
         "Clean PPTX, PDF, and image exports in under a minute",
         "Neural inpainting output visually indistinguishable from unwatermarked originals",
-        "Orchestrates 4+ ML models with cost-aware fallback routing",
+        "Orchestrates Claude Vision, SAM and LaMa with cost-aware fallback routing",
         "Zero image-editing skill required — simple drag-and-drop web interface"
       ],
       "priority": 13,
@@ -1789,7 +1789,7 @@
         "React 19",
         "TypeScript",
         "Flask / Python 3.11",
-        "OpenAI GPT-4",
+        "OpenAI API",
         "Stripe",
         "Clerk",
         "Neon PostgreSQL",
@@ -1801,17 +1801,18 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 542564,
-        "Python": 323031,
+        "TypeScript": 544739,
+        "Python": 345466,
         "JavaScript": 19451,
         "HTML": 4077,
         "Batchfile": 2499,
         "CSS": 2294,
-        "Dockerfile": 1189
+        "Shell": 1928,
+        "Dockerfile": 1599
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:58:58Z",
+      "lastPushed": "2026-12-03T02:47:29Z",
       "createdAt": "2025-11-05T18:11:38Z",
       "isFeatured": false,
       "isArchived": false,
@@ -1819,7 +1820,7 @@
       "tagline": "AI-powered ATS resume optimization with bilingual support and instant feedback",
       "thumbnail": "https://cdn.cushlabs.ai/ai-resume-tailor/images/ai-resume-tailor-thumb.jpg",
       "problem": "Over 75% of resumes are rejected by Applicant Tracking Systems before a human ever sees them.\nJob seekers submit into a black box with no visibility into why they're filtered out. Existing\ntools charge upfront, require accounts, or provide generic advice not tied to the specific posting.\nThe Latin American market is further underserved by English-only tools.\n",
-      "solution": "GPT-4 returns structured JSON with a match score, keyword gaps, and severity-coded\nsuggestions, all parsed into type-safe TypeScript interfaces on the frontend. Guests\nget 5 free analyses with no account required, so the product delivers value before\nasking for anything in return. Full bilingual i18n makes English and Spanish first-class\ncitizens across every UI element, error message, and analysis output, and a privacy-first\narchitecture never persists resume data.\n",
+      "solution": "The model returns structured JSON with a match score, keyword gaps, and severity-coded\nsuggestions, all parsed into type-safe TypeScript interfaces on the frontend. Guests\nget 5 free analyses with no account required, so the product delivers value before\nasking for anything in return. Full bilingual i18n makes English and Spanish first-class\ncitizens across every UI element, error message, and analysis output, and a privacy-first\narchitecture never persists resume data.\n",
       "keyFeatures": [
         "Structured ATS feedback in under 10 seconds",
         "5 free analyses before any signup prompt — value delivered first",
@@ -2187,7 +2188,7 @@
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:54:13Z",
+      "lastPushed": "2026-12-05T02:55:05Z",
       "createdAt": "2026-03-08T19:31:57Z",
       "isFeatured": false,
       "isArchived": false,
@@ -2742,9 +2743,9 @@
       "status": null,
       "language": "Python",
       "languages": {
-        "Python": 749749,
-        "TypeScript": 640727,
-        "PLpgSQL": 126082,
+        "Python": 783149,
+        "TypeScript": 640806,
+        "PLpgSQL": 131361,
         "Shell": 11977,
         "HTML": 11157,
         "CSS": 5298,
@@ -2754,7 +2755,7 @@
       },
       "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:54:11Z",
+      "lastPushed": "2026-12-03T05:32:10Z",
       "createdAt": "2025-12-16T02:09:11Z",
       "isFeatured": false,
       "isArchived": false,
@@ -2874,15 +2875,15 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 181574,
-        "Astro": 86603,
-        "JavaScript": 20715,
+        "TypeScript": 266999,
+        "Astro": 104022,
+        "JavaScript": 21073,
         "Python": 14928,
-        "CSS": 3756
+        "CSS": 4651
       },
       "stars": 1,
       "forks": 1,
-      "lastPushed": "2026-10-29T16:24:22Z",
+      "lastPushed": "2026-12-13T05:42:12Z",
       "createdAt": "2026-03-03T07:21:12Z",
       "isFeatured": false,
       "isArchived": false,
@@ -2991,15 +2992,15 @@
       "status": "Production",
       "language": "Python",
       "languages": {
-        "Python": 569903,
-        "TypeScript": 20525,
+        "Python": 613882,
+        "TypeScript": 39847,
         "PowerShell": 4838,
-        "Inno Setup": 3850,
+        "Inno Setup": 4055,
         "Batchfile": 240
       },
       "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-29T16:25:04Z",
+      "lastPushed": "2026-12-07T00:48:20Z",
       "createdAt": "2025-10-23T22:24:30Z",
       "isFeatured": false,
       "isArchived": false,
@@ -3373,15 +3374,15 @@
       "status": null,
       "language": "Astro",
       "languages": {
-        "Astro": 1123381,
-        "TypeScript": 454904,
-        "JavaScript": 242354,
+        "Astro": 1132429,
+        "TypeScript": 475977,
+        "JavaScript": 322066,
         "CSS": 11054,
         "Python": 6606
       },
       "stars": 3,
       "forks": 0,
-      "lastPushed": "2026-10-31T17:26:57Z",
+      "lastPushed": "2026-12-18T04:14:02Z",
       "createdAt": "2026-01-08T03:52:43Z",
       "isFeatured": false,
       "isArchived": false,
@@ -3389,14 +3390,14 @@
       "tagline": "Self-maintaining bilingual portfolio with serverless booking and build-time i18n enforcement",
       "thumbnail": "/images/portfolio/cushlabs-thumb.webp",
       "problem": "Bilingual marketing sites go stale the moment you stop hand-updating them. Portfolio pages die after three or four projects because the maintenance cost multiplies across languages. Third-party booking widgets break design consistency and add a monthly fee.",
-      "solution": "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES parity is enforced at build time, so neither language can quietly drift from the other — the build fails instead.",
+      "solution": "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build.",
       "keyFeatures": [
         "27+ portfolio projects synced automatically from GitHub with zero manual data entry",
         "0 KB i18n runtime overhead — 24-line custom system replaces 40KB+ i18next",
         "6 automated pre-deploy checks enforcing bilingual parity, secret scanning, and build validation",
         "Sub-second page loads with static HTML edge-cached globally",
         "$0/month booking system via Cloudflare Workers replacing $8-16/month Calendly",
-        "100% EN/ES content parity enforced at build time — no language drift"
+        "EN/ES translation-key parity enforced at build time — a missing key blocks the deploy"
       ],
       "metrics": [
         "36 portfolio projects synced automatically from GitHub with zero manual data entry",
@@ -4102,7 +4103,7 @@
       "name": "ai-stock-alert-website",
       "title": "AI StockAlert Website",
       "description": " Bilingual (EN/ES) Windows app for WhatsApp stock price alerts. Privacy-focused, no subscriptions, bring your own Finnhub API key.",
-      "summary": "> **Portfolio Demo**: This is a production-quality SaaS marketing website built to demonstrate modern web development practices. AI StockAlert is a fictional product—no software is available for downl",
+      "summary": "> AI StockAlert is a real Windows desktop app in daily use. This repository is its marketing site. The installer is published as a [release asset](https://github.com/RCushmaniii/ai-stock-alert-website",
       "url": "https://github.com/RCushmaniii/ai-stock-alert-website",
       "demoUrl": "https://aistockalert.app/",
       "liveUrl": "https://aistockalert.app/",
@@ -4146,13 +4147,13 @@
       "status": "Production",
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 162663,
+        "TypeScript": 163767,
         "CSS": 5636,
         "JavaScript": 559
       },
       "stars": 1,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:54:08Z",
+      "lastPushed": "2026-12-18T06:14:49Z",
       "createdAt": "2026-01-23T00:50:02Z",
       "isFeatured": false,
       "isArchived": false,
@@ -4219,8 +4220,8 @@
         },
         {
           "src": "https://cdn.cushlabs.ai/ai-stock-alert-website/images/ai-stockalert-website-09.png",
-          "altEn": "Tech Spec to Business Value — bilingual = 2x market, static = 100% uptime",
-          "altEs": "De Especificacion Tecnica a Valor de Negocio — bilingue = 2x mercado, estatico = 100% uptime"
+          "altEn": "Tech Spec to Business Value — bilingual = 2x market, static = no servers to maintain",
+          "altEs": "De Especificación Técnica a Valor de Negocio — bilingüe = 2x mercado, estático = sin servidores que mantener"
         },
         {
           "src": "https://cdn.cushlabs.ai/ai-stock-alert-website/images/ai-stockalert-website-10.png",
@@ -4478,7 +4479,7 @@
         "CSS": 1030,
         "JavaScript": 826
       },
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "lastPushed": "2026-10-09T14:39:11Z",
       "createdAt": "2025-12-18T20:18:05Z",
@@ -4685,6 +4686,99 @@
       ],
       "videoUrl": "https://cdn.cushlabs.ai/react-vite-tailwind-base/video/react-vite-tailwind-base-brief.mp4",
       "videoPoster": "https://cdn.cushlabs.ai/react-vite-tailwind-base/video/react-vite-tailwind-base-brief-poster.jpg"
+    },
+    {
+      "id": 1481612373,
+      "name": "cushlabs-games",
+      "title": "CushLabs Games",
+      "description": "Browser arcade games with swappable themes. Plain canvas, keyboard, touch and PlayStation controller support.",
+      "summary": "> Free arcade games that play in the browser, each with swappable theme skins, controller support, and online two-player with a room code.",
+      "url": "https://github.com/RCushmaniii/cushlabs-games",
+      "demoUrl": "https://games.cushlabs.ai/nebula-guard/?theme=ghost",
+      "liveUrl": "https://games.cushlabs.ai",
+      "homepage": "https://games.cushlabs.ai",
+      "topics": [
+        "arcade",
+        "canvas",
+        "cloudflare-workers",
+        "gamepad-api",
+        "html5-game",
+        "javascript"
+      ],
+      "categories": [
+        "Games"
+      ],
+      "tags": [
+        "arcade",
+        "canvas",
+        "cloudflare-workers",
+        "gamepad-api",
+        "html5-game",
+        "javascript",
+        "browser-games",
+        "typescript",
+        "webaudio",
+        "accessibility",
+        "cloudflare"
+      ],
+      "stack": [
+        "TypeScript",
+        "Canvas 2D",
+        "Three.js",
+        "Vite",
+        "Gamepad API",
+        "WebAudio",
+        "Cloudflare Workers + Durable Objects",
+        "Playwright"
+      ],
+      "status": null,
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 1665574,
+        "JavaScript": 160627,
+        "HTML": 98409,
+        "CSS": 40242,
+        "Python": 7252
+      },
+      "stars": 0,
+      "forks": 0,
+      "lastPushed": "2026-12-18T06:07:28Z",
+      "createdAt": "2026-12-03T03:50:23Z",
+      "isFeatured": false,
+      "isArchived": false,
+      "isPrivate": true,
+      "tagline": "Free browser arcade games with swappable theme skins, controller support, and two-player modes.",
+      "thumbnail": "https://games.cushlabs.ai/og/home.png",
+      "problem": "Kids each want \"their\" version of a game: ghosts for one, chess for another, doctors for the\nrelatives. Building a separate game per theme multiplies bugs and balancing work. CushLabs Games\nseparates mechanics from skins, so every theme shares one tested engine, and a shared shell gives\nevery game the same accessible menus, controller support and two-player modes.\n",
+      "solution": null,
+      "keyFeatures": [
+        "Ten complete games and thirty-six themes on one shared shell",
+        "Online two-player in every game with a four-letter room code, plus keyboard, touch and controller input",
+        "About 20 kB of gzipped JavaScript per game page, no third-party requests",
+        "Strict CSP verified by a headless test that fails on any console or CSP error"
+      ],
+      "metrics": [],
+      "priority": 37,
+      "dateCompleted": null,
+      "slides": [
+        {
+          "src": "https://games.cushlabs.ai/og/nebula-guard.png",
+          "altEn": "CushLabs Games",
+          "altEs": "CushLabs Games"
+        },
+        {
+          "src": "https://games.cushlabs.ai/og/brick-blitz.png",
+          "altEn": "CushLabs Games",
+          "altEs": "CushLabs Games"
+        },
+        {
+          "src": "https://games.cushlabs.ai/og/tank-duel.png",
+          "altEn": "CushLabs Games",
+          "altEs": "CushLabs Games"
+        }
+      ],
+      "videoUrl": null,
+      "videoPoster": null
     }
   ]
 }

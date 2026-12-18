@@ -32,7 +32,7 @@ export const esCardCopy: Record<string, EsCardCopy> = {
   "ny-ai-chatbot": {
     title: "Chatbot con IA para sitios web de PYMES",
     tagline:
-      "Chatbot con IA para un negocio de coaching — convierte a los visitantes del sitio en llamadas agendadas; reemplazó 4 roles",
+      "Chatbot con IA para un negocio de coaching — convierte a los visitantes del sitio en llamadas agendadas",
   },
   // Re-keyed 2026-08-06 from "cushlabs-messenger" to the surviving slug. The two
   // Messenger repos rendered as two near-identical cards; the product is now a
@@ -70,7 +70,7 @@ export const esCardCopy: Record<string, EsCardCopy> = {
   // since, so this override had been dead for five weeks.
   "ny-eng": {
     tagline:
-      "Sitio de generación de prospectos para un negocio de coaching de inglés — reemplazó 4 roles y opera por $0 al mes",
+      "Sitio de generación de prospectos para un negocio de coaching de inglés — asume cuatro funciones de agencia y opera por $0 al mes",
   },
   "biojalisco-species-id": {
     title: "Identificador de especies BioJalisco",
@@ -168,6 +168,10 @@ export const esCardCopy: Record<string, EsCardCopy> = {
     title: "Sitio web de AI StockAlert",
     tagline:
       "Sitio de marketing SaaS bilingüe — 18 rutas, probado de extremo a extremo, cero costo de servidor",
+  },
+  "cushlabs-games": {
+    tagline:
+      "Juegos arcade gratis en el navegador, con temas visuales intercambiables, soporte para control y partidas para dos jugadores",
   },
   "mazebreak-trello": {
     title: "Automatización de tablero Trello — MazeBreak",
