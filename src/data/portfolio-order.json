@@ -187,6 +187,11 @@
       "name": "react-vite-tailwind-base",
       "priority": 36,
       "featured": false
+    },
+    {
+      "name": "cushlabs-games",
+      "priority": 37,
+      "featured": false
     }
   ]
 }

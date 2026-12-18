@@ -51,7 +51,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatItDoesWellTitle: "What it does well",
       whatItDoesWell: [
         "Answers in seconds, 24/7 — a prospect messaging at 11 PM gets a real reply, not a 'we'll get back to you'",
-        "Grounded in the client's own content via RAG retrieval — accurate answers, no hallucinated pricing or policies",
+        "Grounded in the client's own content via RAG retrieval — answers drawn from the client's own pricing and policies, with source citations",
         "Truly bilingual EN/ES with automatic language detection locked per conversation — no clunky toggles",
         "Cost-aware model routing — pleasantries to a fast model, real questions to the stronger one",
         "Graceful human handover with automatic resume — the business steps in only when a customer is ready to buy",
@@ -312,7 +312,7 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       problemTitle: "El desafío",
       problemBody:
-        "Construir un sitio de marketing bilingüe para una consultoría que sirve a EE.UU. y México introduce complejidad acumulada: cada pagina necesita paridad completa de contenido en dos idiomas, el portafolio se vuelve obsoleto en el momento en que dejas de actualizarlo manualmente, los widgets de reservas de terceros rompen la consistencia del diseño, y el SEO para sitios bilingües es notoriamente complicado con hreflang, URLs canónicas y sitemaps que deben cubrir ambos idiomas correctamente. La mayoría de las soluciones involucran bibliotecas i18n pesadas, plataformas CMS y widgets de terceros embebidos — agregando costo, complejidad y overhead en runtime a lo que debería ser un sitio estático rápido.",
+        "Construir un sitio de marketing bilingüe para una consultoría que sirve a EE.UU. y México introduce complejidad acumulada: cada página necesita paridad completa de contenido en dos idiomas, el portafolio se vuelve obsoleto en el momento en que dejas de actualizarlo manualmente, los widgets de reservas de terceros rompen la consistencia del diseño, y el SEO para sitios bilingües es notoriamente complicado con hreflang, URLs canónicas y sitemaps que deben cubrir ambos idiomas correctamente. La mayoría de las soluciones involucran bibliotecas i18n pesadas, plataformas CMS y widgets de terceros embebidos — agregando costo, complejidad y overhead en runtime a lo que debería ser un sitio estático rápido.",
       resultsTitle: "Resultados",
       results: [
         "36 proyectos de portafolio sincronizados automáticamente desde GitHub sin mantenimiento manual",
@@ -320,7 +320,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "i18n sin runtime: 24 lineas de TypeScript vs ~40KB+ para i18next",
         "Flujo de reservas crea eventos de Google Calendar con links Meet — sin embed de terceros",
         "Salida HTML estática con cero costo de runtime de servidor en Vercel",
-        "Script de tema pre-paint elimina flash de tema incorrecto en cada carga de pagina",
+        "Script de tema pre-paint elimina flash de tema incorrecto en cada carga de página",
       ],
     },
   },
@@ -391,7 +391,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Búsqueda del lado del cliente vía Fuse.js — sin servidor, respuesta sub-50ms, funciona offline después de la carga inicial",
         "Importaciones glob de Vite: todos los archivos .md importados en tiempo de build vía import.meta.glob, eliminando fetching de archivos en runtime",
         "Pipeline de markdown personalizado: react-markdown con remark-gfm para tablas, rehype-highlight para bloques de código, y overrides de componentes para detección de callouts",
-        "Layout responsivo de tres columnas: sidebar + contenido + tabla de contenidos, colapsando a una sola columna en móvil",
+        "Layout responsivo de tres columnas: sidebar + contenido + tabla de contenidos, colapsando a una sola columna en pantallas móviles",
         "SPA con rewrites de Vercel para que React Router maneje todas las rutas — links directos y refresh del navegador funcionan correctamente",
         "Bundle de 357 KB gzipped — toda la aplicación incluyendo los 24 capítulos pesa menos de 500 KB",
       ],
@@ -544,7 +544,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "NY English Teacher is a production lead generation and client conversion platform built for a solo-operated premium coaching business in Guadalajara, Mexico. The platform carries work a traditional agency would staff across four roles, using automated systems that run on free-tier infrastructure. Four diagnostic quizzes pre-qualify leads with mapped communication gaps. A 3-step booking flow via Cloudflare Workers creates confirmed Google Meet sessions in under 60 seconds. A full EN/ES bilingual mirror with localized routing doubles the addressable market from a single codebase. And premium positioning is hard-coded into the UX with named executive testimonials from Driscoll's, CEVA Logistics, and more — no discount codes, no starter tier.",
       whatItDoesWellTitle: "Technical Highlights",
       whatItDoesWell: [
-        "Static-first architecture: Astro 5.5 pre-renders every page to static HTML — zero database queries, zero runtime errors, Lighthouse 100",
+        "Static-first architecture: Astro 6 pre-renders every page to static HTML — zero database queries, zero runtime errors, Lighthouse 100",
         "Edge booking API: Cloudflare Workers handle Google Calendar OAuth with 1-hour token caching, dual-calendar conflict resolution, and IP-based rate limiting",
         "Serverless lead capture: Quiz submissions hit a Vercel serverless function writing to Neon PostgreSQL with raw scores, gap analysis, and UTM params",
         "Type-safe bilingual routing: Central TKey system maps every page to EN/ES paths — hreflang, sitemap, and navigation generate automatically",
@@ -566,7 +566,7 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       whatYouGetTitle: "What you get",
       whatYouGet: [
-        "Astro 5.5 + React 19 static site with full TypeScript type safety",
+        "Astro 6 + React 19 static site with full TypeScript type safety",
         "4 role-specific diagnostic quizzes with Neon PostgreSQL lead capture",
         "Cloudflare Worker booking system with Google Calendar integration and auto-generated Meet links",
         "Full EN/ES bilingual mirror with hreflang SEO and localized routing",
@@ -595,10 +595,10 @@ const details: Record<string, ProjectDetailOverride> = {
         "NY English Teacher es una plataforma de generación de leads y conversión de clientes en producción, construida para un negocio de coaching premium operado por una sola persona en Guadalajara, México. La plataforma cubre el trabajo que una agencia tradicional repartiría entre cuatro roles, con sistemas automatizados que corren en infraestructura de nivel gratuito. Cuatro quizzes diagnósticos precalifican leads con brechas de comunicación mapeadas. Un flujo de reservas de 3 pasos vía Cloudflare Workers crea sesiones confirmadas de Google Meet en menos de 60 segundos. Un espejo bilingüe completo EN/ES con enrutamiento localizado duplica el mercado alcanzable desde una sola base de código. Y el posicionamiento premium está integrado en la UX con testimonios ejecutivos reales de Driscoll's, CEVA Logistics y más — sin códigos de descuento, sin plan de entrada.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
-        "Arquitectura static-first: Astro 5.5 pre-renderiza cada pagina a HTML estático — cero consultas a base de datos, cero errores runtime, Lighthouse 100",
+        "Arquitectura static-first: Astro 6 pre-renderiza cada página a HTML estático — cero consultas a base de datos, cero errores runtime, Lighthouse 100",
         "API de reservas en el edge: Cloudflare Workers manejan Google Calendar OAuth con cache de tokens de 1 hora, resolución de conflictos dual-calendario y rate limiting por IP",
         "Captura de leads serverless: Los envíos de quizzes llegan a una función serverless de Vercel que escribe en Neon PostgreSQL con scores, análisis de brechas y parámetros UTM",
-        "Enrutamiento bilingüe type-safe: Sistema central TKey mapea cada pagina a rutas EN/ES — hreflang, sitemap y navegación se generan automáticamente",
+        "Enrutamiento bilingüe type-safe: Sistema central TKey mapea cada página a rutas EN/ES — hreflang, sitemap y navegación se generan automáticamente",
         "Detección de estado de memes en build-time: Portafolio de 80 memes usa un módulo de detección que escanea directorios de imágenes en tiempo de build",
         "$0 de infraestructura: Astro en Hostinger (estático), Cloudflare Workers (tier gratis), Neon PostgreSQL (tier gratis), Vercel serverless (tier gratis)",
       ],
@@ -617,7 +617,7 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       whatYouGetTitle: "Que obtienes",
       whatYouGet: [
-        "Sitio estático Astro 5.5 + React 19 con seguridad de tipos TypeScript completa",
+        "Sitio estático Astro 6 + React 19 con seguridad de tipos TypeScript completa",
         "4 quizzes diagnósticos por rol con captura de leads en Neon PostgreSQL",
         "Sistema de reservas Cloudflare Worker con integración Google Calendar y links Meet auto-generados",
         "Espejo bilingüe completo EN/ES con SEO hreflang y enrutamiento localizado",
@@ -633,7 +633,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "La calificación automatizada elimina 10-15 horas/semana de overhead administrativo",
         "Precio premium (500 MXN / $25 USD por sesión) sostenido a 3-5x la tarifa del mercado local",
         "El sistema bilingüe captura búsquedas en inglés (mayor intención) y en español (mayor volumen)",
-        "Puntuación Lighthouse 100 — cero consultas a base de datos en carga de pagina",
+        "Puntuación Lighthouse 100 — cero consultas a base de datos en carga de página",
         "$0/mes de costo de infraestructura en todos los servicios",
       ],
     },
@@ -761,7 +761,7 @@ const details: Record<string, ProjectDetailOverride> = {
       resultsTitle: "Results",
       results: [
         "Single authenticated interface replaces daily tab-juggling across GitHub, spreadsheets, and manual checks",
-        "15+ repositories monitored with real-time commit, star, and staleness metrics — portfolio health visible at a glance",
+        "70+ repositories monitored with real-time commit, star, and staleness metrics — portfolio health visible at a glance",
         "Business development pipeline visible for conversion analysis with win rates and platform breakdowns",
         "Goal progress tracked across 4 time horizons with automated staleness warnings when goals go quiet",
         "Sub-second client-side filtering across all interactive views — search, sort, and filter without page reloads",
@@ -775,7 +775,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Un dashboard full-stack en Next.js que reemplaza el malabarismo de pestañas y auditorias en hojas de cálculo con una sola interfaz autenticada — 7 rutas API agregan repos de GitHub, pipeline de negocios, metas, tareas, logros y salud de infraestructura en 7 vistas especializadas.",
       overallVerdictTitle: "La solución",
       overallVerdictBody:
-        "CushLabs OS es una aplicación full-stack Next.js 15 que se autentica vía GitHub OAuth y funciona como el sistema nervioso central de una consultoría multi-proyecto. Siete rutas API del lado del servidor manejan autenticación, agregación de datos, cache y health checks — todos los secretos permanecen en el servidor, toda la fusión de datos ocurre en tiempo de solicitud. El frontend renderiza siete vistas de dashboard especializadas, cada una diseñada para una preocupación operacional especifica: salud del portafolio, pipeline de desarrollo de negocios, seguimiento de metas en cuatro horizontes temporales, ejecución de tareas, registro de logros, monitoreo de infraestructura y documentación del sistema. Una arquitectura de enriquecimiento superpuesto mantiene las métricas en vivo de GitHub y el contexto de negocio curado en repos separados, fusionandolos en tiempo de solicitud para que ninguna fuente quede obsoleta.",
+        "CushLabs OS es una aplicación full-stack Next.js 15 que se autentica vía GitHub OAuth y funciona como el sistema nervioso central de una consultoría multi-proyecto. Siete rutas API del lado del servidor manejan autenticación, agregación de datos, cache y health checks — todos los secretos permanecen en el servidor, toda la fusión de datos ocurre en tiempo de solicitud. El frontend renderiza siete vistas de dashboard especializadas, cada una diseñada para una preocupación operacional específica: salud del portafolio, pipeline de desarrollo de negocios, seguimiento de metas en cuatro horizontes temporales, ejecución de tareas, registro de logros, monitoreo de infraestructura y documentación del sistema. Una arquitectura de enriquecimiento superpuesto mantiene las métricas en vivo de GitHub y el contexto de negocio curado en repos separados, fusionándolos en tiempo de solicitud para que ninguna fuente quede obsoleta.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "7 rutas API del lado del servidor con cache de 2 horas y bypass manual — los secretos nunca llegan al navegador",
@@ -814,10 +814,10 @@ const details: Record<string, ProjectDetailOverride> = {
       resultsTitle: "Resultados",
       results: [
         "Una sola interfaz autenticada reemplaza el malabarismo diario entre GitHub, hojas de cálculo y verificaciones manuales",
-        "15+ repositorios monitoreados con métricas de commits, estrellas y obsolescencia en tiempo real — salud del portafolio visible de un vistazo",
+        "70+ repositorios monitoreados con métricas de commits, estrellas y obsolescencia en tiempo real — salud del portafolio visible a simple vista",
         "Pipeline de desarrollo de negocios visible para análisis de conversión con tasas de éxito y desgloses por plataforma",
         "Progreso de metas rastreado en 4 horizontes temporales con advertencias automáticas de obsolescencia cuando las metas se estancan",
-        "Filtrado sub-segundo del lado del cliente en todas las vistas interactivas — buscar, ordenar y filtrar sin recargas de pagina",
+        "Filtrado sub-segundo del lado del cliente en todas las vistas interactivas — buscar, ordenar y filtrar sin recargas de página",
         "Salud de infraestructura de todos los sitios gestionados visible en una vista con historial de tiempos de respuesta y alertas SSL",
         "7 rutas API con cache de 2 horas reducen el consumo de la API de GitHub mientras soportan refresh manual instantáneo",
       ],
@@ -912,7 +912,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "A multi-tenant SaaS platform that gives service businesses a 24/7 bilingual AI assistant — knowledge-grounded answers, lead qualification, visual playbook builder, and Stripe billing. One script tag to deploy.",
       overallVerdictTitle: "The Solution",
       overallVerdictBody:
-        "Converso AI is a production multi-tenant SaaS that solves the core problem facing service businesses in bilingual markets: leads that vanish outside business hours because nobody's there to answer. Each tenant uploads their knowledge base — files, website scrapes, or manual entries — and gets an AI chatbot that answers in English or Spanish from verified facts, never from hallucination. A visual playbook builder lets non-technical owners design conversation flows with conditional branching and lead capture. Stripe handles subscriptions and usage metering. A single script tag drops the widget onto any website. The entire stack runs on Next.js 16 with full tenant isolation, RBAC, and edge security headers.",
+        "Converso AI is a production multi-tenant SaaS that solves the core problem facing service businesses in bilingual markets: leads that vanish outside business hours because nobody's there to answer. Each tenant uploads their knowledge base — files, website scrapes, or manual entries — and gets an AI chatbot that answers in English or Spanish from the tenant's own content, with source citations. A visual playbook builder lets non-technical owners design conversation flows with conditional branching and lead capture. Stripe handles subscriptions and usage metering. A single script tag drops the widget onto any website. The entire stack runs on Next.js 16 with full tenant isolation, RBAC, and edge security headers.",
       whatItDoesWellTitle: "Technical Highlights",
       whatItDoesWell: [
         "Multi-tenant data isolation — every query scopes to businessId with RBAC at the API layer",
@@ -939,7 +939,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatYouGetTitle: "What you get",
       whatYouGet: [
         "Full SaaS platform: multi-tenancy, RBAC, billing, usage metering, knowledge management",
-        "Production RAG pipeline with source citations and hallucination prevention",
+        "Production RAG pipeline with source citations and source-grounding guardrails",
         "Self-service admin dashboard — knowledge ingestion, playbook design, lead management, live chat",
         "One-tag embeddable widget deployable on any website with zero host-site code changes",
         "Native EN/ES bilingual support with automatic language detection",
@@ -947,11 +947,11 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       problemTitle: "The Challenge",
       problemBody:
-        "Service businesses in bilingual markets lose 30-50% of inquiries that arrive after hours or on weekends. Hiring bilingual receptionists is expensive and doesn't scale. Generic chatbots hallucinate answers — wrong information about pricing or availability is worse than no answer at all. And most chatbot platforms require developer involvement for setup, making them inaccessible to small business owners who don't have dev teams.",
+        "Service businesses in bilingual markets lose inquiries that arrive after hours or on weekends. Hiring bilingual receptionists is expensive and doesn't scale. Generic chatbots hallucinate answers — wrong information about pricing or availability is worse than no answer at all. And most chatbot platforms require developer involvement for setup, making them inaccessible to small business owners who don't have dev teams.",
       resultsTitle: "Results",
       results: [
         "24/7 bilingual customer engagement without hiring staff — every inquiry gets an instant, accurate response",
-        "Knowledge-grounded answers with source citations eliminate hallucination risk",
+        "Knowledge-grounded answers with source citations, tied to the business's own content",
         "Lead capture and qualification running automatically while the business is closed",
         "Full chatbot configuration through a self-service dashboard — zero developer dependency",
         "End-to-end SaaS architecture demonstrating tenant isolation, billing, RAG, and real-time streaming",
@@ -964,7 +964,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Una plataforma SaaS multi-tenant que da a negocios de servicio un asistente de IA bilingüe 24/7 — respuestas basadas en conocimiento, calificación de leads, constructor visual de flujos y facturación con Stripe. Un script para desplegar.",
       overallVerdictTitle: "La solución",
       overallVerdictBody:
-        "Converso AI es un SaaS multi-tenant en producción que resuelve el problema central de negocios de servicio en mercados bilingües: leads que desaparecen fuera de horario porque nadie está para responder. Cada tenant sube su base de conocimiento — archivos, scraping de sitio web o entradas manuales — y obtiene un chatbot de IA que responde en inglés o español desde hechos verificados, nunca desde alucinaciones. Un constructor visual de playbooks permite a dueños no técnicos diseñar flujos de conversación con ramificación condicional y captura de leads. Stripe maneja suscripciones y medición de uso. Un solo script tag despliega el widget en cualquier sitio web. Todo el stack corre en Next.js 16 con aislamiento total por tenant, RBAC y headers de seguridad en el edge.",
+        "Converso AI es un SaaS multi-tenant en producción que resuelve el problema central de negocios de servicio en mercados bilingües: leads que desaparecen fuera de horario porque nadie está para responder. Cada tenant sube su base de conocimiento — archivos, scraping de sitio web o entradas manuales — y obtiene un chatbot de IA que responde en inglés o español desde el contenido del propio negocio, con citas de fuentes. Un constructor visual de playbooks permite a dueños no técnicos diseñar flujos de conversación con ramificación condicional y captura de leads. Stripe maneja suscripciones y medición de uso. Un solo script tag despliega el widget en cualquier sitio web. Todo el stack corre en Next.js 16 con aislamiento total por tenant, RBAC y headers de seguridad en el edge.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "Aislamiento de datos multi-tenant — cada consulta se limita a businessId con RBAC en la capa API",
@@ -991,7 +991,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatYouGetTitle: "Que obtienes",
       whatYouGet: [
         "Plataforma SaaS completa: multi-tenencia, RBAC, facturación, medición de uso, gestión de conocimiento",
-        "Pipeline RAG en producción con citación de fuentes y prevención de alucinaciones",
+        "Pipeline RAG en producción con citas de fuentes y respuestas ancladas al contenido del negocio",
         "Dashboard de administración autoservicio — ingestion de conocimiento, diseño de playbooks, gestión de leads, chat en vivo",
         "Widget embebible con un solo tag desplegable en cualquier sitio web sin cambios en el código del host",
         "Soporte bilingüe nativo EN/ES con detección automática de idioma",
@@ -999,11 +999,11 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       problemTitle: "El desafío",
       problemBody:
-        "Los negocios de servicio en mercados bilingües pierden 30-50% de consultas que llegan fuera de horario o en fines de semana. Contratar recepcionistas bilingües es caro y no escala. Los chatbots genéricos alucinan respuestas — información incorrecta sobre precios o disponibilidad es peor que no responder. Y la mayoría de plataformas de chatbot requieren participación de desarrolladores para la configuración, haciéndolas inaccesibles para dueños de pequeños negocios que no tienen equipos de desarrollo.",
+        "Los negocios de servicio en mercados bilingües pierden consultas que llegan fuera de horario o en fines de semana. Contratar recepcionistas bilingües es caro y no escala. Los chatbots genéricos alucinan respuestas — información incorrecta sobre precios o disponibilidad es peor que no responder. Y la mayoría de plataformas de chatbot requieren participación de desarrolladores para la configuración, haciéndolas inaccesibles para dueños de pequeños negocios que no tienen equipos de desarrollo.",
       resultsTitle: "Resultados",
       results: [
         "Atención bilingüe al cliente 24/7 sin contratar personal — cada consulta recibe respuesta instantánea y precisa",
-        "Respuestas basadas en conocimiento con citación de fuentes eliminan el riesgo de alucinación",
+        "Respuestas basadas en el contenido del negocio, con citas de fuentes",
         "Captura y calificación de leads corriendo automáticamente mientras el negocio está cerrado",
         "Configuración completa del chatbot a través de dashboard autoservicio — cero dependencia de desarrolladores",
         "Arquitectura SaaS de principio a fin demostrando aislamiento de tenants, facturación, RAG y streaming en tiempo real",
@@ -1061,7 +1061,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Every conversation steers toward booking — the chatbot is an automated closer, not a FAQ bot",
         "Dual RAG sources deliver both public content accuracy and internal sales messaging",
         "Sub-second streaming responses via Vercel AI SDK with zero signup friction",
-        "Source citations drive traffic to high-value pages, increasing time-on-site and eliminating hallucination",
+        "Source citations link visitors to the site's high-value pages and keep answers tied to its own content",
       ],
     },
     es: {
@@ -1070,12 +1070,12 @@ const details: Record<string, ProjectDetailOverride> = {
         "Un chatbot de IA diseñado como agente de ventas automatizado, no como deflector de soporte. Cada capa — prompts del sistema, citaciones RAG, manejo de errores, límites de uso — está diseñada para convertir visitantes anónimos en sesiones de estrategia agendadas.",
       overallVerdictTitle: "La solución",
       overallVerdictBody:
-        "NY AI Chatbot cambia las reglas de para que sirven los chatbots. La mayoría de empresas despliegan chatbots para reducir tickets de soporte — un centro de costos por diseño. Este sistema está arquitectado como un agente de ventas automatizado. Los prompts del sistema tienen CTAs para sesiones de estrategia gratuitas integrados en el código. Las citaciones RAG enlazan a paginas de servicio de alto valor, aumentando el tiempo en sitio. Los mensajes de error incluyen links de reserva. Los límites de uso crean urgencia. Un pipeline RAG de doble fuente combina contenido scrapeado del sitio web con mensajería de ventas curada, y los 5 mejores resultados por similitud coseno se inyectan en cada respuesta con URLs de fuente completas. El resultado: un chatbot que no solo responde preguntas — agenda ingresos.",
+        "NY AI Chatbot cambia las reglas de para qué sirven los chatbots. La mayoría de empresas despliegan chatbots para reducir tickets de soporte — un centro de costos por diseño. Este sistema está arquitectado como un agente de ventas automatizado. Los prompts del sistema tienen CTAs para sesiones de estrategia gratuitas integrados en el código. Las citaciones RAG enlazan a páginas de servicio de alto valor, aumentando el tiempo en sitio. Los mensajes de error incluyen links de reserva. Los límites de uso crean urgencia. Un pipeline RAG de doble fuente combina contenido scrapeado del sitio web con mensajería de ventas curada, y los 5 mejores resultados por similitud coseno se inyectan en cada respuesta con URLs de fuente completas. El resultado: un chatbot que no solo responde preguntas — agenda ingresos.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "Arquitectura de prompts orientada a ingresos — CTAs para sesiones de estrategia integrados en el ADN del prompt del sistema",
         "RAG de doble fuente: contenido web scrapeado (umbral 0.5) + docs de ventas curados (umbral 0.6) combinados por similitud coseno",
-        "Citaciones de fuentes que funcionan como SEO — cada respuesta enlaza a paginas de servicio de alto valor",
+        "Citaciones de fuentes que funcionan como SEO — cada respuesta enlaza a páginas de servicio de alto valor",
         "Experiencia de invitado sin autenticación vía cookies sessionId — cero fricción de registro antes de la conversión",
         "Soporte bilingüe completo EN/ES con personalidad adaptada al idioma y lenguaje orientado a beneficios",
         "Widget embebible iframe + script tag desplegable en cualquier dominio del cliente con configuración CORS",
@@ -1112,7 +1112,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Cada conversación dirige hacia la reserva — el chatbot es un cerrador automatizado, no un bot FAQ",
         "Doble fuente RAG entrega tanto precisión de contenido público como mensajería de ventas interna",
         "Respuestas en streaming sub-segundo vía Vercel AI SDK con cero fricción de registro",
-        "Citaciones de fuentes dirigen trafico a paginas de alto valor, aumentando tiempo en sitio y eliminando alucinaciones",
+        "Las citas de fuentes llevan a los visitantes a las páginas de mayor valor del sitio y mantienen las respuestas ancladas a su propio contenido",
       ],
     },
   },
@@ -1163,7 +1163,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Businesses lose leads to unanswered calls, voicemail black holes, and hold-time abandonment. Hiring receptionists is expensive ($30-50K/year) and still leaves gaps outside business hours. Existing IVR systems frustrate callers with rigid menu trees that never actually solve the problem. There's no intelligence layer — traditional phone systems route calls but can't qualify, score, or take action based on what the caller needs.",
       resultsTitle: "Results",
       results: [
-        "Every inbound call answered instantly, 24/7 — zero missed leads, zero hold times",
+        "Every inbound call answered by the agent, 24/7 — designed so after-hours leads are captured and callers are not put on hold",
         "Qualified prospects booked directly into Google Calendar before hanging up",
         "Sub-500ms response time delivers natural conversation flow indistinguishable from human agents",
         "5-industry demo suite proves the platform works across verticals, not just one use case",
@@ -1185,7 +1185,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Function calling por webhooks con 8 handlers: reservas de calendario, escritura a base de datos, búsqueda MLS, lógica de negocio",
         "Google Calendar OAuth en tiempo real — verifica disponibilidad y agenda citas confirmadas durante la llamada",
         "Estado de sesión Redis para contexto multi-turno entre function calls dentro de una conversación",
-        "Despliegue de 5 agentes en 5 industrias con LLM, voz y configuración de prompts especifica por dominio",
+        "Despliegue de 5 agentes en 5 industrias con LLM, voz y configuración de prompts específica por dominio",
         "Bilingüe completo EN/ES con i18n del lado del cliente y MutationObserver para traducción dinámica de status Vapi",
       ],
       goodForTitle: "Ideal para",
@@ -1206,7 +1206,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "5 agentes demo en producción: calificación de leads, reserva de citas, recepción, despacho y llamadas salientes",
         "Backend Express.js con webhooks, Google Calendar, Neon PostgreSQL e integración Redis",
         "Llamadas entrantes (Web SDK) y salientes (Twilio PSTN) desde una sola plataforma",
-        "Ingeniería de prompts especifica por dominio para cada vertical de industria",
+        "Ingeniería de prompts específica por dominio para cada vertical de industria",
         "Sitio de marketing bilingüe EN/ES con acceso a demos en vivo",
         "Despliegue vía Render Blueprint para infraestructura reproducible",
       ],
@@ -1215,7 +1215,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Los negocios pierden leads por llamadas sin contestar, buzones de voz que nadie revisa y abandono por tiempos de espera. Contratar recepcionistas es caro ($30-50K/año) y aún así deja huecos fuera de horario. Los sistemas IVR existentes frustran a quienes llaman con menús rígidos que nunca resuelven el problema. No hay capa de inteligencia — los sistemas telefónicos tradicionales rutean llamadas pero no pueden calificar, puntuar ni actuar sobre lo que el llamante necesita.",
       resultsTitle: "Resultados",
       results: [
-        "Cada llamada entrante contestada al instante, 24/7 — cero leads perdidos, cero tiempos de espera",
+        "Cada llamada entrante la contesta el agente, 24/7 — diseñado para captar a los prospectos fuera de horario y para que nadie espere en línea",
         "Prospectos calificados agendados directamente en Google Calendar antes de colgar",
         "Tiempo de respuesta sub-500ms entrega flujo de conversación natural indistinguible de agentes humanos",
         "Suite de demos en 5 industrias demuestra que la plataforma funciona en múltiples verticales, no solo un caso de uso",
@@ -1371,7 +1371,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatYouGet: [
         "Four-pillar truth file system: Voice DNA, Business Profile, Ideal Client Profile, Claims Policy",
         "Format-specific skill library with QA checklists and constraint enforcement",
-        "Claims Policy Engine that prevents hallucination before content ships",
+        "Claims Policy Engine that catches unsupported claims before content ships",
         "Static Explorer UI for browsing your entire writing system with trust-level badges",
         "Knowledge base of gold-standard examples that compounds with every successful piece",
         "Tool-agnostic architecture — works with Claude, ChatGPT, Cursor, or any RAG system",
@@ -1382,7 +1382,7 @@ const details: Record<string, ProjectDetailOverride> = {
       resultsTitle: "Results",
       results: [
         "First drafts arrive ready for review — editing time drops from 45 minutes to 5 minutes per asset",
-        "Zero hallucinated claims — if it violates the Claims Policy, it doesn't ship",
+        "Every claim checked against the Claims Policy before anything ships",
         "One identity, consistent across every platform and content channel with no drift",
         "System compounds with use — your best work becomes fuel for the next asset",
         "Tool-agnostic design means zero vendor lock-in — switch LLMs without rebuilding your voice system",
@@ -1395,7 +1395,7 @@ const details: Record<string, ProjectDetailOverride> = {
         "Un framework estructurado que hace que la IA escriba como tú en vez de como IA. Archivos JSON persistentes bloquean tu voz, audiencia, hechos de negocio y reglas de claims — luego los aplican en cada canal de contenido sin drift.",
       overallVerdictTitle: "La solución",
       overallVerdictBody:
-        "El Sistema de Escritura IA resuelve la causa raíz de por que el contenido generado por IA suena genérico: cada sesión de chat arranca desde cero. Este framework almacena tu realidad en cuatro archivos JSON persistentes de verdad — ADN de Voz, Perfil de Negocio, Perfil de Cliente Ideal y Política de Claims — cargados antes de cada generación. Archivos de habilidades por formato proveen estructura para cada tipo de contenido. Un stack de control jerárquico (Verdad > Voz > Audiencia > Formato) elimina instrucciones conflictivas. El resultado: primeros borradores listos para revisión en vez de reescritura, cero claims alucinados, y una voz consistente en cada plataforma. El sistema es agnóstico de herramientas — funciona con Claude, ChatGPT, Cursor o cualquier sistema capaz de RAG.",
+        "El Sistema de Escritura IA resuelve la causa raíz de por qué el contenido generado por IA suena genérico: cada sesión de chat arranca desde cero. Este framework almacena tu realidad en cuatro archivos JSON persistentes de verdad — ADN de Voz, Perfil de Negocio, Perfil de Cliente Ideal y Política de Claims — cargados antes de cada generación. Archivos de habilidades por formato proveen estructura para cada tipo de contenido. Un stack de control jerárquico (Verdad > Voz > Audiencia > Formato) elimina instrucciones conflictivas. El resultado: primeros borradores listos para revisión en vez de reescritura, cero claims alucinados, y una voz consistente en cada plataforma. El sistema es agnóstico de herramientas — funciona con Claude, ChatGPT, Cursor o cualquier sistema capaz de RAG.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "Cuatro archivos JSON de verdad como infraestructura — voz, negocio, audiencia y claims cargados antes de cada generación",
@@ -1423,7 +1423,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatYouGet: [
         "Sistema de archivos de verdad de cuatro pilares: ADN de Voz, Perfil de Negocio, Perfil de Cliente Ideal, Política de Claims",
         "Biblioteca de habilidades por formato con checklists QA y aplicación de restricciones",
-        "Motor de Política de Claims que previene alucinaciones antes de que el contenido se publique",
+        "Motor de Política de Claims que detecta afirmaciones sin respaldo antes de que el contenido se publique",
         "UI Explorer estática para navegar tu sistema de escritura completo con badges de nivel de confianza",
         "Base de conocimiento de ejemplos gold-standard que se acumula con cada pieza exitosa",
         "Arquitectura agnóstica de herramientas — funciona con Claude, ChatGPT, Cursor o cualquier sistema RAG",
@@ -1434,7 +1434,7 @@ const details: Record<string, ProjectDetailOverride> = {
       resultsTitle: "Resultados",
       results: [
         "Primeros borradores llegan listos para revisión — tiempo de edición baja de 45 minutos a 5 minutos por pieza",
-        "Cero claims alucinados — si viola la Política de Claims, no se publica",
+        "Cada afirmación se revisa contra la Política de Claims antes de publicarse",
         "Una identidad, consistente en cada plataforma y canal de contenido sin drift",
         "El sistema se acumula con el uso — tu mejor trabajo se convierte en combustible para la siguiente pieza",
         "Diseño agnóstico de herramientas significa cero vendor lock-in — cambia de LLM sin reconstruir tu sistema de voz",
@@ -1508,11 +1508,11 @@ const details: Record<string, ProjectDetailOverride> = {
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "Modo presentación con scroll-lock, auto-avance y narración sincronizada para juntas directivas",
-        "Cambio instantáneo de idioma EN/ES sin recarga de pagina vía toggles de visibilidad CSS",
-        "Tematizacion dirigida por configuración — colores, fuentes, contenido y estructura desde un solo archivo TypeScript",
+        "Cambio instantáneo de idioma EN/ES sin recarga de página vía toggles de visibilidad CSS",
+        "Tematización dirigida por configuración — colores, fuentes, contenido y estructura desde un solo archivo TypeScript",
         "98 en Lighthouse con arquitectura de islas Astro — Svelte 5 solo hidrata donde se necesita",
         "Animaciones activadas por scroll: texto typewriter, efecto Matrix rain, fondos parallax, revelaciones con fade",
-        "Responsivo en móvil con carruseles scroll-snap y soporte táctil",
+        "Responsivo en pantallas móviles con carruseles scroll-snap y soporte táctil",
         "Flujo de reserva de consultoría integrado directamente en la experiencia scrollytelling",
       ],
       goodForTitle: "Ideal para",
@@ -1643,7 +1643,7 @@ const details: Record<string, ProjectDetailOverride> = {
       whatYouGet: [
         "App web en producción con upload drag-and-drop y progreso streaming en tiempo real",
         "CLI para procesamiento por lotes de imágenes, PDFs y archivos PPTX",
-        "Pipeline de detección IA de 5 niveles con escalacion consciente de costos",
+        "Pipeline de detección IA de 5 niveles con escalamiento consciente de costos",
         "Inpainting neuronal LaMa para eliminación sin artefactos",
         "Handlers específicos por formato para imágenes, PDFs y presentaciones PowerPoint",
         "Despliegue Docker con reverse proxy Caddy y HTTPS",
@@ -1720,10 +1720,10 @@ const details: Record<string, ProjectDetailOverride> = {
     es: {
       headline: "AI Resume Tailor — Vence la caja negra del ATS",
       subheadline:
-        "Un SaaS bilingüe que muestra a buscadores de empleo exactamente por que sus CVs son rechazados por los Sistemas de Rastreo de Candidatos — feedback ATS estructurado en menos de 10 segundos, 5 análisis gratis, cero datos almacenados.",
+        "Un SaaS bilingüe que muestra a buscadores de empleo exactamente por qué sus CVs son rechazados por los Sistemas de Rastreo de Candidatos — feedback ATS estructurado en menos de 10 segundos, 5 análisis gratis, cero datos almacenados.",
       overallVerdictTitle: "La solución",
       overallVerdictBody:
-        "AI Resume Tailor abre la caja negra. Más del 75% de los CVs son rechazados por sistemas ATS antes de que un humano los vea, y los buscadores de empleo no tienen visibilidad de por que. Esta aplicación toma un CV y una descripción de puesto, los procesa con GPT-4 con salida JSON estructurada y prompts enfocados en ATS, y devuelve un score de match, keywords faltantes y sugerencias codificadas por severidad — todo en menos de 10 segundos. El producto está diseñado alrededor de cero fricción: los invitados obtienen 5 análisis gratis sin registro. La privacidad se aplica por arquitectura — ningún dato de CV se almacena, nunca. Soporte bilingüe completo EN/ES sirve al mercado laboral latinoamericano desatendido. Stripe maneja la conversión de invitado a usuario de pago con checkout embebido.",
+        "AI Resume Tailor abre la caja negra. Más del 75% de los CVs son rechazados por sistemas ATS antes de que un humano los vea, y los buscadores de empleo no tienen visibilidad de por qué. Esta aplicación toma un CV y una descripción de puesto, los procesa con GPT-4 con salida JSON estructurada y prompts enfocados en ATS, y devuelve un score de match, keywords faltantes y sugerencias codificadas por severidad — todo en menos de 10 segundos. El producto está diseñado alrededor de cero fricción: los invitados obtienen 5 análisis gratis sin registro. La privacidad se aplica por arquitectura — ningún dato de CV se almacena, nunca. Soporte bilingüe completo EN/ES sirve al mercado laboral latinoamericano desatendido. Stripe maneja la conversión de invitado a usuario de pago con checkout embebido.",
       whatItDoesWellTitle: "Destacados técnicos",
       whatItDoesWell: [
         "GPT-4 con modo JSON estricto y temperatura baja (0.1) para análisis ATS estructurado y deterministico",
@@ -1759,11 +1759,11 @@ const details: Record<string, ProjectDetailOverride> = {
       ],
       problemTitle: "El desafío",
       problemBody:
-        "Más del 75% de los CVs son rechazados por Sistemas de Rastreo de Candidatos antes de que un humano los vea. Los buscadores de empleo envían a una caja negra sin visibilidad de por que son filtrados. Las herramientas existentes cobran por adelantado, requieren cuentas o dan consejos genéricos no vinculados al puesto especifico. El mercado latinoamericano está aún más desatendido — herramientas solo en inglés no sirven a profesionales hispanohablantes, y las interfaces traducidas por máquina se sienten como ocurrencias tardías.",
+        "Más del 75% de los CVs son rechazados por Sistemas de Rastreo de Candidatos antes de que un humano los vea. Los buscadores de empleo envían a una caja negra sin visibilidad de por qué son filtrados. Las herramientas existentes cobran por adelantado, requieren cuentas o dan consejos genéricos no vinculados al puesto especifico. El mercado latinoamericano está aún más desatendido — herramientas solo en inglés no sirven a profesionales hispanohablantes, y las interfaces traducidas por máquina se sienten como ocurrencias tardías.",
       resultsTitle: "Resultados",
       results: [
         "Feedback ATS estructurado y accionable entregado en menos de 10 segundos",
-        "5 análisis gratis sin registro, sin email, sin compromiso — valor primero, monetizacion después",
+        "5 análisis gratis sin registro, sin email, sin compromiso — valor primero, monetización después",
         "Cero datos de CV almacenados — privacidad por arquitectura, no solo por política",
         "Bilingüe nativo EN/ES sirviendo un mercado desatendido con soporte de idioma de primera clase",
         "Ingeniería de producto de principio a fin: prompts de IA, flujos de pago, auth, i18n y diseño de privacidad",

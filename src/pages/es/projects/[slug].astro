@@ -157,7 +157,7 @@ const topics = Array.from(
 
 const stars = project.stars;
 const forks = project.forks;
-const lastPushed = new Date(project.lastPushed).toLocaleDateString();
+const lastPushed = new Date(project.lastPushed).toLocaleDateString("es-MX", { timeZone: "America/Mexico_City" });
 
 // Related projects: share tech stack or categories, exclude self, limit to 3
 const allVisible = projectsData.projects.filter(p => p.priority < 99 && p.name !== project.name);
@@ -202,6 +202,7 @@ const relatedProjects = scored.slice(0, 3).map(s => s.project);
           <p class="mt-4 text-lg text-muted max-w-3xl">
             {
               detail?.subheadline ||
+                esCard.tagline ||
                 project.tagline ||
                 project.description ||
                 project.summary ||
