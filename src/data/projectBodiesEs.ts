@@ -1,22 +1,21 @@
-// Spanish (es-MX) body copy for project pages that have no hand-written entry in
-// projectDetails.ts.
+// Spanish (es-MX) body copy for project pages, used wherever projectDetails.ts has no
+// hand-written Spanish for that section.
 //
 // Each repo's PORTFOLIO.md is English only, so without an entry here the Spanish page
 // falls back to the English problem, solution, features and results. That is how 22 of
 // 37 Spanish pages ended up with a Spanish title over an English body (found 2026-12-18).
+// Two more had hand-written entries that skip the challenge and results sections; their
+// entries here hold only those sections.
 //
 // When a PORTFOLIO.md changes, update its entry here in the same session.
-// tests/project-bodies-es.test.ts fails when a published project has no Spanish body, or
-// when the number of features or results no longer matches the English source.
+// tests/project-bodies-es.test.ts fails when any section would show in English, or when the number of features or results no longer matches the English source.
 //
 // Spanish standard: Mexican Professional Spanish (es-MX), "tú".
 
 export interface EsProjectBody {
-  problem: string;
-  /** Omit only when the English source has no solution text either. */
+  problem?: string;
   solution?: string;
-  features: string[];
-  /** Omit only when the English source has no metrics either. */
+  features?: string[];
   results?: string[];
 }
 
@@ -433,6 +432,26 @@ export const esProjectBodies: Record<string, EsProjectBody> = {
       "Más de 90 puntos de rendimiento en Lighthouse desde el inicio",
       "Sin base de datos: el contenido vive en archivos MDX",
       "Formulario de contacto completo, con validación y envío de correo",
+    ],
+  },
+  "biojalisco-pitch": {
+    problem:
+      "Quienes investigan y conservan la biodiversidad del occidente de México tienen mucho conocimiento científico, pero un alcance limitado: su trabajo cubre una fracción de los más de 80,000 km² de Jalisco. BioJalisco propone cerrar esa brecha con ciencia ciudadana y tecnología, pero la visión necesitaba una presentación convincente para sumar aliados y socios.",
+    results: [
+      "Presentación completa en español e inglés, en una sola liga fácil de compartir",
+      "El identificador de especies permite probar al momento la IA real de GPT-4o Vision",
+      "Sitio de alto impacto publicado sin React, sin proceso de compilación y sin CMS",
+      "La optimización de imágenes redujo el peso total de 16.8 MB a 1.3 MB (92% menos)",
+    ],
+  },
+  "react-vite-tailwind-base": {
+    problem:
+      "Empezar un proyecto de React implica 1 o 2 días de configuración que no se cobran (TypeScript, Tailwind, componentes, rutas, revisión de código, formato y alias de rutas) antes de escribir la primera función. La mayoría de las plantillas lo resuelve con una estructura vacía que deja a cada quien adivinando cómo integrar las piezas.",
+    results: [
+      "De cero a funcionando en menos de 5 minutos, con 3 comandos",
+      "Más de 17 componentes accesibles de ShadCN UI ya configurados",
+      "1 o 2 días menos de configuración por proyecto",
+      "Todas las dependencias fijadas en versiones estables de febrero de 2026",
     ],
   },
   "cushlabs-games": {
