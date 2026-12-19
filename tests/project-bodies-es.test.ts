@@ -9,16 +9,23 @@ import { cardThumb } from "../src/lib/portfolioThumbs";
 
 const published = projectsData.projects.filter((p) => p.priority < 99);
 
+// Section by section, in the order src/pages/es/projects/[slug].astro falls back.
 describe("Spanish project pages", () => {
   for (const project of published) {
-    it(`${project.name} has a Spanish body`, () => {
-      if (getProjectDetailOverride(project.name)?.es) return;
+    it(`${project.name} shows no section in English`, () => {
+      const detail = getProjectDetailOverride(project.name)?.es;
       const body = getEsProjectBody(project.name);
-      expect(body, "add an entry to src/data/projectBodiesEs.ts").not.toBeNull();
-      expect(Boolean(body?.problem)).toBe(Boolean(project.problem));
-      expect(Boolean(body?.solution)).toBe(Boolean(project.solution));
-      expect(body?.features.length).toBe(project.keyFeatures.length);
-      expect(body?.results?.length ?? 0).toBe(project.metrics.length);
+      const english: string[] = [];
+      if (project.problem && !detail?.problemBody && !body?.problem) english.push("problem");
+      if (project.solution && !detail?.overallVerdictBody && !body?.solution)
+        english.push("solution");
+      if (project.keyFeatures.length && !detail?.whatItDoesWell && !body?.features)
+        english.push("features");
+      if (project.metrics.length && !detail?.results && !body?.results) english.push("results");
+      expect(english, "add these to src/data/projectBodiesEs.ts").toEqual([]);
+
+      if (body?.features) expect(body.features.length).toBe(project.keyFeatures.length);
+      if (body?.results) expect(body.results.length).toBe(project.metrics.length);
     });
   }
 });
