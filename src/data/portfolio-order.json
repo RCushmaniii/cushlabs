@@ -3,37 +3,37 @@
   "_order_is_explicit": "Every published project is pinned here. A project absent from this list falls back to its own PORTFOLIO.md priority, which is how ties at 3 and 6 appeared in Sept 2026 — two cards sharing a number swap position on sort-stability alone. Add a row when you publish a project; do not rely on the fallback.",
   "order": [
     {
-      "name": "ai-chatbot-saas",
+      "name": "cushlabs-messenger-bot",
       "priority": 1,
       "featured": true
     },
     {
-      "name": "ny-ai-chatbot",
+      "name": "cushlabs-connect",
       "priority": 2,
       "featured": true
     },
     {
-      "name": "cushlabs-messenger-bot",
+      "name": "cushlabs-ai-voice-agent",
       "priority": 3,
       "featured": true
     },
     {
-      "name": "cushlabs-ai-voice-agent",
+      "name": "ai-chatbot-saas",
       "priority": 4,
       "featured": true
     },
     {
-      "name": "ny-eng",
+      "name": "ny-ai-chatbot",
       "priority": 5,
+      "featured": true
+    },
+    {
+      "name": "ny-eng",
+      "priority": 6,
       "featured": true,
       "categories": [
         "Client Work"
       ]
-    },
-    {
-      "name": "cushlabs-connect",
-      "priority": 6,
-      "featured": true
     },
     {
       "name": "biojalisco-species-id",
@@ -43,7 +43,7 @@
     {
       "name": "marketsignal",
       "priority": 8,
-      "featured": true
+      "featured": false
     },
     {
       "name": "cushlabs-investment-model",

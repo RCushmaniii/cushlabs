@@ -67,12 +67,12 @@ Visual walkthrough slides for presenting the CushLabs.ai system in interviews. L
 
 ### 2. Automated GitHub Portfolio Sync
 
-- **GitHub Actions workflow** runs weekly (Sundays at 2am UTC) to fetch all public repos via the GitHub API
+- **One command** (`npm run sync:portfolio`) reads each sibling repo's `PORTFOLIO.md` and adds metadata from the GitHub API
 - Extracts metadata: languages (byte counts), stars, forks, topics, demo URLs
 - Reads each repo's README to extract demo links and summaries via regex
 - Outputs to `projects.generated.json` — zero manual maintenance
 - Featured projects controlled by simply adding a `"featured"` topic to the GitHub repo
-- Smart diffing in CI — only commits if the JSON actually changed, with `[skip ci]` to prevent loops
+- Prints a before/after report of every project that changed, so it is reviewed before it ships
 - **Rich content override system** (`projectDetails.ts`) layers curated marketing copy, screenshots, and video URLs on top of the auto-synced data without touching the pipeline
 
 ### 3. Custom Booking Wizard (No Calendly Embed)
@@ -167,8 +167,8 @@ Visual walkthrough slides for presenting the CushLabs.ai system in interviews. L
 
 ### 15. CI/CD Pipeline & Quality Gates
 
-- **GitHub Actions** for automatic portfolio sync (weekly + on push + manual)
-- Smart diffing — only commits if data actually changed
+- **GitHub Actions** for lint, types, build and tests on every PR
+- Portfolio sync is a local command, not a CI job
 - Pre-deploy audit script with 6 validation checks:
   - Git working tree hygiene
   - Required environment variables
@@ -183,7 +183,7 @@ Visual walkthrough slides for presenting the CushLabs.ai system in interviews. L
 
 | Problem | Solution |
 |---------|----------|
-| Portfolio gets stale | Automated GitHub sync keeps it current weekly |
+| Portfolio gets stale | One command regenerates it from each project's repo |
 | Bilingual sites are hard to maintain | TypeScript i18n with enforced parity via pre-deploy audit |
 | Calendly embeds break design consistency | Custom booking wizard with same design system |
 | Email scrapers harvest contact info | Split-attribute obfuscation, assembled only in JS |
@@ -199,7 +199,7 @@ Visual walkthrough slides for presenting the CushLabs.ai system in interviews. L
 
 ## What Makes It Special
 
-The standout quality is that this isn't just a marketing site — it's a **self-maintaining portfolio system**. The GitHub-to-site pipeline means you can push a new project to GitHub, add a `featured` topic, optionally write rich content overrides, and the site updates itself. Combined with the fully custom booking flow, anti-scraper protections, time-aware theming, and true bilingual parity (not just translated strings but localized URLs and culturally appropriate copy), this is a surprisingly sophisticated static site that punches well above its weight.
+The standout quality is that this isn't just a marketing site — it's a **portfolio system**. Each project keeps its description in its own repo, and one command rebuilds the portfolio from them. Combined with the fully custom booking flow, anti-scraper protections, time-aware theming, and true bilingual parity (not just translated strings but localized URLs and culturally appropriate copy), this is a surprisingly sophisticated static site that punches well above its weight.
 
 ---
 
@@ -352,7 +352,7 @@ Safari doesn't support `requestIdleCallback`, so the fallback waits for the `loa
 
 **Answer:**
 
-Three layers of protection:
+Two layers of protection:
 
 **Layer 1: Graceful degradation in the sync script** (`generate-projects.ts`)
 
@@ -369,17 +369,7 @@ if (!GITHUB_TOKEN) {
 }
 ```
 
-**Layer 2: Smart diffing in CI** (`.github/workflows/refresh-projects.yml`)
-
-The GitHub Actions workflow diffs the output after sync:
-
-```yaml
-git diff --exit-code src/data/projects.generated.json || echo "changed=true" >> $GITHUB_OUTPUT
-```
-
-If the JSON is identical to what's committed (no new repos, no updated metadata), it skips the commit. The `[skip ci]` commit message tag prevents triggering another CI run.
-
-**Layer 3: Pre-deploy audit** (`scripts/audit-predeploy.ts`)
+**Layer 2: Pre-deploy audit** (`scripts/audit-predeploy.ts`)
 
 A comprehensive validation script with 6 checks:
 

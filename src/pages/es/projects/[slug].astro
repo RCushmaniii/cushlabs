@@ -4,6 +4,8 @@ import projectsData from "../../../data/projects.generated.json";
 import { t } from "../../../i18n";
 import { getProjectDetailOverride } from "../../../data/projectDetails";
 import { getEsCardCopy } from "../../../data/projectCardsEs";
+import { getEsProjectBody } from "../../../data/projectBodiesEs";
+import { smallThumb } from "../../../lib/portfolioThumbs";
 import { composeMetaDescription } from "../../../lib/meta";
 
 type Project = (typeof projectsData.projects)[number];
@@ -22,6 +24,9 @@ const { project } = Astro.props as { project: Project };
 const override = getProjectDetailOverride(project.name);
 const detail = override?.es ?? null;
 const esCard = getEsCardCopy(project.name);
+// Spanish body for projects without a hand-written detail entry. The English fields below
+// are only the last resort; tests/project-bodies-es.test.ts fails if one is ever reached.
+const esBody = getEsProjectBody(project.name);
 
 // SEO-optimized title overrides (30-60 chars) for projects where
 // the GitHub title is too long or too short for search snippets
@@ -64,7 +69,7 @@ const metaDescriptions: Record<string, string> = {
   'ny-ai-chatbot': 'Widget de chatbot con IA, inteligencia RAG, soporte multi-idioma y panel de administración. Solución plug-and-play para sitios web de PYMES.',
   'cushlabs-OS-dashboard': 'Dashboard interno de operaciones con analíticas en vivo del portafolio de GitHub, monitoreo de despliegues y métricas de salud de proyectos para CushLabs.',
   'biojalisco-pitch': 'Sitio de pitch con scrollytelling cinematográfico para una plataforma de biodiversidad ciudadana en el occidente de México. HTML5 autocontenido, animaciones por scroll y contenido bilingüe.',
-  'ai-resume-tailor': 'Herramienta de optimización de CV con IA que analiza descripciones de empleo y adapta tu currículum. Identifica brechas de habilidades y mejora tu puntuación ATS.',
+  'ai-resume-tailor': 'Compara tu CV con una vacante y ve el puntaje de compatibilidad, las palabras clave que faltan y qué corregir primero. Tres análisis gratis.',
   'comp-plan-simulator': 'Simulador interactivo de planes de compensación para empresas de venta directa. Modela ingresos por rango, visualiza escenarios de crecimiento y compara estructuras.',
   // Added 2026-08-06. Without this the flagship product's Spanish page fell
   // through to the English GitHub description with the title prefixed — English
@@ -138,11 +143,11 @@ const videoPoster = override?.videoPoster ?? project.videoPoster ?? images[0]?.s
 
 // Portfolio.md fallbacks for rich content sections
 const problemTitle = detail?.problemTitle ?? (project.problem ? "El desafío" : null);
-const problemBody = detail?.problemBody ?? project.problem ?? null;
-const solutionBody = detail?.overallVerdictBody ?? project.solution ?? null;
-const features = detail?.whatItDoesWell ?? (project.keyFeatures?.length ? project.keyFeatures : null);
+const problemBody = detail?.problemBody ?? esBody?.problem ?? project.problem ?? null;
+const solutionBody = detail?.overallVerdictBody ?? esBody?.solution ?? project.solution ?? null;
+const features = detail?.whatItDoesWell ?? esBody?.features ?? (project.keyFeatures?.length ? project.keyFeatures : null);
 const featuresTitle = detail?.whatItDoesWellTitle ?? (features ? "Características clave" : null);
-const results = detail?.results ?? (project.metrics?.length ? project.metrics : null);
+const results = detail?.results ?? esBody?.results ?? (project.metrics?.length ? project.metrics : null);
 const resultsTitle = detail?.resultsTitle ?? (results ? "Resultados" : null);
 const hasRichContent = !!(detail || project.problem || project.solution || project.keyFeatures?.length);
 
@@ -581,7 +586,7 @@ const relatedProjects = scored.slice(0, 3).map(s => s.project);
                 <a href={`/es/projects/${rp.name}/`} class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 overflow-hidden hover:border-cush-orange/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <div class="aspect-[16/10] bg-gray-100 dark:bg-gray-800 overflow-hidden">
                     <img
-                      src={rp.thumbnail || rp.slides?.[0]?.src || '/images/portfolio/default-card.svg'}
+                      src={smallThumb(rp.thumbnail || rp.slides?.[0]?.src || '/images/portfolio/default-card.svg')}
                       alt={cardTitle}
                       loading="lazy"
                       width="400"
