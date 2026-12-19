@@ -3,29 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/layout/Container.astro";
 import Section from "../components/layout/Section.astro";
 import projectsData from "../data/projects.generated.json";
-import { getProjectDetailOverride } from "../data/projectDetails";
-import { smallThumb } from "../lib/portfolioThumbs";
+import { cardThumb } from "../lib/portfolioThumbs";
 
 // Only show curated projects (priority < 99)
 const projects = projectsData.projects.filter(p => p.priority < 99);
 const allCategories = [...new Set(projects.flatMap(p => p.categories).filter(Boolean))].sort();
 
-function getThumbnail(project: typeof projects[number]): string {
-  // 1. projectDetails.ts override
-  const override = getProjectDetailOverride(project.name);
-  if (override?.thumbnail) return override.thumbnail;
-  // 2. Portfolio.md thumbnail (via generated JSON) — local paths or R2 CDN
-  if ('thumbnail' in project && project.thumbnail) {
-    const thumb = project.thumbnail as string;
-    if (thumb.startsWith('/images/') || thumb.startsWith('https://cdn.cushlabs.ai/')) return thumb;
-  }
-  // 3. First slide as fallback
-  if (project.slides?.length > 0 && project.slides[0].src) {
-    return project.slides[0].src;
-  }
-  // 4. Branded default fallback
-  return '/images/portfolio/default-card.svg';
-}
 const locale = (Astro.currentLocale === "es" ? "es" : "en") as "en" | "es";
 
 // Meta rewritten 2026-10-19. The old description promised "document processing" (not a
@@ -283,7 +266,7 @@ const t = content[locale];
       <!-- Projects Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => {
-          const thumb = smallThumb(getThumbnail(project));
+          const thumb = cardThumb(project);
           const detailHref = locale === "es" ? `/es/projects/${project.name}/` : `/projects/${project.name}/`;
           const tagline = project.tagline || project.summary || project.description || "";
           const category = project.categories[0] || null;

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import projectsData from "../src/data/projects.generated.json";
 import { getEsProjectBody } from "../src/data/projectBodiesEs";
 import { getProjectDetailOverride } from "../src/data/projectDetails";
-import { smallThumb } from "../src/lib/portfolioThumbs";
+import { cardThumb } from "../src/lib/portfolioThumbs";
 
 // 22 of 37 Spanish project pages had a Spanish title over an English body until
 // 2026-12-18, because the page fell back to the English PORTFOLIO.md without a warning.
@@ -26,11 +26,7 @@ describe("Spanish project pages", () => {
 describe("Portfolio card thumbnails", () => {
   it("every published card uses a small local copy", () => {
     const missing = published
-      .filter((p) => {
-        const source =
-          getProjectDetailOverride(p.name)?.thumbnail || p.thumbnail || p.slides[0]?.src;
-        return source && smallThumb(source) === source && !source.endsWith(".svg");
-      })
+      .filter((p) => !cardThumb(p).startsWith("/images/portfolio/thumbs/"))
       .map((p) => p.name);
     expect(missing, "run npm run sync:portfolio").toEqual([]);
   });

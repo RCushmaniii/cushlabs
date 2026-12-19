@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import projectsData from "../../data/projects.generated.json";
 import { t } from "../../i18n";
 import { getProjectDetailOverride } from "../../data/projectDetails";
-import { smallThumb } from "../../lib/portfolioThumbs";
+import { cardThumb } from "../../lib/portfolioThumbs";
 import { composeMetaDescription } from "../../lib/meta";
 
 type Project = (typeof projectsData.projects)[number];
@@ -564,7 +564,7 @@ const relatedProjects = scored.slice(0, 3).map(s => s.project);
               <a href={`/projects/${rp.name}/`} class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 overflow-hidden hover:border-cush-orange/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div class="aspect-[16/10] bg-gray-100 dark:bg-gray-800 overflow-hidden">
                   <img
-                    src={smallThumb(rp.thumbnail || rp.slides?.[0]?.src || '/images/portfolio/default-card.svg')}
+                    src={cardThumb(rp)}
                     alt={rp.title}
                     loading="lazy"
                     width="400"
