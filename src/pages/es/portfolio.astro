@@ -3,8 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/layout/Container.astro";
 import Section from "../../components/layout/Section.astro";
 import projectsData from "../../data/projects.generated.json";
-import { getProjectDetailOverride } from "../../data/projectDetails";
-import { smallThumb } from "../../lib/portfolioThumbs";
+import { cardThumb } from "../../lib/portfolioThumbs";
 import { getEsCardCopy } from "../../data/projectCardsEs";
 
 const projects = projectsData.projects.filter(p => p.priority < 99);
@@ -26,18 +25,6 @@ const categoryEs: Record<string, string> = {
 };
 const catEs = (cat: string): string => categoryEs[cat] ?? cat;
 
-function getThumbnail(project: typeof projects[number]): string {
-  const override = getProjectDetailOverride(project.name);
-  if (override?.thumbnail) return override.thumbnail;
-  if ('thumbnail' in project && project.thumbnail) {
-    const thumb = project.thumbnail as string;
-    if (thumb.startsWith('/images/') || thumb.startsWith('https://cdn.cushlabs.ai/')) return thumb;
-  }
-  if (project.slides?.length > 0 && project.slides[0].src) {
-    return project.slides[0].src;
-  }
-  return '/images/portfolio/default-card.svg';
-}
 
 const locale = "es" as const;
 
@@ -166,7 +153,7 @@ const t = {
 
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => {
-          const thumb = smallThumb(getThumbnail(project));
+          const thumb = cardThumb(project);
           const detailHref = `/es/projects/${project.name}/`;
           const esCard = getEsCardCopy(project.name);
           const displayTitle = esCard.title ?? project.title;

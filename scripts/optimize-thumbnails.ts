@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { getProjectDetailOverride } from "../src/data/projectDetails";
+import { cardSource } from "../src/lib/portfolioThumbs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -48,11 +48,7 @@ let before = 0;
 let after = 0;
 
 for (const project of projects.filter((p) => p.priority < 99)) {
-  // Same order the portfolio pages use to pick a card image.
-  const source =
-    getProjectDetailOverride(project.name)?.thumbnail ||
-    project.thumbnail ||
-    project.slides?.[0]?.src;
+  const source = cardSource(project);
   if (!source || source.endsWith(".svg")) continue;
   try {
     const input = await load(source);
