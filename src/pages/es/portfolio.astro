@@ -4,6 +4,7 @@ import Container from "../../components/layout/Container.astro";
 import Section from "../../components/layout/Section.astro";
 import projectsData from "../../data/projects.generated.json";
 import { getProjectDetailOverride } from "../../data/projectDetails";
+import { smallThumb } from "../../lib/portfolioThumbs";
 import { getEsCardCopy } from "../../data/projectCardsEs";
 
 const projects = projectsData.projects.filter(p => p.priority < 99);
@@ -165,7 +166,7 @@ const t = {
 
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => {
-          const thumb = getThumbnail(project);
+          const thumb = smallThumb(getThumbnail(project));
           const detailHref = `/es/projects/${project.name}/`;
           const esCard = getEsCardCopy(project.name);
           const displayTitle = esCard.title ?? project.title;

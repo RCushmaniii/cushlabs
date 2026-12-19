@@ -149,7 +149,7 @@ Mexico-specific language guidance:
 
 ### Automation
 
-- GitHub Actions scheduled workflow to refresh JSON weekly
+- JSON refreshed by `npm run sync:portfolio` (the weekly GitHub Actions refresh was removed 2026-12-18)
 
 ## 8) Performance Requirements
 

@@ -41,7 +41,7 @@ export const esCardCopy: Record<string, EsCardCopy> = {
   "cushlabs-messenger-bot": {
     title: "CushLabs Messenger — Asistente bilingüe con IA",
     tagline:
-      "El asistente de IA bilingüe 24/7 para Facebook Messenger — construido con el contenido de tu propio negocio, para que ningún prospecto se enfríe.",
+      "El asistente de IA bilingüe 24/7 para Facebook Messenger e Instagram, construido con el contenido de tu propio negocio.",
   },
   "cushlabs-ai-voice-agent": {
     title: "Plataforma de Agente de Voz con IA",
@@ -95,7 +95,7 @@ export const esCardCopy: Record<string, EsCardCopy> = {
   },
   "ai-resume-tailor": {
     tagline:
-      "Optimización de CV para sistemas ATS con IA, soporte bilingüe y retroalimentación instantánea",
+      "Compara un CV con una vacante y muestra qué le falta, en español o en inglés",
   },
   "biojalisco-pitch": {
     title: ES_TITLE_BIOJALISCO_PITCH,
@@ -141,7 +141,7 @@ export const esCardCopy: Record<string, EsCardCopy> = {
   },
   cushlabs: {
     tagline:
-      "Portafolio bilingüe auto-mantenido con agendamiento serverless e i18n forzado en tiempo de compilación",
+      "Sitio y portafolio bilingüe con agenda propia sin servidor y traducciones verificadas en cada compilación",
   },
   "ai-portfolio": {
     tagline:

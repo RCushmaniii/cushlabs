@@ -1,7 +1,429 @@
 {
-  "generatedAt": "2026-12-18T06:23:42.841Z",
+  "generatedAt": "2026-12-19T02:10:58.894Z",
   "count": 37,
   "projects": [
+    {
+      "id": 1203303335,
+      "name": "cushlabs-messenger-bot",
+      "title": "CushLabs Messenger",
+      "description": "Multi-tenant Facebook Messenger AI platform — one Cloudflare Worker serving many business Pages via page_id routing, with bilingual (EN/es-MX) Claude assistants, Vectorize RAG, structured business facts, and human handoff.",
+      "summary": "> The customer who messaged your business at 9pm didn't wait until morning.",
+      "url": "https://github.com/RCushmaniii/cushlabs-messenger-bot",
+      "demoUrl": "https://m.me/cushlabs",
+      "liveUrl": "https://www.cushlabs.ai/demos/",
+      "homepage": null,
+      "topics": [
+        "ai-assistant",
+        "anthropic",
+        "bilingual",
+        "chatbot",
+        "claude",
+        "cloudflare-workers",
+        "facebook-messenger",
+        "messenger-bot",
+        "qdrant",
+        "rag",
+        "typescript",
+        "workers-ai"
+      ],
+      "categories": [
+        "AI Automation"
+      ],
+      "tags": [
+        "ai-assistant",
+        "anthropic",
+        "bilingual",
+        "chatbot",
+        "claude",
+        "cloudflare-workers",
+        "facebook-messenger",
+        "messenger-bot",
+        "qdrant",
+        "rag",
+        "typescript",
+        "workers-ai",
+        "claude-ai",
+        "multi-tenant",
+        "facebook",
+        "instagram",
+        "vector-search",
+        "conversational-ai"
+      ],
+      "stack": [
+        "Cloudflare Workers",
+        "TypeScript",
+        "Claude API (Haiku + Sonnet)",
+        "Cloudflare Vectorize (vector search)",
+        "Cloudflare Workers AI (embeddings)",
+        "Cloudflare KV (tenant config + session state)",
+        "Cloudflare D1 (analytics)",
+        "Upstash Redis (rate limiting)",
+        "Clerk (operator console auth)",
+        "Meta Messenger Platform",
+        "Instagram messaging and comments",
+        "Sentry (error monitoring)",
+        "GitHub Actions (CI/CD)"
+      ],
+      "status": "Production",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 2758565,
+        "JavaScript": 464150,
+        "PowerShell": 8895,
+        "CSS": 6629,
+        "HTML": 1562
+      },
+      "stars": 0,
+      "forks": 0,
+      "lastPushed": "2026-12-19T02:02:22Z",
+      "createdAt": "2026-04-06T23:20:56Z",
+      "isFeatured": true,
+      "isArchived": false,
+      "isPrivate": true,
+      "tagline": "The 24/7 bilingual AI assistant for Facebook Messenger and Instagram, built from your business's own content.",
+      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/card-messenger.webp",
+      "problem": "Businesses that market on Facebook and Instagram get questions about pricing, hours, and services at\nall hours, in whatever language the customer speaks. Nobody watches the inbox around the clock, customers\nexpect fast answers, and a generic auto-reply — or a chatbot that invents details — costs real\nbusiness. The usual agency fix is a separate bot build per client: separate deploy, separate Meta app,\nseparate review cycle, separate thing to maintain. That does not scale past a couple of clients.\n",
+      "solution": "One Cloudflare Worker serves every connected Page. Each inbound webhook is routed by page_id to that tenant's own system prompt, per-Page access token, structured business facts, and tenant-scoped vector index — so onboarding a client is a config and content operation, not a deploy. A two-layer router sends pleasantries to Claude Haiku and real questions to Claude Sonnet with RAG context. Hard facts (hours, pricing, address, booking URL) live as structured records injected verbatim and marked authoritative, so a price change is a one-field edit that is live on the next message with no re-embed. On Instagram the same assistant answers comments in public and follows up by direct message, connected for each client during setup. When a customer wants a person, the bot goes quiet and alerts the owner, who replies from the Page Inbox.\n",
+      "keyFeatures": [
+        "Answers customer questions in under 5 seconds, 24/7 — nights, weekends, holidays",
+        "English and Spanish automatically, following whatever the customer writes, with no manual switching",
+        "Answers only from the information the client approves, and hands the customer to the owner when it isn't sure",
+        "Hours and pricing come straight from the approved record, stored as data rather than prose the AI has to interpret",
+        "Instagram too: the same assistant answers comments in public, then follows up by direct message",
+        "Reads the photos customers send, and sends menus, before-and-afters and other visuals back in the chat",
+        "Hands off to a person with full context when a customer asks, alerts the owner on WhatsApp, then resumes on its own",
+        "One Worker, many client Pages — a new client onboards as configuration, with no code change and no Meta re-review",
+        "A prospect can try it with their own prices and hours, from a private link, before connecting anything"
+      ],
+      "metrics": [
+        "2 live Pages (New York English, CushLabs) served from one Worker deployment",
+        "1,900+ automated tests, covering the decision layer and not just API plumbing",
+        "Scripted QA scenarios run against production before a client goes live, cross-tenant isolation included",
+        "~50 seconds from merge to live, typecheck and tests gated"
+      ],
+      "priority": 1,
+      "dateCompleted": null,
+      "slides": [
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/card-messenger.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-01.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-02.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-03.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-04.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-05.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-06.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-07.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-08.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-09.webp",
+          "altEn": "CushLabs Messenger",
+          "altEs": "CushLabs Messenger"
+        }
+      ],
+      "videoUrl": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/24_7_AI_Sales_Assistant.mp4",
+      "videoPoster": null
+    },
+    {
+      "id": 1268645928,
+      "name": "cushlabs-connect",
+      "title": "CushLabs Connect — Multi-Tenant WhatsApp Platform",
+      "description": "Multi-tenant WhatsApp reminders & confirmations platform — CushLabs as a Meta Tech Provider; businesses connect their own WhatsApp via Embedded Signup. v2 of cushlabs-whatsapp.",
+      "summary": "> A clinic loses money every time someone books an appointment and forgets to turn up.",
+      "url": "https://github.com/RCushmaniii/cushlabs-connect",
+      "demoUrl": null,
+      "liveUrl": "https://www.cushlabs.ai/whatsapp/",
+      "homepage": null,
+      "topics": [
+        "cloudflare-workers",
+        "d1",
+        "embedded-signup",
+        "hono",
+        "multi-tenant",
+        "react",
+        "saas",
+        "tailwindcss",
+        "typescript",
+        "whatsapp",
+        "whatsapp-cloud-api"
+      ],
+      "categories": [
+        "AI Automation"
+      ],
+      "tags": [
+        "cloudflare-workers",
+        "d1",
+        "embedded-signup",
+        "hono",
+        "multi-tenant",
+        "react",
+        "saas",
+        "tailwindcss",
+        "typescript",
+        "whatsapp",
+        "whatsapp-cloud-api",
+        "meta-tech-provider"
+      ],
+      "stack": [
+        "Cloudflare Workers",
+        "Hono",
+        "TypeScript (strict)",
+        "Cloudflare D1",
+        "Cloudflare Cron Triggers",
+        "WhatsApp Cloud API",
+        "Meta Embedded Signup",
+        "Google Calendar API (service account)",
+        "React + Vite + Tailwind (admin console)",
+        "Clerk (admin auth)",
+        "Cloudflare Pages"
+      ],
+      "status": "Production",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 607611,
+        "HTML": 132762,
+        "JavaScript": 39504,
+        "CSS": 439
+      },
+      "stars": 0,
+      "forks": 0,
+      "lastPushed": "2026-12-19T02:02:28Z",
+      "createdAt": "2026-06-13T19:20:38Z",
+      "isFeatured": true,
+      "isArchived": false,
+      "isPrivate": true,
+      "tagline": "A Meta Tech Provider platform that lets a business connect its own WhatsApp account in minutes and send appointment reminders patients actually read.",
+      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-connect/images/portfolio/card-connect.webp",
+      "problem": "An appointment-driven business loses real money every time someone does not show up. WhatsApp is\nwhere Mexican customers actually read messages, but sending on it legitimately is genuinely hard:\nbusiness verification, a WhatsApp Business Account, message templates approved one at a time,\nMeta App Review, and ongoing compliance rules that change. Most small businesses cannot clear\nthose gates, and most developers do not want to. The alternative — a per-client build — means a\nseparate deployment, a separate review cycle, and a separate thing to maintain for every business\nserved, which stops working economically almost immediately.\n",
+      "solution": "CushLabs operates as a Meta Tech Provider so client businesses never touch the WhatsApp API. A business connects its own WhatsApp Business Account through Embedded Signup — a Facebook-hosted flow that takes minutes and leaves the business owning its own account and its own customer relationships. From there a single Cloudflare Worker sends that tenant's reminders and confirmations on their behalf, with per-tenant isolation in D1 and a scheduled job driving the send window. One approved Meta app serves every tenant, so onboarding a business is configuration rather than a new deployment and a new review cycle.\n",
+      "keyFeatures": [
+        "Meta App Review approved on the first submission — both WhatsApp permissions hold Advanced Access",
+        "Proven end to end: an approved template sent from a real WhatsApp Business Account to a real phone",
+        "Businesses connect their own WhatsApp account through Embedded Signup and keep ownership of it",
+        "One approved Meta app serves every tenant — onboarding is configuration, not a new deploy or a new review",
+        "Reminders and confirmations run unattended on a schedule, so follow-up never depends on anyone remembering",
+        "Built from a system already live in production, so the multi-tenant rewrite started from proven behavior",
+        "Embedded Signup proven end to end: a separate Business Portfolio created its own WhatsApp account and verified number and was sending the same day",
+        "Client credentials renew themselves on a schedule, designed so a connection does not lapse and clients are not asked to reconnect",
+        "A client's Google Calendar becomes their appointment list, and a patient list can come in as a spreadsheet, so onboarding isn't data entry",
+        "Replies don't get lost: an operator can read and answer WhatsApp conversations from one console",
+        "Every message is counted against what Meta actually charged for it, per client and per category"
+      ],
+      "metrics": [
+        "Meta App Review cleared in 16 days, approved on the first submission",
+        "Both WhatsApp permissions confirmed at Advanced Access on the Graph API, not just the dashboard",
+        "400+ automated tests, covering sending, scheduling, the inbox and tenant handling",
+        "One Worker and one approved Meta app serve every tenant — zero per-client deployments",
+        "60-day credential expiry solved server-side: the clock resets automatically and the client never sees it"
+      ],
+      "priority": 2,
+      "dateCompleted": null,
+      "slides": [
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-connect/images/portfolio/card-connect.webp",
+          "altEn": "CushLabs Connect — Multi-Tenant WhatsApp Platform",
+          "altEs": "CushLabs Connect — Multi-Tenant WhatsApp Platform"
+        }
+      ],
+      "videoUrl": null,
+      "videoPoster": null
+    },
+    {
+      "id": 1164355422,
+      "name": "cushlabs-ai-voice-agent",
+      "title": "AI Voice Agent Platform",
+      "description": "Production-ready AI voice agents for lead qualification, appointment booking, and customer conversations — powered by Vapi, Claude, and Google Calendar",
+      "summary": "> The phone rings while you are with a customer. It goes to voicemail. That caller",
+      "url": "https://github.com/RCushmaniii/cushlabs-ai-voice-agent",
+      "demoUrl": "https://voice.cushlabs.ai",
+      "liveUrl": "https://voice.cushlabs.ai",
+      "homepage": "https://voice.cushlabs.ai",
+      "topics": [
+        "ai",
+        "appointment-booking",
+        "cartesia",
+        "claude",
+        "conversational-ai",
+        "cushlabs",
+        "express",
+        "google-calendar",
+        "lead-qualification",
+        "nodejs",
+        "vapi",
+        "voice-agent"
+      ],
+      "categories": [
+        "AI Automation"
+      ],
+      "tags": [
+        "ai",
+        "appointment-booking",
+        "cartesia",
+        "claude",
+        "conversational-ai",
+        "cushlabs",
+        "express",
+        "google-calendar",
+        "lead-qualification",
+        "nodejs",
+        "vapi",
+        "voice-agent",
+        "voice-ai",
+        "llm",
+        "real-time",
+        "customer-support",
+        "outbound-calling",
+        "real-estate",
+        "home-services"
+      ],
+      "stack": [
+        "Vapi",
+        "Claude Sonnet",
+        "Groq Llama 3.1",
+        "Deepgram Nova-2/3",
+        "Cartesia",
+        "Twilio",
+        "Express.js",
+        "Neon PostgreSQL",
+        "Redis",
+        "Google Calendar API",
+        "Docker",
+        "Hetzner VPS",
+        "Caddy",
+        "Sentry"
+      ],
+      "status": "Production",
+      "language": "HTML",
+      "languages": {
+        "HTML": 516882,
+        "JavaScript": 303463,
+        "CSS": 8475,
+        "Shell": 1764,
+        "Dockerfile": 768
+      },
+      "stars": 0,
+      "forks": 0,
+      "lastPushed": "2026-12-18T06:14:57Z",
+      "createdAt": "2026-02-23T01:31:09Z",
+      "isFeatured": true,
+      "isArchived": false,
+      "isPrivate": false,
+      "tagline": "AI phone agents that answer calls, qualify leads, and book appointments — 24/7, under 500ms response",
+      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-thumb.webp",
+      "problem": "Businesses lose leads to unanswered calls, voicemail black holes, and hold-time abandonment. Hiring receptionists is expensive and still leaves gaps outside business hours. Existing IVR systems frustrate callers with rigid menu trees that never actually solve the problem.",
+      "solution": "Production AI voice agents that handle inbound and outbound calls with natural conversation, qualify leads in real time, book appointments directly into Google Calendar, and answer FAQs — 24/7, with sub-500ms response times, designed so callers are not put on hold.",
+      "keyFeatures": [
+        "5 production demo agents: Clara (lead qualification), James (appointment booking), Sophia (med spa front desk), Mike (home services dispatch), David (real estate outbound setter)",
+        "First outbound AI calling agent — David proactively calls prospects, qualifies buyers, and books property tours via Twilio PSTN",
+        "Real-time Google Calendar integration — checks availability and books confirmed appointments mid-call",
+        "Mock MLS property lookup for real estate demos with 6 NJ listings",
+        "Sub-500ms voice response via Vapi WebRTC with Deepgram STT and Cartesia TTS",
+        "Webhook-driven function calling for calendar, database, MLS lookup, and CRM operations during live calls",
+        "Session state via Redis for multi-turn conversation context across function calls",
+        "Lead data persisted to Neon PostgreSQL with full call metadata",
+        "Sentry error monitoring with Express error handler and performance tracing",
+        "Content-Security-Policy, HSTS, and full security header hardening",
+        "Startup environment validation with fail-fast on missing critical vars",
+        "28-test suite covering endpoints, auth, webhook routing, and security headers",
+        "Full bilingual EN/ES support across all pages"
+      ],
+      "metrics": [
+        "Sub-500ms voice response time",
+        "5 live production demo agents (4 inbound + 1 outbound)",
+        "24/7 availability, designed so callers are not put on hold",
+        "Real-time calendar booking mid-conversation"
+      ],
+      "priority": 3,
+      "dateCompleted": "2026-03",
+      "slides": [
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-01.webp",
+          "altEn": "CushLabs AI Voice Agent landing page at voice.cushlabs.ai showing the demo agent lineup",
+          "altEs": "Página principal del Agente de Voz con IA de CushLabs en voice.cushlabs.ai que muestra la lista de agentes de demostración"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-02.webp",
+          "altEn": "Clara lead-qualification voice agent demo screen with live call controls",
+          "altEs": "Pantalla de demostración del agente de voz Clara para calificación de prospectos con controles de llamada en vivo"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-03.webp",
+          "altEn": "James appointment-booking agent showing real-time Google Calendar availability during a call",
+          "altEs": "Agente James de reservación de citas que muestra la disponibilidad de Google Calendar en tiempo real durante una llamada"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-04.webp",
+          "altEn": "Sophia med spa front desk voice agent answering FAQs and booking treatments",
+          "altEs": "Agente de voz Sophia de recepción de spa médico que responde preguntas frecuentes y agenda tratamientos"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-05.webp",
+          "altEn": "Mike home services dispatch agent capturing a service request mid-conversation",
+          "altEs": "Agente Mike de despacho de servicios para el hogar que captura una solicitud de servicio durante la conversación"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-06.webp",
+          "altEn": "David outbound real estate agent placing a Twilio PSTN call to qualify a buyer",
+          "altEs": "Agente saliente de bienes raíces David realizando una llamada por Twilio PSTN para calificar a un comprador"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-07.webp",
+          "altEn": "Live call interface showing the Vapi voice agent status and transcript in progress",
+          "altEs": "Interfaz de llamada en vivo que muestra el estado del agente de voz Vapi y la transcripción en curso"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-08.webp",
+          "altEn": "Mock MLS property lookup results for the real estate demo with New Jersey listings",
+          "altEs": "Resultados de búsqueda de propiedades de MLS simulado para la demostración de bienes raíces con propiedades en Nueva Jersey"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-09.webp",
+          "altEn": "Appointment confirmation booked into Google Calendar with an auto-generated Google Meet link",
+          "altEs": "Confirmación de cita agendada en Google Calendar con un enlace de Google Meet generado automáticamente"
+        },
+        {
+          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-10.webp",
+          "altEn": "Bilingual EN/ES interface toggle on the voice agent platform",
+          "altEs": "Selector de interfaz bilingüe inglés/español en la plataforma del agente de voz"
+        }
+      ],
+      "videoUrl": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/video/voice-cushlabs-brief.mp4",
+      "videoPoster": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/video/voice-cushlabs-brief-poster.webp"
+    },
     {
       "id": 1108213747,
       "name": "ai-chatbot-saas",
@@ -51,7 +473,7 @@
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-12-18T06:18:15Z",
+      "lastPushed": "2026-12-18T06:24:05Z",
       "createdAt": "2025-12-02T07:09:31Z",
       "isFeatured": true,
       "isArchived": false,
@@ -74,7 +496,7 @@
         "Zero-developer setup — owners configure knowledge, playbooks, and billing entirely self-service",
         "Sub-second time-to-first-token via streaming chat from GPT-4o"
       ],
-      "priority": 1,
+      "priority": 4,
       "dateCompleted": null,
       "slides": [
         {
@@ -209,7 +631,7 @@
         "Sub-second streaming responses via Vercel AI SDK with OpenAI GPT-4o",
         "Zero-auth guest experience via sessionId cookies — no signup friction before conversion"
       ],
-      "priority": 2,
+      "priority": 5,
       "dateCompleted": "2025-12",
       "slides": [
         {
@@ -250,319 +672,6 @@
       ],
       "videoUrl": "https://cdn.cushlabs.ai/ny-ai-chatbot/video/ny-eng-chatbot-brief.mp4",
       "videoPoster": "https://cdn.cushlabs.ai/ny-ai-chatbot/video/ny-eng-chatbot-brief-poster.jpg"
-    },
-    {
-      "id": 1203303335,
-      "name": "cushlabs-messenger-bot",
-      "title": "CushLabs Messenger",
-      "description": "Multi-tenant Facebook Messenger AI platform — one Cloudflare Worker serving many business Pages via page_id routing, with bilingual (EN/es-MX) Claude assistants, Vectorize RAG, structured business facts, and human handoff.",
-      "summary": "> The customer who messaged your business at 9pm didn't wait until morning.",
-      "url": "https://github.com/RCushmaniii/cushlabs-messenger-bot",
-      "demoUrl": "https://m.me/cushlabs",
-      "liveUrl": "",
-      "homepage": null,
-      "topics": [
-        "ai-assistant",
-        "anthropic",
-        "bilingual",
-        "chatbot",
-        "claude",
-        "cloudflare-workers",
-        "facebook-messenger",
-        "messenger-bot",
-        "qdrant",
-        "rag",
-        "typescript",
-        "workers-ai"
-      ],
-      "categories": [
-        "AI Automation"
-      ],
-      "tags": [
-        "ai-assistant",
-        "anthropic",
-        "bilingual",
-        "chatbot",
-        "claude",
-        "cloudflare-workers",
-        "facebook-messenger",
-        "messenger-bot",
-        "qdrant",
-        "rag",
-        "typescript",
-        "workers-ai",
-        "claude-ai",
-        "multi-tenant",
-        "facebook",
-        "vector-search",
-        "conversational-ai"
-      ],
-      "stack": [
-        "Cloudflare Workers",
-        "TypeScript",
-        "Claude API (Haiku + Sonnet)",
-        "Cloudflare Vectorize (vector search)",
-        "Cloudflare Workers AI (embeddings)",
-        "Cloudflare KV (tenant config + session state)",
-        "Cloudflare D1 (analytics)",
-        "Upstash Redis (rate limiting)",
-        "Clerk (operator console auth)",
-        "Meta Messenger Platform",
-        "Sentry (error monitoring)",
-        "GitHub Actions (CI/CD)"
-      ],
-      "status": "Production",
-      "language": "TypeScript",
-      "languages": {
-        "TypeScript": 2758565,
-        "JavaScript": 464150,
-        "PowerShell": 8895,
-        "CSS": 6629,
-        "HTML": 1562
-      },
-      "stars": 0,
-      "forks": 0,
-      "lastPushed": "2026-12-18T06:14:37Z",
-      "createdAt": "2026-04-06T23:20:56Z",
-      "isFeatured": true,
-      "isArchived": false,
-      "isPrivate": true,
-      "tagline": "The 24/7 bilingual AI assistant for Facebook Messenger — built from your business's own content, so no lead goes cold.",
-      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/card-messenger.webp",
-      "problem": "Businesses that market on Facebook get Messenger questions about pricing, hours, and services at all\nhours, in whatever language the customer speaks. Nobody watches the inbox around the clock, customers\nexpect fast answers, and a generic auto-reply — or a chatbot that invents details — costs real\nbusiness. The usual agency fix is a separate bot build per client: separate deploy, separate Meta app,\nseparate review cycle, separate thing to maintain. That does not scale past a couple of clients.\n",
-      "solution": "One Cloudflare Worker serves every connected Page. Each inbound webhook is routed by page_id to that tenant's own system prompt, per-Page access token, structured business facts, and tenant-scoped vector index — so onboarding a client is a config and content operation, not a deploy. A two-layer router sends pleasantries to Claude Haiku and real questions to Claude Sonnet with RAG context. Hard facts (hours, pricing, address, booking URL) live as structured records injected verbatim and marked authoritative, so a price change is a one-field edit that is live on the next message with no re-embed. When a customer wants a person, the bot goes quiet and alerts the operator, who replies from the Page Inbox.\n",
-      "keyFeatures": [
-        "Answers customer questions in under 5 seconds, 24/7 — nights, weekends, holidays",
-        "English and Spanish automatically, following whatever the customer writes, with no manual switching",
-        "Answers come from the client's own approved content — it never invents a price or makes up a promise",
-        "Hours and pricing come back exact every time, because they are stored as data, not as prose the AI has to interpret",
-        "Hands off to a person with full context when a customer asks, alerts the owner, then resumes on its own",
-        "One Worker, many client Pages — a new client onboards as configuration, with no code change and no Meta re-review"
-      ],
-      "metrics": [
-        "2 live Pages (New York English, CushLabs) served from one Worker deployment",
-        "485 automated tests across 29 files, covering the decision layer and not just API plumbing",
-        "53 scripted QA scenarios run against production before a client goes live, cross-tenant isolation included",
-        "~50 seconds from merge to live, typecheck and tests gated"
-      ],
-      "priority": 3,
-      "dateCompleted": null,
-      "slides": [
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/card-messenger.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-01.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-02.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-03.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-04.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-05.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-06.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-07.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-08.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/hero-en-09.webp",
-          "altEn": "CushLabs Messenger",
-          "altEs": "CushLabs Messenger"
-        }
-      ],
-      "videoUrl": "https://cdn.cushlabs.ai/cushlabs-messenger-bot/images/portfolio/24_7_AI_Sales_Assistant.mp4",
-      "videoPoster": null
-    },
-    {
-      "id": 1164355422,
-      "name": "cushlabs-ai-voice-agent",
-      "title": "AI Voice Agent Platform",
-      "description": "Production-ready AI voice agents for lead qualification, appointment booking, and customer conversations — powered by Vapi, Claude, and Google Calendar",
-      "summary": "> The phone rings while you are with a customer. It goes to voicemail. That caller",
-      "url": "https://github.com/RCushmaniii/cushlabs-ai-voice-agent",
-      "demoUrl": "https://voice.cushlabs.ai",
-      "liveUrl": "https://voice.cushlabs.ai",
-      "homepage": "https://voice.cushlabs.ai",
-      "topics": [
-        "ai",
-        "appointment-booking",
-        "cartesia",
-        "claude",
-        "conversational-ai",
-        "cushlabs",
-        "express",
-        "google-calendar",
-        "lead-qualification",
-        "nodejs",
-        "vapi",
-        "voice-agent"
-      ],
-      "categories": [
-        "AI Automation"
-      ],
-      "tags": [
-        "ai",
-        "appointment-booking",
-        "cartesia",
-        "claude",
-        "conversational-ai",
-        "cushlabs",
-        "express",
-        "google-calendar",
-        "lead-qualification",
-        "nodejs",
-        "vapi",
-        "voice-agent",
-        "voice-ai",
-        "llm",
-        "real-time",
-        "customer-support",
-        "outbound-calling",
-        "real-estate",
-        "home-services"
-      ],
-      "stack": [
-        "Vapi",
-        "Claude Sonnet",
-        "Groq Llama 3.1",
-        "Deepgram Nova-2/3",
-        "Cartesia",
-        "Twilio",
-        "Express.js",
-        "Neon PostgreSQL",
-        "Redis",
-        "Google Calendar API",
-        "Docker",
-        "Hetzner VPS",
-        "Caddy",
-        "Sentry"
-      ],
-      "status": "Production",
-      "language": "HTML",
-      "languages": {
-        "HTML": 516882,
-        "JavaScript": 303463,
-        "CSS": 8475,
-        "Shell": 1764,
-        "Dockerfile": 768
-      },
-      "stars": 0,
-      "forks": 0,
-      "lastPushed": "2026-12-18T06:14:57Z",
-      "createdAt": "2026-02-23T01:31:09Z",
-      "isFeatured": true,
-      "isArchived": false,
-      "isPrivate": false,
-      "tagline": "AI phone agents that answer calls, qualify leads, and book appointments — 24/7, under 500ms response",
-      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-thumb.webp",
-      "problem": "Businesses lose leads to unanswered calls, voicemail black holes, and hold-time abandonment. Hiring receptionists is expensive and still leaves gaps outside business hours. Existing IVR systems frustrate callers with rigid menu trees that never actually solve the problem.",
-      "solution": "Production AI voice agents that handle inbound and outbound calls with natural conversation, qualify leads in real time, book appointments directly into Google Calendar, and answer FAQs — 24/7, with sub-500ms response times, designed so callers are not put on hold.",
-      "keyFeatures": [
-        "5 production demo agents: Clara (lead qualification), James (appointment booking), Sophia (med spa front desk), Mike (home services dispatch), David (real estate outbound setter)",
-        "First outbound AI calling agent — David proactively calls prospects, qualifies buyers, and books property tours via Twilio PSTN",
-        "Real-time Google Calendar integration — checks availability and books confirmed appointments mid-call",
-        "Mock MLS property lookup for real estate demos with 6 NJ listings",
-        "Sub-500ms voice response via Vapi WebRTC with Deepgram STT and Cartesia TTS",
-        "Webhook-driven function calling for calendar, database, MLS lookup, and CRM operations during live calls",
-        "Session state via Redis for multi-turn conversation context across function calls",
-        "Lead data persisted to Neon PostgreSQL with full call metadata",
-        "Sentry error monitoring with Express error handler and performance tracing",
-        "Content-Security-Policy, HSTS, and full security header hardening",
-        "Startup environment validation with fail-fast on missing critical vars",
-        "28-test suite covering endpoints, auth, webhook routing, and security headers",
-        "Full bilingual EN/ES support across all pages"
-      ],
-      "metrics": [
-        "Sub-500ms voice response time",
-        "5 live production demo agents (4 inbound + 1 outbound)",
-        "24/7 availability, designed so callers are not put on hold",
-        "Real-time calendar booking mid-conversation"
-      ],
-      "priority": 4,
-      "dateCompleted": "2026-03",
-      "slides": [
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-01.webp",
-          "altEn": "CushLabs AI Voice Agent landing page at voice.cushlabs.ai showing the demo agent lineup",
-          "altEs": "Página principal del Agente de Voz con IA de CushLabs en voice.cushlabs.ai que muestra la lista de agentes de demostración"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-02.webp",
-          "altEn": "Clara lead-qualification voice agent demo screen with live call controls",
-          "altEs": "Pantalla de demostración del agente de voz Clara para calificación de prospectos con controles de llamada en vivo"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-03.webp",
-          "altEn": "James appointment-booking agent showing real-time Google Calendar availability during a call",
-          "altEs": "Agente James de reservación de citas que muestra la disponibilidad de Google Calendar en tiempo real durante una llamada"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-04.webp",
-          "altEn": "Sophia med spa front desk voice agent answering FAQs and booking treatments",
-          "altEs": "Agente de voz Sophia de recepción de spa médico que responde preguntas frecuentes y agenda tratamientos"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-05.webp",
-          "altEn": "Mike home services dispatch agent capturing a service request mid-conversation",
-          "altEs": "Agente Mike de despacho de servicios para el hogar que captura una solicitud de servicio durante la conversación"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-06.webp",
-          "altEn": "David outbound real estate agent placing a Twilio PSTN call to qualify a buyer",
-          "altEs": "Agente saliente de bienes raíces David realizando una llamada por Twilio PSTN para calificar a un comprador"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-07.webp",
-          "altEn": "Live call interface showing the Vapi voice agent status and transcript in progress",
-          "altEs": "Interfaz de llamada en vivo que muestra el estado del agente de voz Vapi y la transcripción en curso"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-08.webp",
-          "altEn": "Mock MLS property lookup results for the real estate demo with New Jersey listings",
-          "altEs": "Resultados de búsqueda de propiedades de MLS simulado para la demostración de bienes raíces con propiedades en Nueva Jersey"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-09.webp",
-          "altEn": "Appointment confirmation booked into Google Calendar with an auto-generated Google Meet link",
-          "altEs": "Confirmación de cita agendada en Google Calendar con un enlace de Google Meet generado automáticamente"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/portfolio/voice-cushlabs-10.webp",
-          "altEn": "Bilingual EN/ES interface toggle on the voice agent platform",
-          "altEs": "Selector de interfaz bilingüe inglés/español en la plataforma del agente de voz"
-        }
-      ],
-      "videoUrl": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/video/voice-cushlabs-brief.mp4",
-      "videoPoster": "https://cdn.cushlabs.ai/cushlabs-ai-voice-agent/video/voice-cushlabs-brief-poster.webp"
     },
     {
       "id": 953305892,
@@ -624,8 +733,8 @@
       "language": "TypeScript",
       "languages": {
         "TypeScript": 5039215,
-        "Astro": 4350482,
-        "JavaScript": 551138,
+        "Astro": 4350564,
+        "JavaScript": 557366,
         "CSS": 73886,
         "Python": 66933,
         "MDX": 23894,
@@ -634,7 +743,7 @@
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-12-17T03:13:18Z",
+      "lastPushed": "2026-12-18T20:18:34Z",
       "createdAt": "2025-03-23T03:27:14Z",
       "isFeatured": true,
       "isArchived": false,
@@ -663,7 +772,7 @@
         "2x addressable market from a single codebase via bilingual system",
         "10-15 hours/week of administrative and sales work automated away"
       ],
-      "priority": 5,
+      "priority": 6,
       "dateCompleted": "2026-04-27",
       "slides": [
         {
@@ -714,109 +823,6 @@
       ],
       "videoUrl": "https://cdn.cushlabs.ai/ny-eng/video/ny-eng-brief.mp4",
       "videoPoster": "https://cdn.cushlabs.ai/ny-eng/video/ny-eng-brief-poster.jpg"
-    },
-    {
-      "id": 1268645928,
-      "name": "cushlabs-connect",
-      "title": "CushLabs Connect — Multi-Tenant WhatsApp Platform",
-      "description": "Multi-tenant WhatsApp reminders & confirmations platform — CushLabs as a Meta Tech Provider; businesses connect their own WhatsApp via Embedded Signup. v2 of cushlabs-whatsapp.",
-      "summary": "> A clinic loses money every time someone books an appointment and forgets to turn up.",
-      "url": "https://github.com/RCushmaniii/cushlabs-connect",
-      "demoUrl": null,
-      "liveUrl": "https://www.cushlabs.ai/whatsapp/",
-      "homepage": null,
-      "topics": [
-        "cloudflare-workers",
-        "d1",
-        "embedded-signup",
-        "hono",
-        "multi-tenant",
-        "react",
-        "saas",
-        "tailwindcss",
-        "typescript",
-        "whatsapp",
-        "whatsapp-cloud-api"
-      ],
-      "categories": [
-        "AI Automation"
-      ],
-      "tags": [
-        "cloudflare-workers",
-        "d1",
-        "embedded-signup",
-        "hono",
-        "multi-tenant",
-        "react",
-        "saas",
-        "tailwindcss",
-        "typescript",
-        "whatsapp",
-        "whatsapp-cloud-api",
-        "meta-tech-provider"
-      ],
-      "stack": [
-        "Cloudflare Workers",
-        "Hono",
-        "TypeScript (strict)",
-        "Cloudflare D1",
-        "Cloudflare Cron Triggers",
-        "WhatsApp Cloud API",
-        "Meta Embedded Signup",
-        "Google Calendar API (service account)",
-        "React + Vite + Tailwind (admin console)",
-        "Clerk (admin auth)",
-        "Cloudflare Pages"
-      ],
-      "status": "Production",
-      "language": "TypeScript",
-      "languages": {
-        "TypeScript": 607611,
-        "HTML": 132762,
-        "JavaScript": 39504,
-        "CSS": 439
-      },
-      "stars": 0,
-      "forks": 0,
-      "lastPushed": "2026-12-18T06:14:43Z",
-      "createdAt": "2026-06-13T19:20:38Z",
-      "isFeatured": true,
-      "isArchived": false,
-      "isPrivate": true,
-      "tagline": "A Meta Tech Provider platform that lets a business connect its own WhatsApp account in minutes and send appointment reminders patients actually read.",
-      "thumbnail": "https://cdn.cushlabs.ai/cushlabs-connect/images/portfolio/card-connect.webp",
-      "problem": "An appointment-driven business loses real money every time someone does not show up. WhatsApp is\nwhere Mexican customers actually read messages, but sending on it legitimately is genuinely hard:\nbusiness verification, a WhatsApp Business Account, message templates approved one at a time,\nMeta App Review, and ongoing compliance rules that change. Most small businesses cannot clear\nthose gates, and most developers do not want to. The alternative — a per-client build — means a\nseparate deployment, a separate review cycle, and a separate thing to maintain for every business\nserved, which stops working economically almost immediately.\n",
-      "solution": "CushLabs operates as a Meta Tech Provider so client businesses never touch the WhatsApp API. A business connects its own WhatsApp Business Account through Embedded Signup — a Facebook-hosted flow that takes minutes and leaves the business owning its own account and its own customer relationships. From there a single Cloudflare Worker sends that tenant's reminders and confirmations on their behalf, with per-tenant isolation in D1 and a scheduled job driving the send window. One approved Meta app serves every tenant, so onboarding a business is configuration rather than a new deployment and a new review cycle.\n",
-      "keyFeatures": [
-        "Meta App Review approved on the first submission — both WhatsApp permissions hold Advanced Access",
-        "Proven end to end: an approved template sent from a real WhatsApp Business Account to a real phone",
-        "Businesses connect their own WhatsApp account through Embedded Signup and keep ownership of it",
-        "One approved Meta app serves every tenant — onboarding is configuration, not a new deploy or a new review",
-        "Reminders and confirmations run unattended on a schedule, so follow-up never depends on anyone remembering",
-        "Built from a system already live in production, so the multi-tenant rewrite started from proven behavior",
-        "Embedded Signup proven end to end: a separate Business Portfolio created its own WhatsApp account and verified number and was sending the same day",
-        "Client credentials renew themselves on a schedule, designed so a connection does not lapse and clients are not asked to reconnect",
-        "A client's Google Calendar becomes their appointment list, so onboarding is a shared calendar rather than data entry",
-        "Every message is counted against what Meta actually charged for it, per client and per category"
-      ],
-      "metrics": [
-        "Meta App Review cleared in 16 days, approved on the first submission",
-        "Both WhatsApp permissions confirmed at Advanced Access on the Graph API, not just the dashboard",
-        "279 automated tests across 19 files",
-        "One Worker and one approved Meta app serve every tenant — zero per-client deployments",
-        "60-day credential expiry solved server-side: the clock resets automatically and the client never sees it"
-      ],
-      "priority": 6,
-      "dateCompleted": null,
-      "slides": [
-        {
-          "src": "https://cdn.cushlabs.ai/cushlabs-connect/images/portfolio/card-connect.webp",
-          "altEn": "CushLabs Connect — Multi-Tenant WhatsApp Platform",
-          "altEs": "CushLabs Connect — Multi-Tenant WhatsApp Platform"
-        }
-      ],
-      "videoUrl": null,
-      "videoPoster": null
     },
     {
       "id": 1174690198,
@@ -875,14 +881,14 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 283084,
-        "CSS": 80360,
+        "TypeScript": 401482,
+        "CSS": 99479,
         "Python": 27828,
-        "JavaScript": 3397
+        "JavaScript": 13917
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-12-01T15:01:08Z",
+      "lastPushed": "2026-12-19T02:07:55Z",
       "createdAt": "2026-03-06T18:20:23Z",
       "isFeatured": true,
       "isArchived": false,
@@ -1016,7 +1022,7 @@
       "forks": 0,
       "lastPushed": "2026-12-03T17:49:48Z",
       "createdAt": "2026-10-25T21:28:46Z",
-      "isFeatured": true,
+      "isFeatured": false,
       "isArchived": false,
       "isPrivate": true,
       "tagline": "Weekly Google Maps rank and competitor tracking, with an AI-written report that ends in one action per location",
@@ -1812,27 +1818,27 @@
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-12-03T02:47:29Z",
+      "lastPushed": "2026-12-19T02:02:15Z",
       "createdAt": "2025-11-05T18:11:38Z",
       "isFeatured": false,
       "isArchived": false,
       "isPrivate": false,
-      "tagline": "AI-powered ATS resume optimization with bilingual support and instant feedback",
+      "tagline": "Compares a resume with a job posting and shows what is missing, in English or Spanish",
       "thumbnail": "https://cdn.cushlabs.ai/ai-resume-tailor/images/ai-resume-tailor-thumb.jpg",
-      "problem": "Over 75% of resumes are rejected by Applicant Tracking Systems before a human ever sees them.\nJob seekers submit into a black box with no visibility into why they're filtered out. Existing\ntools charge upfront, require accounts, or provide generic advice not tied to the specific posting.\nThe Latin American market is further underserved by English-only tools.\n",
-      "solution": "The model returns structured JSON with a match score, keyword gaps, and severity-coded\nsuggestions, all parsed into type-safe TypeScript interfaces on the frontend. Guests\nget 5 free analyses with no account required, so the product delivers value before\nasking for anything in return. Full bilingual i18n makes English and Spanish first-class\ncitizens across every UI element, error message, and analysis output, and a privacy-first\narchitecture never persists resume data.\n",
+      "problem": "Employers use Applicant Tracking Systems to sort and search applications, and job seekers rarely\nlearn how their resume compared with the posting. Much of the advice they find is generic, not tied\nto the specific job, and written only in English.\n",
+      "solution": "The model returns structured JSON with a match score, keyword gaps, and severity-coded\nsuggestions, all parsed into type-safe TypeScript interfaces on the frontend. A free\naccount includes 3 analyses, with credits reserved on the server and refunded if an\nanalysis fails. The interface, the error messages and the analysis itself work in English\nand Spanish, and the resume text is never saved to the database.\n",
       "keyFeatures": [
-        "Structured ATS feedback in under 10 seconds",
-        "5 free analyses before any signup prompt — value delivered first",
-        "Zero resume data stored — privacy by architecture",
+        "A match score, missing keywords and prioritized fixes for one specific job posting",
+        "3 free analyses with a free account, no credit card",
+        "Resume text is never saved to the database",
         "Full EN/ES bilingual coverage across UI and AI-generated analysis",
-        "Guest-to-paid conversion funnel with embedded Stripe checkout"
+        "Server-side credits: reserved before an analysis, refunded if it fails"
       ],
       "metrics": [
-        "Structured, actionable ATS feedback delivered in under 10 seconds",
-        "5 free analyses with no signup, no email, and no commitment",
-        "Native Spanish support — not machine-translated afterthoughts",
-        "Zero data retention — resume text is never persisted"
+        "Analysis returned in 5 to 7 seconds when benchmarked on the production server",
+        "Three models benchmarked on strong-match and mismatch resumes before one was chosen",
+        "English and Spanish across the interface and the AI analysis",
+        "Resume text never written to the database"
       ],
       "priority": 14,
       "dateCompleted": null,
@@ -2875,15 +2881,15 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 266999,
-        "Astro": 104022,
+        "TypeScript": 305570,
+        "Astro": 104287,
         "JavaScript": 21073,
         "Python": 14928,
         "CSS": 4651
       },
       "stars": 1,
       "forks": 1,
-      "lastPushed": "2026-12-13T05:42:12Z",
+      "lastPushed": "2026-12-19T01:35:47Z",
       "createdAt": "2026-03-03T07:21:12Z",
       "isFeatured": false,
       "isArchived": false,
@@ -3374,25 +3380,25 @@
       "status": null,
       "language": "Astro",
       "languages": {
-        "Astro": 1132429,
-        "TypeScript": 475977,
+        "Astro": 1132507,
+        "TypeScript": 476320,
         "JavaScript": 322066,
         "CSS": 11054,
         "Python": 6606
       },
       "stars": 3,
       "forks": 0,
-      "lastPushed": "2026-12-18T04:14:02Z",
+      "lastPushed": "2026-12-18T06:29:46Z",
       "createdAt": "2026-01-08T03:52:43Z",
       "isFeatured": false,
       "isArchived": false,
       "isPrivate": false,
-      "tagline": "Self-maintaining bilingual portfolio with serverless booking and build-time i18n enforcement",
+      "tagline": "Bilingual site and portfolio with serverless booking and build-time translation checks",
       "thumbnail": "/images/portfolio/cushlabs-thumb.webp",
       "problem": "Bilingual marketing sites go stale the moment you stop hand-updating them. Portfolio pages die after three or four projects because the maintenance cost multiplies across languages. Third-party booking widgets break design consistency and add a monthly fee.",
-      "solution": "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build.",
+      "solution": "A static site that does the dynamic things anyway. The portfolio is generated from a description file in each project's own repo, with one command. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build.",
       "keyFeatures": [
-        "27+ portfolio projects synced automatically from GitHub with zero manual data entry",
+        "37 portfolio projects generated from descriptions kept in their own repos",
         "0 KB i18n runtime overhead — 24-line custom system replaces 40KB+ i18next",
         "6 automated pre-deploy checks enforcing bilingual parity, secret scanning, and build validation",
         "Sub-second page loads with static HTML edge-cached globally",
@@ -3400,7 +3406,7 @@
         "EN/ES translation-key parity enforced at build time — a missing key blocks the deploy"
       ],
       "metrics": [
-        "36 portfolio projects synced automatically from GitHub with zero manual data entry",
+        "37 portfolio projects generated from descriptions kept in their own repos",
         "0 KB i18n runtime overhead — a 24-line custom system replaces 40KB+ of i18next",
         "6 automated pre-deploy checks enforcing bilingual parity, secret scanning and build validation",
         "$0/month booking via Cloudflare Workers, replacing a $8-16/month Calendly seat"
@@ -3500,7 +3506,7 @@
         "tailwind"
       ],
       "stack": [
-        "Next.js 15",
+        "Next.js 16",
         "React 19",
         "TypeScript",
         "Tailwind CSS",
@@ -3512,14 +3518,14 @@
       "status": null,
       "language": "TypeScript",
       "languages": {
-        "TypeScript": 186815,
+        "TypeScript": 187211,
         "PowerShell": 3372,
         "CSS": 1578,
         "JavaScript": 363
       },
       "stars": 0,
       "forks": 0,
-      "lastPushed": "2026-10-28T17:51:56Z",
+      "lastPushed": "2026-12-19T02:09:57Z",
       "createdAt": "2026-01-05T15:06:48Z",
       "isFeatured": false,
       "isArchived": false,
@@ -3529,18 +3535,18 @@
       "problem": "Maintaining a portfolio across dozens of GitHub repositories creates a content\nmanagement problem. Project descriptions, tech stacks, and status information\nscatter across READMEs and repo settings with no unified display layer. A\nseparate portfolio site inevitably falls out of sync with the actual work.\n",
       "solution": "Each repository owns its portfolio entry through a version-controlled PORTFOLIO.md file at its\nroot, keeping content co-located with the code it describes. A TypeScript sync script fetches\nand parses every file via the GitHub API, validates it through a Zod schema with\nbackward-compatible transforms, and outputs a single static JSON file — with sync errors and\nwarnings auto-reported as deduplicated GitHub Issues. The portfolio page drives search, category\nfiltering, and sort entirely through URL params for shareable views, and Next.js serves\nstatically generated pages with zero runtime API calls.\n",
       "keyFeatures": [
-        "21 projects aggregated from GitHub repos into a single filterable interface",
+        "More than 35 projects aggregated from GitHub repos into a single filterable interface",
         "Client-side search, category filtering, and sort — all via shareable URL params",
-        "Zero runtime API calls — fully static, sub-second page loads",
+        "Zero runtime API calls — fully static pages",
         "Content managed through PORTFOLIO.md files co-located with source code",
         "Sync issue notifications — errors and warnings auto-reported as GitHub Issues with deduplication and auto-close",
-        "Featured project showcase with curated top-6 selection",
+        "Featured project showcase in a hand-picked order",
         "Dark mode with system preference detection"
       ],
       "metrics": [
-        "21 projects browsable by category with instant client-side search, filter, and sort",
-        "Zero runtime API calls — fully static pages with sub-second loads",
-        "Featured showcase highlighting the 6 strongest projects with detailed breakdowns",
+        "More than 35 projects browsable by category with instant client-side search, filter, and sort",
+        "Zero runtime API calls — fully static pages",
+        "Featured showcase of the strongest projects with detailed breakdowns",
         "Filtered views shareable via URL — bookmarkable category and sort combinations"
       ],
       "priority": 27,
@@ -3590,11 +3596,6 @@
           "src": "https://cdn.cushlabs.ai/ai-portfolio/images/portfolio-09.webp",
           "altEn": "Mobile responsive portfolio grid",
           "altEs": "Cuadricula responsiva del portafolio en movil"
-        },
-        {
-          "src": "https://cdn.cushlabs.ai/ai-portfolio/images/portfolio-10.webp",
-          "altEn": "Spanish language version of the portfolio",
-          "altEs": "Version en espanol del portafolio"
         }
       ],
       "videoUrl": "https://cdn.cushlabs.ai/ai-portfolio/video/portfolio-brief.mp4",

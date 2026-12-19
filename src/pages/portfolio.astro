@@ -4,6 +4,7 @@ import Container from "../components/layout/Container.astro";
 import Section from "../components/layout/Section.astro";
 import projectsData from "../data/projects.generated.json";
 import { getProjectDetailOverride } from "../data/projectDetails";
+import { smallThumb } from "../lib/portfolioThumbs";
 
 // Only show curated projects (priority < 99)
 const projects = projectsData.projects.filter(p => p.priority < 99);
@@ -282,7 +283,7 @@ const t = content[locale];
       <!-- Projects Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => {
-          const thumb = getThumbnail(project);
+          const thumb = smallThumb(getThumbnail(project));
           const detailHref = locale === "es" ? `/es/projects/${project.name}/` : `/projects/${project.name}/`;
           const tagline = project.tagline || project.summary || project.description || "";
           const category = project.categories[0] || null;

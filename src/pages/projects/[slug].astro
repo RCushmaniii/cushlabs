@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import projectsData from "../../data/projects.generated.json";
 import { t } from "../../i18n";
 import { getProjectDetailOverride } from "../../data/projectDetails";
+import { smallThumb } from "../../lib/portfolioThumbs";
 import { composeMetaDescription } from "../../lib/meta";
 
 type Project = (typeof projectsData.projects)[number];
@@ -50,7 +51,7 @@ const metaDescriptions: Record<string, string> = {
   'ai-chatbot-saas': 'Multi-tenant AI chatbot SaaS with bilingual support, knowledge base integration, and embeddable widget. Automates front desk and sales.',
   'ny-ai-chatbot': 'Production-ready AI chatbot widget with RAG intelligence, multi-language support, and admin dashboard. Drop-in solution for small business websites.',
   'cushlabs-OS-dashboard': 'Internal operations dashboard with live GitHub portfolio analytics, deployment status monitoring, and project health metrics for CushLabs management.',
-  'ai-resume-tailor': 'AI-powered resume optimization tool that analyzes job descriptions and tailors your resume to match. Highlights skill gaps and suggests improvements for better ATS scores.',
+  'ai-resume-tailor': 'Compare a resume with a job posting and see the match score, the missing keywords and what to fix first. Three free analyses, in English or Spanish.',
   'comp-plan-simulator': 'Interactive compensation plan simulator for direct-selling companies. Model earnings across ranks, visualize team growth scenarios, and compare plan structures.',
   'cushlabs-ai-marketing': 'AI-powered marketing toolkit with 15 Claude slash commands for competitive analysis, content audits, SEO strategy, and client deliverables. Built with Anthropic API.',
   // Re-keyed 2026-08-06 from 'cushlabs-messenger' (project removed) to the
@@ -563,7 +564,7 @@ const relatedProjects = scored.slice(0, 3).map(s => s.project);
               <a href={`/projects/${rp.name}/`} class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 overflow-hidden hover:border-cush-orange/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div class="aspect-[16/10] bg-gray-100 dark:bg-gray-800 overflow-hidden">
                   <img
-                    src={rp.thumbnail || rp.slides?.[0]?.src || '/images/portfolio/default-card.svg'}
+                    src={smallThumb(rp.thumbnail || rp.slides?.[0]?.src || '/images/portfolio/default-card.svg')}
                     alt={rp.title}
                     loading="lazy"
                     width="400"

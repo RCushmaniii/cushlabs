@@ -8,7 +8,7 @@ portfolio_featured: false
 portfolio_last_reviewed: "2026-09-13"
 
 title: "CushLabs.ai"
-tagline: "Self-maintaining bilingual portfolio with serverless booking and build-time i18n enforcement"
+tagline: "Bilingual site and portfolio with serverless booking and build-time translation checks"
 slug: "cushlabs"
 
 category: "Tools"
@@ -46,10 +46,10 @@ case_study_url: ""
 
 problem: "Bilingual marketing sites go stale the moment you stop hand-updating them. Portfolio pages die after three or four projects because the maintenance cost multiplies across languages. Third-party booking widgets break design consistency and add a monthly fee."
 
-solution: "A static site that does the dynamic things anyway. The portfolio builds itself from GitHub, so shipping a project publishes it. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build."
+solution: "A static site that does the dynamic things anyway. The portfolio is generated from a description file in each project's own repo, with one command. Booking runs on a serverless Worker instead of a paid widget. EN/ES translation-key parity is enforced at build time: a key missing from either language fails the build."
 
 metrics:
-  - "36 portfolio projects synced automatically from GitHub with zero manual data entry"
+  - "37 portfolio projects generated from descriptions kept in their own repos"
   - "0 KB i18n runtime overhead — a 24-line custom system replaces 40KB+ of i18next"
   - "6 automated pre-deploy checks enforcing bilingual parity, secret scanning and build validation"
   - "$0/month booking via Cloudflare Workers, replacing a $8-16/month Calendly seat"
@@ -58,7 +58,7 @@ problem_solved: |
   Bilingual marketing sites go stale the moment you stop manually updating them. Portfolio pages die after 3-4 projects because maintenance costs multiply across languages. Third-party booking widgets break design consistency and add monthly fees. And static sites — while fast and cheap — traditionally can't handle dynamic features like scheduling without a full backend.
 
 key_outcomes:
-  - "27+ portfolio projects synced automatically from GitHub with zero manual data entry"
+  - "37 portfolio projects generated from descriptions kept in their own repos"
   - "0 KB i18n runtime overhead — 24-line custom system replaces 40KB+ i18next"
   - "6 automated pre-deploy checks enforcing bilingual parity, secret scanning, and build validation"
   - "Sub-second page loads with static HTML edge-cached globally"
@@ -102,7 +102,7 @@ When your portfolio hasn't been updated in six months, it says "I'm not busy." W
 
 CushLabs.ai was built to stop the leaks. It's the production website for CushLabs AI Services — an AI consulting firm operating across the US and Mexico — and every system in it was designed to answer one question: _What if your website maintained itself to the same standard you'd demand from a junior employee?_
 
-The portfolio syncs from your actual project repositories — automatically, weekly, without touching the site. The bilingual engine blocks deployment if a single translation key is missing in either language. The booking system runs on your own infrastructure, matches your brand pixel-for-pixel, and costs nothing per month. The pre-deploy audit scans for leaked secrets, broken pages, and content drift before anything reaches production.
+The portfolio is generated from your actual project repositories with one command, so nobody retypes a project into the site. The bilingual engine blocks deployment if a single translation key is missing in either language. The booking system runs on your own infrastructure, matches your brand pixel-for-pixel, and costs nothing per month. The pre-deploy audit scans for leaked secrets, broken pages, and content drift before anything reaches production.
 
 The result is a site that gets more impressive over time without demanding more attention. That's not a feature. That's a competitive advantage.
 
@@ -123,7 +123,7 @@ The root cause isn't laziness. It's friction. Adding a project to a traditional 
 - "I'll update it when I have time" (you won't — this has never worked for anyone)
 - Hiring a VA or content person ($500-1,500/month for someone to chase you for project details)
 
-**What actually works:** Make the portfolio update itself from the work you're already doing. Your project repositories already contain the metadata — title, tech stack, description, demo URL. A pipeline extracts it weekly and the site renders it automatically. The 28th project is as effortless as the 1st.
+**What actually works:** Build the portfolio from the work you're already doing. Your project repositories already contain the metadata — title, tech stack, description, demo URL. One command extracts it, and the site renders it. The 28th project takes the same work as the 1st.
 
 ### Your "Bilingual" Website Is Silently Costing You Rankings
 
@@ -171,14 +171,14 @@ For enterprise companies, there are security teams and automated scanning tools.
 
 ### Self-Syncing Portfolio System
 
-**What it does:** A weekly automated pipeline scans your GitHub repositories, extracts project metadata from `portfolio.md` files, and publishes updated portfolio entries to your site. A curated override system lets you layer marketing copy on top of the automated data.
+**What it does:** One command reads the `PORTFOLIO.md` file in each repository, validates it, uploads new images, and regenerates the portfolio entries for your site. A curated override system lets you layer marketing copy on top of the automated data.
 
 **What it means for you:**
 
-- Add a project to your portfolio by pushing a single file to your project repo. No CMS, no manual site update, no deployment.
-- Your portfolio is always current. The 28th project is exactly as effortless as the 1st.
-- Curated descriptions layer on top of automated data, so the site stays polished without requiring constant attention.
-- Smart diffing means the pipeline only updates when something actually changes — no noise, no unnecessary deploys.
+- Add a project to your portfolio by adding a single file to its repo and running the sync. No CMS.
+- Each description lives next to the code it describes, so it gets updated with the project.
+- Curated descriptions layer on top of automated data, so the site stays polished without retyping anything.
+- The sync reports exactly what changed, so you review it before publishing.
 - If the data source is temporarily unavailable, the site builds with the last known good version rather than failing. Your site never goes down because an API hiccupped.
 
 **Business impact:** Your portfolio becomes a living asset that grows with your business instead of a static page that ages out of relevance. Prospects always see your most recent work. The "I need to update the website" task disappears from your to-do list permanently.
@@ -314,7 +314,7 @@ The underlying principle is universal: **automate what humans forget, enforce wh
 
 ## Technical Highlights
 
-- **Zero-maintenance portfolio pipeline** — GitHub Actions weekly sync, smart diffs, `[skip ci]` loop prevention, graceful degradation without tokens, TypeScript override layer for curated marketing content
+- **One-command portfolio pipeline** — validates every description file, uploads images, regenerates the data, reports what changed, with a TypeScript override layer for curated marketing content
 - **24-line custom i18n** replacing 40KB+ i18next — compile-time locale resolution from URL structure, build-time key parity enforcement, zero runtime JavaScript overhead
 - **Cloudflare Worker booking system** — Google Calendar OAuth2 service account auth, FreeBusy availability queries, 30-minute slot generation with conflict filtering, auto-generated Meet links, IP-based rate limiting (5/hour), input sanitization, 5-minute slot caching
 - **6-check pre-deploy audit** — repo hygiene, env vars, secret scanning (GitHub tokens, OpenAI keys), i18n key parity, TypeScript/Astro validation, build artifact verification (13 HTML paths across both languages)
@@ -329,7 +329,7 @@ The underlying principle is universal: **automate what humans forget, enforce wh
 
 | Metric                          | Before                                  | After                                 |
 | ------------------------------- | --------------------------------------- | ------------------------------------- |
-| Portfolio maintenance           | 45-90 min per project, per language     | 0 min (automated sync)                |
+| Portfolio maintenance           | 45-90 min per project, per language     | One description file, one command     |
 | Bilingual content drift         | Caught by prospects or Google penalties | Caught at build time, before deploy   |
 | Scheduling tool cost            | $144-192/year (Calendly/Cal.com/Acuity) | $0/year (Cloudflare Worker free tier) |
 | Total infrastructure cost       | $384-1,968/year                         | ~$12/year (domain only)               |

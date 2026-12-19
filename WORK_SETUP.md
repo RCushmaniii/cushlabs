@@ -7,7 +7,7 @@ This document explains how the automated GitHub portfolio system works.
 The `/work` page automatically generates a portfolio from your GitHub repositories using:
 
 - **GitHub Topics** as metadata (categories, tags, stack, status)
-- **GitHub Actions** for automated weekly updates
+- **`npm run sync:portfolio`**, run by hand after a project's `PORTFOLIO.md` changes
 - **Static JSON** for fast client-side rendering
 
 ## Quick Start
@@ -93,21 +93,13 @@ Fetches all your repos via GitHub API and:
 - Generates summaries from README first paragraph
 - Outputs to `src/data/projects.generated.json`
 
-### 2. GitHub Actions (`.github/workflows/refresh-projects.yml`)
+### 2. Local sync (`npm run sync:portfolio`)
 
-Runs automatically:
+Validates every sibling repo's `PORTFOLIO.md`, uploads changed images to R2, regenerates the JSON,
+rebuilds the card thumbnails, and prints what changed. Commit the result.
 
-- **Weekly** on Sundays at 2 AM UTC
-- **On demand** via workflow_dispatch
-- **On push** when generator script changes
-
-The workflow:
-
-1. Checks out repo
-2. Installs dependencies
-3. Runs generator with `GITHUB_TOKEN`
-4. Commits changes if `projects.generated.json` updated
-5. Triggers Vercel/Netlify rebuild automatically
+The weekly GitHub Actions refresh was removed on 2026-12-18. The sync reads sibling repos from local
+disk, so a runner could never do it properly.
 
 ### 3. Client-Side Rendering (`work.js`)
 
@@ -208,14 +200,12 @@ Set in your hosting platform:
 
 ## Maintenance
 
-### Weekly Updates
+### Refreshing the portfolio
 
-GitHub Actions handles this automatically. Check the Actions tab to verify runs.
-
-### Manual Refresh
+There is no scheduled refresh. Run this after changing any project's `PORTFOLIO.md`:
 
 ```bash
-npm run generate-projects
+npm run sync:portfolio
 git add src/data/projects.generated.json
 git commit -m "chore: refresh projects"
 git push

@@ -85,8 +85,8 @@ Building a consulting business website sounds simple until you layer in the real
 
 ## The Solution
 
-**Self-maintaining portfolio via GitHub sync:**
-A weekly GitHub Actions pipeline scans every repository in the account, extracts `portfolio.md` metadata (title, tech stack, demo URLs, descriptions), and outputs structured JSON consumed at build time. Rich marketing content layers on top via a TypeScript override system, keeping automated data and curated copy cleanly separated. Adding a new project to the portfolio means pushing a `portfolio.md` file to any repo — the site picks it up automatically on the next build.
+**Portfolio generated from each project's repo:**
+One command (`npm run sync:portfolio`) reads the `PORTFOLIO.md` in every sibling repository, validates it, uploads changed images to the CDN, and outputs structured JSON consumed at build time. Rich marketing content layers on top via a TypeScript override system, keeping automated data and curated copy cleanly separated. Adding a project means adding a `PORTFOLIO.md` to its repo and running the sync.
 
 **Custom serverless booking wizard:**
 A Cloudflare Worker replaces Calendly entirely. The 3-step booking flow (date/time, details, confirmation) authenticates to Google Calendar via OAuth2, checks FreeBusy availability, generates 30-minute slots filtering out conflicts and same-day bookings under 3.5 hours away, and creates calendar events with auto-generated Google Meet links. Rate limiting (5 bookings/hour/IP), input sanitization, and 5-minute slot caching are built in. The UI matches the site's design system — no iframe, no third-party branding, no monthly fee.
@@ -99,7 +99,7 @@ Astro generates pure HTML for 95% of the site, edge-cached globally for sub-seco
 
 ## Technical Highlights
 
-- **Zero-maintenance portfolio pipeline** — GitHub Actions weekly sync with smart diffs (only commits when data changes), `[skip ci]` loop prevention, and graceful degradation when `GITHUB_TOKEN` is missing
+- **One-command portfolio pipeline** — `npm run sync:portfolio` validates, uploads, regenerates and reports what changed; a build without `GITHUB_TOKEN` uses the committed JSON
 - **24-line custom i18n** replacing 40KB+ i18next — three functions total, compile-time locale resolution, build-time parity enforcement
 - **Cloudflare Worker booking system** with Google Calendar OAuth2, FreeBusy availability queries, auto-generated Meet links, IP-based rate limiting, and input sanitization
 - **requestIdleCallback video preloading** — video ships with `preload="none"` and warms only to `preload="metadata"` during idle time (with Safari-specific fallback), so a ~4 MB file costs a few KB until the visitor actually presses play
@@ -206,7 +206,7 @@ npm run build
 # Runs: generate-projects → astro build
 ```
 
-A GitHub Actions workflow refreshes portfolio data weekly with smart diffing — only commits when data actually changes.
+Portfolio data is refreshed by hand with `npm run sync:portfolio`, then committed. The weekly GitHub Actions refresh was removed on 2026-12-18: the sync reads sibling repos on local disk, so a runner could not do it properly.
 
 ### Available Commands
 

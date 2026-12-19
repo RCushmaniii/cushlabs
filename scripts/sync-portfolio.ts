@@ -9,7 +9,8 @@
  *      corrupted projects.generated.json before — see LESSONS-LEARNED.md)
  *   2. Uploads any changed assets to Cloudflare R2 (hash-based diff)
  *   3. Regenerates src/data/projects.generated.json
- *   4. Diffs old vs new and reports a structured summary of what changed
+ *   4. Rebuilds the small card thumbnails (public/images/portfolio/thumbs)
+ *   5. Diffs old vs new and reports a structured summary of what changed
  *      (so the assistant can tell the user exactly which thumbnails were
  *      restored, which projects gained content, etc.)
  *
@@ -177,7 +178,7 @@ if (REPO_FILTER) console.log(`📌 R2 upload filtered to: ${REPO_FILTER}`);
 const before = loadProjects(JSON_PATH);
 if (existsSync(JSON_PATH)) copyFileSync(JSON_PATH, SNAPSHOT_PATH);
 
-const totalSteps = SKIP_R2 ? 3 : 4;
+const totalSteps = SKIP_R2 ? 4 : 5;
 let n = 0;
 
 // 1. Validate (auto-fix duplicate keys)
@@ -203,7 +204,16 @@ if (DRY_RUN) {
   run('npx tsx scripts/generate-projects.ts', 'JSON regeneration');
 }
 
-// 4. Diff & summarize
+// 4. Rebuild the small card thumbnails
+n++;
+step(n, totalSteps, 'Rebuilding card thumbnails');
+if (DRY_RUN) {
+  console.log('  (dry-run: skipped)');
+} else {
+  run('npx tsx scripts/optimize-thumbnails.ts', 'Thumbnail rebuild');
+}
+
+// 5. Diff & summarize
 n++;
 step(n, totalSteps, 'Comparing before/after');
 const after = loadProjects(JSON_PATH);
@@ -219,6 +229,6 @@ console.log('\n✅ Sync complete.');
 if (!DRY_RUN && diffs.length > 0) {
   console.log('\nNext steps:');
   console.log('  1. Visual check at npm run dev or on prod after merge');
-  console.log('  2. Stage explicitly: git add src/data/projects.generated.json');
+  console.log('  2. Stage explicitly: git add src/data/projects.generated.json src/data/portfolio-thumbs.json public/images/portfolio/thumbs');
   console.log('  3. Commit + push (or open a PR)');
 }
